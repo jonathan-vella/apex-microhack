@@ -57,8 +57,8 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 
 | Challenge                            | Rating         | Comments |
 | ------------------------------------ | -------------- | -------- |
-| 1: Requirements (02-Requirements)    | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 2: Architecture (03-Architect)       | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
+| 1: Requirements (`requirements`)     | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
+| 2: Architecture (`architect`)        | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
 | 3: Implementation (Bicep or Terraform) | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
 | 4: DR Curveball                      | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
 | 5: Load Testing                      | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
@@ -93,8 +93,8 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 | ---------------------------------------------------- | -------------- | ------- |
 | Dev Container                                        | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 | GitHub Copilot                                       | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
-| Custom Agents (01-Orchestrator, 02-Requirements, etc.) | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
-| Azure MCP pricing tools                              | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
+| APEX Plugin (`APEX` + hidden specialists)            | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
+| Deterministic pricing (`apex_cost`)                  | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 | Rubric / leaderboard tools                           | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 
 ### 8. Did you encounter any technical issues?

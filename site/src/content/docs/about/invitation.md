@@ -25,11 +25,10 @@ the Nordic Fresh Foods scenario from requirements to deployment planning and fin
 
 ## What to Bring
 
-- A laptop that can run VS Code and a Dev Container.
-- GitHub Copilot access in VS Code, with your account or organization permitting an available model and the Accelerator's custom agents and tools.
-- Access to the GitHub and Azure MCP servers configured by the Accelerator.
+- A laptop running local prerequisites (Node 26, Python 3.15 with FTS5, Azure CLI, Bicep, Terraform, GitHub Copilot CLI) **or** VS Code + Docker for the minimal runtime-only Dev Container track.
+- GitHub Copilot access with the [APEX plugin](https://github.com/jonathan-vella/apex-plugins) (`apex@apex-plugins`) installed via Copilot CLI and verified with `/apex-health`.
 - One Azure subscription for your team.
-- A repository created from the [APEX Accelerator template](https://github.com/jonathan-vella/apex-accelerator).
+- A clean private workshop repository for your team.
 
 ---
 

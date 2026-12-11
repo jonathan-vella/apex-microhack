@@ -56,38 +56,30 @@ Complete this checklist before the event, on the morning of the event, and durin
 
 ### Pre-Event (1–2 Days Before)
 
-- [ ] **Copilot access confirmed**: Each team can select the Copilot session target in VS Code and use the Accelerator's custom agents and native task tools
-- [ ] **Model access confirmed**: An organization-permitted model is available in the selected session; current agents do not require per-agent model pins
-- [ ] **MCP access confirmed**: The `github` and `azure-mcp` servers declared in the Accelerator's root `.mcp.json` load and authenticate
-- [ ] **Workflow verified**: In a designated test workspace, verify a bounded Orchestrator-to-owner task, its recorded independent review, a stage decision, and pause/resume. Record the Accelerator revision, VS Code build and IaC tracks tested; this does not authorize deployment
-- [ ] **Container and feeds verified**: Test the participant Azure Linux 4 preview Dev Container. Microsoft-managed hosts use the Accelerator's host launcher before opening VS Code; other participants use their organization's approved package sources. Codespaces requires separate validation
+- [ ] **Plugin install verified**: `copilot plugin marketplace add jonathan-vella/apex-plugins` and `copilot plugin install apex@apex-plugins` succeed on a clean test repository
+- [ ] **Runtime health verified**: `/apex-health` passes for Node 26 LTS, Python 3.15 with FTS5, `apex-mcp`, and `apex-azure-mcp`
+- [ ] **Model and subagent access confirmed**: `APEX` appears in the agent picker, an organization-permitted model works, and hidden specialists plus `rubber-duck` reviews can run
+- [ ] **Minimal Dev Container tested**: Verify `.devcontainer/` from `apex-microhack` builds cleanly and installs `apex@apex-plugins` via `postCreateCommand` for locked-down corporate laptops
+- [ ] **Workflow verified**: In a clean test repo, verify `/apex-start`, one bounded specialist task, a `rubber-duck` review, a stage gate, and `/apex-resume`
 - [ ] **Subscriptions verified**: One dedicated Azure subscription per team, each with Owner access
 - [ ] **Quotas checked**: Each subscription has sufficient quota in `swedencentral` (run `az vm list-usage -l swedencentral -o table`)
 - [ ] **Policies deployed**: `Setup-GovernancePolicies.ps1` run on each subscription
 - [ ] **Policy activation verified**: `Get-GovernanceStatus.ps1 -Subscription "<subscription-name-or-id>" -MicrohackOnly` shows Compliant/NonCompliant (not Unknown) on each subscription
-- [ ] **Accelerator accessible**: [apex-accelerator](https://github.com/jonathan-vella/apex-accelerator) is reachable and up to date
+- [ ] **Plugin marketplace reachable**: [apex-plugins](https://github.com/jonathan-vella/apex-plugins) and [apexops.pro](https://apexops.pro/) are reachable
 - [ ] **Room setup**: Projector, timer, whiteboard or shared screen for leaderboard
 - [ ] **Scoring materials ready**: Scoring rubric printed or accessible, facilitator worksheet prepared
-- [ ] **Network tested**: Venue Wi-Fi can reach `github.com`, `api.githubcopilot.com`, `learn.microsoft.com`, `prices.azure.com`, `registry.terraform.io`, `mcr.microsoft.com`, and `portal.azure.com`
-
-> **Setup ownership:** Teams share one Accelerator-derived repository and one Azure
-> subscription. Assign one named participant as the setup owner at a time. Other team
-> members should observe, verify the target, and record evidence. Never run
-> `npm run setup` concurrently: it can overwrite GitHub secrets and OIDC values such as
-> `AZURE_CLIENT_ID`. Stop and escalate if authorization, tenant, subscription, or
-> management-group prerequisites are unclear.
+- [ ] **Network tested**: Venue Wi-Fi can reach `github.com`, `api.githubcopilot.com`, `learn.microsoft.com`, `apexops.pro`, `prices.azure.com`, `registry.npmjs.org`, `pypi.org`, `registry.terraform.io`, `mcr.microsoft.com`, `ghcr.io`, and `portal.azure.com`
 
 ### Day-of Go/No-Go (09:00)
 
-- [ ] **Dev Container working**: At least one team member per team can open the tested container. Use Codespaces only if this event has separately validated it
+- [ ] **Environment working**: Each team has a clean private repository running on either the local host track or the minimal runtime-only Dev Container track
+- [ ] **Plugin health green**: Every team passes `/apex-health`
 - [ ] **Azure CLI authenticated**: Every team can run `az account show` successfully
-- [ ] **Copilot harness operational**: The selected Copilot session can run the required custom agents and native tasks
-- [ ] **Model available**: An organization-permitted model works in the selected session
-- [ ] **MCP tools available**: The Accelerator's root `.mcp.json` servers and required tools load and authenticate
+- [ ] **`APEX` agent operational**: `APEX` appears in the agent picker and an organization-permitted model is available
 - [ ] **Policies still active**: Quick spot-check with `Get-GovernanceStatus.ps1 -Subscription "<subscription-name-or-id>" -MicrohackOnly`
 - [ ] **Timer set**: Visible timer for challenge blocks
 
-> **Go/No-Go rule**: If any team cannot authenticate to the required Azure scope, use the Copilot harness and required agents or tools, or authenticate the configured MCP servers, resolve the blocker before Challenge 1.
+> **Go/No-Go rule**: If any team fails `/apex-health`, cannot authenticate to Azure, or cannot run `APEX` with its bundled MCP servers, resolve the blocker before Challenge 1.
 
 ### Wrap-Up Checklist
 
@@ -109,10 +101,7 @@ Complete this checklist before the event, on the morning of the event, and durin
 Each team needs **Owner** access on their subscription (required for Azure Policy deployment). If Owner is restricted, the minimum alternative is **Contributor** plus **Resource Policy Contributor**.
 
 These are fixed MicroHack event constraints. They are separate from generic APEX
-prerequisites documented at [apexops.pro](https://apexops.pro/getting-started/).
-
-`11-Context Optimizer` is a facilitator/reference capability, not a participant
-challenge-path step. Keep it out of participant handoff instructions.
+prerequisites documented at [apexops.pro](https://apexops.pro/docs/start-here/quickstart/).
 
 ### Governance Policies (Optional but Recommended)
 
@@ -225,9 +214,9 @@ echo "✅ Ready!"
 
 **Common Issues:**
 
-Check the `azure-mcp` pricing tools and the registered cost-estimate evidence. A failed
-lookup is not a zero-cost estimate; use a documented fallback only when the current
-pricing contract permits it.
+Check `apex-mcp` (`apex_cost`) and the registered cost-estimate evidence via `/apex-health`.
+A failed lookup is not a zero-cost estimate; preserve the error and resolve connectivity
+before approving Architecture.
 
 ### 🍽️ Lunch Break (12:00 - 12:45)
 
@@ -239,11 +228,11 @@ pricing contract permits it.
 
 **Coaching Tips:**
 
-- Teams choose Bicep or Terraform — both are valid paths with equal scoring
-- Confirm `04g-Governance` evidence and reconciliation before planning
-- Confirm the IaC plan review is approved before CodeGen
-- Treat validation and deployment authorization as separate checkpoints
-- Participants use the matching `07b-Bicep Deploy` or `07t-Terraform Deploy` owner, directly or through Orchestrator, only after approving the current preview and exact deployment scope. Use direct Azure CLI commands only for facilitator diagnostics or evidence collection.
+- Teams choose Bicep or Terraform; both are valid paths with equal scoring
+- Confirm `governance` evidence (`governance-constraints.json`) and reconciliation before planning
+- Confirm `iac-planner` review is approved before `codegen`
+- Treat validation (`iac-validate-subagent`), preview (`iac-preview-subagent`), L3 policy precheck (`policy-precheck-subagent`), and human deployment authorization as separate checkpoints
+- Participants deploy through `APEX` (`deploy` specialist) only after approving the current preview and exact scope (`pretool-guard.mjs` blocks mutating CLI commands until Step 6 is `in_progress` with recorded approval). Use direct Azure CLI commands only for facilitator diagnostics or evidence collection.
 - Ask: "What module structure would make this maintainable?"
 - Prompt: "How does your naming convention ensure uniqueness?"
 - Encourage Mermaid flowchart for deployment workflow visualization
@@ -329,7 +318,7 @@ Use this short buffer to confirm teams are ready for load testing, unblock deplo
 **Coaching Tips:**
 
 - Ask: "What would a new team member need to know?"
-- Prompt: "Which observed results and unresolved issues must `08-As-Built` preserve?"
+- Prompt: "Which observed results and unresolved issues must `as-built` preserve?"
 - Request the scoped operations runbook and one additional document. If deployment is absent, label an explicitly requested draft or gap report as planned, not verified as-built
 
 #### Challenge 7: Diagnostics (15:30 - 15:35)
@@ -339,13 +328,13 @@ Use this short buffer to confirm teams are ready for load testing, unblock deplo
 - Ask: "What's your troubleshooting workflow?"
 - Prompt: "How would you diagnose a performance issue?"
 - Require the workshop's `07-diagnostics-quick-card.md`, using available evidence and monitoring queries
-- A scoped `09-Diagnose` investigation and its separate `08-resource-health-report.md` are optional; remediation requires separate authorization
+- An optional read-only diagnostic investigation via `apex-azure-diagnostics` and its separate `08-resource-health-report.md` are not required; remediation requires separate authorization
 
 **Common Issues:**
 
 | Issue                    | Solution                         |
 | ------------------------ | -------------------------------- |
-| `08-As-Built` output too verbose | Prompt: "Keep observed evidence, verification limits, and actionable steps; remove generic Azure background." |
+| `as-built` output too verbose | Prompt: "Keep observed evidence, verification limits, and actionable steps; remove generic Azure background." |
 | Missing monitoring       | Use Application Insights logs    |
 
 ---
@@ -444,7 +433,7 @@ Fast teams disengage if idle. Offer these stretch activities:
 | Enable **Zone Redundancy** on App Service (bonus +5)                | After C3/C4 |
 | Add **Managed Identities** and remove connection strings (bonus +5) | After C3/C4 |
 | Write a second documentation artifact (e.g., DR runbook)            | After C6    |
-| Run `09-Diagnose` on a confirmed target and symptom, with an agreed scope and no unapproved remediation | Anytime |
+| Run a read-only diagnostics check with `apex-azure-diagnostics` on a confirmed target and symptom, with an agreed scope and no unapproved remediation | Anytime |
 | Prepare extra slides for the Team Showcase                          | After C7    |
 | Help a struggling neighboring team (peer coaching)                  | Anytime     |
 
@@ -482,14 +471,14 @@ Use this table when a team hits a blocking issue. Identify the failure class, ta
 | Failure Class | Symptoms | Immediate Action | Escalation |
 |---|---|---|---|
 | **Policy not active** | Deployment succeeds but should have been denied; `Get-GovernanceStatus` shows `Unknown` | Wait 10 minutes, re-run the status script, and tell the team to add tags and security settings anyway. | If still inactive after 30 minutes, re-run `Setup-GovernancePolicies.ps1`. |
-| **Copilot access issue** | Copilot, a native task, a custom agent, or the selected model is unavailable | Confirm the template-derived repo and Copilot session target. Check entitlements, organization model policy, and tool availability; preserve the error and reload VS Code. | If access cannot be restored, pair the participant with a team member whose environment passes the gate. |
+| **Copilot / plugin issue** | `APEX`, a hidden specialist, or the selected model is unavailable | Run `/apex-health` and `copilot plugin list`. Confirm `apex@apex-plugins` is installed via Copilot CLI (no duplicate VS Code install) and reload VS Code. | If access cannot be restored, pair the participant with a team member whose environment passes `/apex-health`. |
 | **Azure quota exceeded** | `QuotaExceeded` error on deployment | Check quota: `az vm list-usage -l swedencentral -o table`. Try a different SKU or region. | If no quota is available, reduce scope with fewer resources or share deployment output with the team for learning. |
 | **Deployment failure (naming)** | `NameNotAvailable`, `StorageAccountAlreadyTaken` | Use `uniqueString(resourceGroup().id)` suffix pattern. Check resource name constraints. | If persistent, create a fresh resource group with a different name. |
 | **Deployment failure (auth)** | `AuthorizationFailed`, `AADSTS50076` | Re-run `az login --use-device-code`. Verify subscription access: `az account show`. | If subscription lacks Owner role, check if Contributor + Resource Policy Contributor suffices. |
 | **Deployment failure (Bicep/Terraform)** | `BCP035`, `BCP037`, template validation errors, `terraform validate` failures | Read the error message — it usually names the exact property. Use `bicep build` or `terraform validate` to check before deploying. | If team is stuck >5 min, intervene directly with the specific fix. |
-| **MCP servers not responding** | A `github` or `azure-mcp` server declared in root `.mcp.json` fails to start or authenticate | Preserve the error, inspect the current server configuration, confirm policy and authentication, and reload VS Code. | Use a fallback only when the current owner contract permits its evidence; do not claim the MCP check passed. |
+| **MCP servers not responding** | Bundled `apex-mcp` or `apex-azure-mcp` fails to start | Run `/apex-health`, verify Node 26 LTS and Python 3.15 with FTS5, remove any conflicting legacy `.vscode/mcp.json` entries, and reload VS Code. | Escalate or switch the team to the minimal runtime-only Dev Container track. |
 | **Timing compression** | Team is behind schedule by >15 min | Compress: combine remaining work, reduce scope. At >30 min behind, skip non-essential challenges (C5, C6, C7 can be abbreviated). | Ensure C1–C4 and C8 are completed — these carry the most learning value and points. |
-| **Dev Container failure** | Container fails to build or an image pull times out | Check Docker Desktop, network and the organization's approved package-feed settings; apply the host launcher before rebuilding when required. | Use Codespaces only if separately validated for this event; otherwise pair or escalate. |
+| **Dev Container failure** | Minimal container fails to build or `postCreateCommand` fails | Check Docker Desktop, network access to `mcr.microsoft.com`, `ghcr.io`, `registry.npmjs.org`, and `github.com`, then rebuild. | Switch to the local host track if the laptop permits local installs; otherwise pair with a teammate. |
 
 ### Decision Framework
 

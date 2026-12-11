@@ -1,30 +1,37 @@
 # APEX MicroHack
 
-> **1-day hackathon**: Master IaC-driven Azure infrastructure delivery using platform engineering practices — accelerated by GitHub Copilot.
+> **1-day hackathon**: Build IaC-driven Azure infrastructure with platform engineering practices and GitHub Copilot.
 
 ## Overview
 
-> This repository contains the workshop docs site, facilitator guides, and governance scripts. Participants do not work directly in this repo during the event.
+> This repository contains the workshop docs site, facilitator guides, minimal runtime-only dev container, and governance scripts. Participants do not work directly in this repo during the event.
 
-| Repository | Purpose | Who uses it |
+| Repository / Package | Purpose | Who uses it |
 |---|---|---|
-| **This repo** (`apex-microhack`) | Workshop docs, facilitator guides, scoring rubric, governance scripts | Facilitators, content maintainers |
-| **[APEX Accelerator](https://github.com/jonathan-vella/apex-accelerator)** (`apex-accelerator`) | Starting point for participant work — contains agents, skills, dev container, and Bicep + Terraform scaffolds | Participants ("Use this template" → create your own) |
+| **This repo** (`apex-microhack`) | Workshop docs, facilitator guides, scoring rubric, governance scripts, and minimal runtime-only `.devcontainer/` | Facilitators, content maintainers, participants copying `.devcontainer/` |
+| **[APEX Plugin](https://github.com/jonathan-vella/apex-plugins)** (`apex@apex-plugins`) | Agent Plugins 1.0.0 package with the `APEX` orchestrator, 12 hidden specialists, skills, hooks, and bundled MCP servers | Participants (install once via Copilot CLI into any clean workshop repository) |
 
-APEX stands for **Agentic Platform Engineering eXperience for Azure**. Teams use GitHub Copilot to move from requirements through Azure platform design, implementation planning, and delivery.
+APEX stands for **Agentic Platform Engineering eXperience for Azure**. Teams use GitHub Copilot with `apex@apex-plugins` to move from requirements through Azure platform design, governance, IaC planning, and delivery.
 
-Participants should create their own repository from the [APEX Accelerator template](https://github.com/jonathan-vella/apex-accelerator) instead of cloning this repository directly. Participant guidance is published at [microhack.apexops.pro](https://microhack.apexops.pro/).
+Participants create a clean workshop repository, install `apex@apex-plugins` (locally or via the minimal runtime-only dev container), and run `/apex-onboard`. Participant guidance is published at [microhack.apexops.pro](https://microhack.apexops.pro/). APEX vNext documentation lives at [apexops.pro](https://apexops.pro/).
 
 ## Participant Path
 
-1. Create a working repository from the [APEX Accelerator](https://github.com/jonathan-vella/apex-accelerator).
-2. Read [Getting Started](https://microhack.apexops.pro/getting-started/) for the participant overview.
-3. Complete the [Setup Guide](https://microhack.apexops.pro/getting-started/setup/) before the event.
-4. Read [Workshop Prep](https://microhack.apexops.pro/getting-started/workshop-prep/) for the scenario and team roles.
+1. Create a clean private repository for your team.
+2. Install the APEX plugin with GitHub Copilot CLI (or use the minimal runtime-only `.devcontainer/`):
+
+   ```bash
+   copilot plugin marketplace add jonathan-vella/apex-plugins
+   copilot plugin install apex@apex-plugins
+   ```
+
+3. Run `/apex-health` to verify Node 26, Python 3.15 with FTS5, `apex-mcp`, and `apex-azure-mcp`, then run `/apex-onboard` if your team wants optional governance baselines, git hooks, or CI validation.
+4. Read [Getting Started](https://microhack.apexops.pro/getting-started/) and complete the [Setup Guide](https://microhack.apexops.pro/getting-started/setup/) before the event.
+5. Read [Workshop Prep](https://microhack.apexops.pro/getting-started/workshop-prep/) for the scenario and team roles.
 
 ## Maintainer Commands
 
-- Use Node 24 (`.node-version` or `.nvmrc`) for local maintenance and CI parity.
+- Use Node 24 (`.node-version` or `.nvmrc`) for docs site maintenance and CI parity.
 - `npm install`
 - `cd site && npm install && npm run lint:md && npm run build`
 
@@ -33,19 +40,21 @@ Participants should create their own repository from the [APEX Accelerator templ
 ```text
 site/                   # Astro Starlight documentation site
 facilitator/            # Facilitator guide, scoring rubric, solution reference
-scripts/                # Governance PowerShell scripts
+scripts/                # Governance PowerShell scripts and validation checks
+.devcontainer/          # Minimal runtime-only dev container for APEX vNext
 ```
 
 ## Quick Links
 
 | Resource | Description |
 | --- | --- |
-| [APEX Accelerator](https://github.com/jonathan-vella/apex-accelerator) | Create your own working repository from the template |
+| [APEX Plugins](https://github.com/jonathan-vella/apex-plugins) | Plugin marketplace (`apex@apex-plugins`) |
+| [APEX Documentation](https://apexops.pro/) | Live APEX vNext reference docs |
 | [Workshop Docs](https://microhack.apexops.pro/) | Published participant guidance |
 | [Getting Started](https://microhack.apexops.pro/getting-started/) | Orientation page for participants |
-| [Setup Guide](https://microhack.apexops.pro/getting-started/setup/) | Canonical pre-event setup, quota, and cleanup page |
+| [Setup Guide](https://microhack.apexops.pro/getting-started/setup/) | Pre-event setup, local and dev container tracks, quota, and cleanup |
 | [Workshop Prep](https://microhack.apexops.pro/getting-started/workshop-prep/) | Scenario, mission, and team roles |
-| [Copilot Guide](https://microhack.apexops.pro/guides/copilot-guide/) | Agents, skills, and prompting tips |
+| [Copilot Guide](https://microhack.apexops.pro/guides/copilot-guide/) | `APEX` orchestrator, hidden specialists, slash commands, and MCP servers |
 | [Quick Reference Card](https://microhack.apexops.pro/guides/quick-reference-card/) | Printable one-page cheat sheet |
 | [Scoring Rubric](facilitator/scoring-rubric.md) | WAF-aligned evaluation criteria |
 | [Troubleshooting](https://microhack.apexops.pro/reference/troubleshooting/) | Common issues and fixes |

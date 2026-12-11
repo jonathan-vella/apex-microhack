@@ -1,26 +1,26 @@
 ---
 title: Copilot and APEX workflow guide
-description: Use Copilot agents, skills, handoffs, reviews, and MCP servers during the workshop
+description: Use the APEX plugin, slash commands, hidden specialists, rubber-duck reviews, and bundled MCP servers during the workshop
 sidebar:
   order: 1
 ---
 
 ## What APEX adds to Copilot
 
-GitHub Copilot Chat is the interface. APEX adds repository-defined agents, skills, workflow state, and validation tools. In VS Code, choose the **Copilot** session target and an organization-permitted model. The session target is the harness; selecting a model does not change it.
+GitHub Copilot (VS Code, Copilot CLI, or Copilot App) is the interface. The `apex@apex-plugins` plugin adds one visible `APEX` orchestrator, 12 hidden specialist agents, 41 skills, a safety hook (`pretool-guard.mjs`), and two bundled stdio MCP servers (`apex-mcp` and read-only `apex-azure-mcp`).
 
-Start with `01-Orchestrator` to coordinate FreshConnect, or directly select a domain owner for a bounded task. The Orchestrator can delegate authorized work to named owners through native tasks, collect missing decisions, and continue to the next approved stage.
+Select `APEX` in the agent picker and run `/apex-start` (or prompt `APEX` directly). `APEX` dispatches the hidden specialists for bounded tasks, runs adversarial `rubber-duck` reviews, records state through `apex_session` and `apex_review`, and pauses at every human approval gate.
 
 The team remains in control:
 
-1. Provide the project, current evidence, and authorized scope.
-2. Inspect the artifacts and recorded independent review findings.
-3. Resolve blocking findings and decide whether to approve the stage.
-4. Separately approve the current deployment preview and exact Azure scope before any deployment.
+1. Provide the project name, current evidence, and authorized scope.
+2. Inspect the generated artifacts and recorded `rubber-duck` review findings.
+3. Resolve blocking findings and approve the stage.
+4. Give explicit human approval for the current preview, L3 policy precheck (`PROCEED`), and exact Azure scope before Step 6 `deploy` applies changes.
 
 :::caution
 
-Selecting an agent, passing a preflight or validation, or reaching a workflow edge does not authorize deployment. Approval must cover the actual tenant, subscription, target, operation, and current preview before a Deploy agent applies changes.
+Passing validation or preview does not authorize deployment. `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands in APEX workspaces until Step 6 is `in_progress` and explicit human approval is recorded.
 
 :::
 
@@ -30,196 +30,153 @@ Selecting an agent, passing a preflight or validation, or reaching a workflow ed
 |---|---|---|
 | Command Palette | `Ctrl+Shift+P` | Run VS Code and Dev Container commands |
 | Integrated Terminal | `` Ctrl+` `` | Run validation, Azure CLI, Bicep, Terraform, k6, and Git commands |
-| Explorer | `Ctrl+Shift+E` | Inspect agent output, IaC, and configuration |
+| Explorer | `Ctrl+Shift+E` | Inspect `agent-output/`, `infra/`, and configuration |
 | Search | `Ctrl+Shift+F` | Find artifacts, identifiers, and old assumptions |
-| Copilot Chat | `Ctrl+Alt+I` | Select the Copilot session target and APEX agents, and review results |
-| Inline Chat | `Ctrl+I` | Make a small, local edit when a main workflow agent is not required |
+| Copilot Chat | `Ctrl+Alt+I` | Select `APEX`, invoke slash commands, and review results |
+| Inline Chat | `Ctrl+I` | Make a small local edit when a full workflow step is not required |
 
-Open the repository created from the [APEX Accelerator](https://github.com/jonathan-vella/apex-accelerator) in its Dev Container. The container supplies the toolchain expected by the agents.
+Work in your clean private workshop repository, either on your local host or inside the minimal runtime-only `.devcontainer/` track.
 
-## Agents, skills, and helper subagents
+## Slash commands
 
-Use these terms consistently:
-
-| Term | Meaning |
+| Command | Purpose |
 |---|---|
-| Main agent or owner | A workflow role, such as `03-Architect`, selected directly or delegated by the Orchestrator |
-| Skill | Task-specific instructions loaded by an agent or invoked for a declared purpose |
-| Native delegated task | A bounded assignment with named inputs, permitted outputs, and scope |
-| Helper subagent | A bounded worker an owner may invoke for validation, independent review, or specialist evidence |
-| Recovery summary | `00-handoff.md`, which records current evidence, decisions, and blockers |
-| Approval gate | A human decision on the current stage and proposed next scope |
+| `/apex-health` | Verify plugin manifest, Node 26 LTS, Python 3.15 with FTS5, `apex-mcp`, and `apex-azure-mcp` |
+| `/apex-onboard` | Add optional governance baselines, git hooks, repo hygiene, or CI IaC validation |
+| `/apex-start` | Start a new APEX delivery workflow (for example `freshconnect`) |
+| `/apex-resume` | Resume a paused or interrupted workflow from persisted session state |
+| `/apex-waf-assess` | Standalone read-only Well-Architected Framework and cost review |
+| `/apex-rfi-rfp` | Standalone compliance matrix and BoQ pricing verification |
 
-A main agent is not a skill or helper subagent. UI handoff buttons are no longer required, but the CodeGen-to-Deploy contract `05-iac-handoff.json` remains a required artifact. Neither it nor `00-handoff.md` is an approval token.
+## Visible orchestrator and hidden specialists
 
-## APEX agent inventory
+You interact with `APEX`. `APEX` dispatches 12 hidden specialist agents behind the scenes:
 
-The current Accelerator agent files are the source of truth. Do not copy a fixed count or model list into workshop notes. The Context Optimizer is a reference capability, not a participant challenge-path step.
-
-| Workflow step | Main agent | Responsibility |
+| Workflow step | Hidden specialist | Responsibility |
 |---|---|---|
-| Coordinate the workflow | `01-Orchestrator` | Bounded owner delegation, decisions, gates, and recovery |
-| Requirements | `02-Requirements` | `01-requirements.md` and initial SKU manifest |
-| Architecture | `03-Architect` | Architecture assessment and cost evidence |
-| Design, optional | `04-Design` | Diagrams and architecture decision records |
-| Governance, Step 3.5 | `04g-Governance` | Effective policy constraints in Markdown and JSON |
-| IaC planning | `05-IaC Planner` | Implementation plan and machine-readable contracts |
-| Bicep generation | `06b-Bicep CodeGen` | Bicep code and `05-iac-handoff.json` |
-| Terraform generation | `06t-Terraform CodeGen` | Terraform code and `05-iac-handoff.json` |
-| Bicep deployment | `07b-Bicep Deploy` | Deployment and policy-precheck evidence |
-| Terraform deployment | `07t-Terraform Deploy` | Deployment and policy-precheck evidence |
-| As-built documentation | `08-As-Built` | Requested documents grounded in observed state |
-| Diagnostics, optional in C7 | `09-Diagnose` | Scoped diagnostic analysis and authorized health report |
-| Interactive adversarial review, optional | `10-Challenger` | Coordinates an explicitly requested review and any separately authorized fixes |
-| Context audit, reference-only | `11-Context Optimizer` | Context-window recommendations; does not change agents or own a challenge step |
+| Step 1: Requirements | `requirements` | Captures goals, NFRs, compliance, budget, and IaC tool into `01-requirements.md` and `_meta/00-session-state.json` |
+| Step 2: Architecture | `architect`, `cost-estimate-subagent` | Evaluates WAF trade-offs and produces deterministic retail pricing via `apex_cost` |
+| Step 3: Design (optional) | `design` | Generates Python architecture diagrams and ADRs |
+| Step 3.5: Governance | `governance` | Queries live subscription and inherited Azure Policy assignments into `governance-constraints.json` |
+| Step 4: IaC Plan | `iac-planner` | Produces `04-implementation-plan.md` and `iac-contract.json` for AVM (Bicep) or AVM-TF (Terraform) |
+| Step 5: CodeGen | `codegen`, `iac-validate-subagent` | Generates IaC code, validates lint/build/security/governance rules, and emits `05-iac-handoff.json` |
+| Step 6: Deploy | `deploy`, `iac-preview-subagent`, `policy-precheck-subagent` | Runs `what-if` / `terraform plan`, executes live L3 policy prechecks (`PROCEED` or `BLOCK`), and applies after human approval |
+| Step 7: As-Built | `as-built` | Queries deployed Azure state read-only and writes evidence-backed documentation |
 
-The reviewed agent definitions do not pin models. Confirm the selected runtime can use an organization-permitted model and access the declared agents and tools. A model label or configuration entry alone does not prove that a task, review, or permission will work.
+## Adversarial reviews (`rubber-duck`)
 
-## Challenger reviews
-
-Workflow owners request the shared, independent `challenger-review-subagent` through native tasks. The authorized parent records the actual attributed result and checks its schema, provenance, and freshness. If an owner reports `REVIEW_REQUIRED` because nested tasks are unavailable, the Orchestrator relays the same reviewer as an independent sibling task; an unavailable or failed reviewer remains a blocker.
-
-`10-Challenger` is an optional interactive wrapper for an explicitly requested review or authorized fixes; selecting it is not the normal prerequisite for each stage. A preflight is not a review result. Missing, invalid, unrecorded, or stale findings block the affected gate; report the actual failure rather than substituting a self-review.
+Built-in read-only `rubber-duck` reviews artifacts before consequential stage gates, and `APEX` records findings and gate decisions through `apex_review` and `apex_session`.
 
 | Stage | Default review expectation |
 |---|---|
-| Requirements | One comprehensive review |
-| Architecture | One architecture review and a separate cost-feasibility review |
-| Optional design | No review by default; explicit opt-in |
-| Governance | Reconciliation review when required by the current constraints and workflow |
-| IaC plan | One comprehensive review |
-| Generated code | Deterministic validation; adversarial review is opt-in |
-| Deployment | No Challenger review by default; explicit authorization and current validation evidence are still required |
+| Requirements | Comprehensive `rubber-duck` review |
+| Architecture | Separate architecture and cost-feasibility reviews |
+| Optional design | Explicit opt-in |
+| Governance | Adversarial review of policy constraints and reconciliation |
+| IaC plan | Comprehensive `rubber-duck` review |
+| Generated code | Deterministic validation via `iac-validate-subagent` |
+| Deployment | Preview (`iac-preview-subagent`), live L3 policy precheck (`policy-precheck-subagent`), and explicit human approval |
 
-Preserve actual review attempts and findings, resolve blocking issues, and verify any required fresh review before approval. The architecture and cost lenses remain separate even when their tasks run concurrently.
+Resolve blocking findings before approving a gate. Missing, failed, or stale findings block progression.
 
 ## Approval gates during the workshop
 
 Pause for team approval after:
 
-- Requirements and their recorded independent findings.
-- Architecture, current cost evidence, and both required reviews.
-- Governance reconciliation when required.
-- The IaC plan and its review findings.
-- Code validation and the current preview, before separately authorizing deployment.
+- Requirements and recorded `rubber-duck` findings.
+- Architecture, deterministic `apex_cost` evidence, and architecture/cost reviews.
+- Governance discovery and reconciliation.
+- The IaC plan (`04-implementation-plan.md`, `iac-contract.json`) and its review findings.
+- Code validation, exact preview, and L3 policy precheck (`PROCEED`), before explicitly approving Step 6 `deploy`.
 - Deployment evidence, before treating the environment as verified.
 
-At a stage gate, **approve and continue** completes the step and dispatches the next named owner in the same chat. **Approve and pause** completes the step, transitions, updates the recovery summary, and stops with a resume command. Neither choice grants deployment permission.
+Challenge 4 changes material requirements (budget, secondary region, RTO/RPO). Let `APEX` reopen affected stages, supersede stale dependent evidence, preserve review history, and collect renewed approvals.
 
-New projects default to `practical-v1`, which batches routine work within the approved scope while retaining independent reviews and human gates. Each required artifact and lens has one initial review and, if needed, one ordinary closure review within its allowed scope. Existing projects remain on their legacy workflow until explicitly adopted with owner approval; do not edit state by hand or reset review history.
+## Deterministic pricing evidence
 
-For `practical-v1`, new delivery projects prompt for a policy source before Architecture (`target-verified` or `assumed-corp`). Select **target-verified policy evidence** (`target-verified`) for your dedicated team subscription rather than shared ALZ Corp (`assumed-corp`) assumptions so `04g-Governance` captures the active `microhack-*` policies. Governance may collect preliminary policy feasibility after approved requirements and within an authorized read scope, before final Architecture approval. This does not complete formal Governance or authorize Azure changes. Missing policy evidence leaves compatibility unverified.
+`cost-estimate-subagent` uses the deterministic 2-call `apex_cost` engine (`fetch_catalog` followed by `build_and_publish`) querying the public Azure Retail Prices API with 24-hour local caching, meter hashes, and 6-decimal rounding. `02-cost-estimate.json` is the initial target; a verified registered `COMPLETE` versioned estimate is also valid without an unversioned alias. Keep that JSON alongside `03-des-cost-estimate.md`.
 
-Challenge 4 changes material requirements. Reopen affected owners, invalidate stale dependent evidence, preserve review history, and obtain the required fresh reviews and approvals.
+Check currency, usage assumptions, and any USD-to-EUR conversion before comparing with the €500/€700 budget. Retail estimates are not actual Azure bills.
 
-## Pricing evidence
+## Prompting APEX
 
-The Architect uses the pricing worker's Azure MCP `pricing_get` retail evidence. The worker targets `02-cost-estimate.json` initially; a current registered, validated `COMPLETE` versioned estimate is also valid without an unversioned alias. Keep that JSON alongside `03-des-cost-estimate.md` and the separate cost review.
-
-Check source, currency, usage, and any conversion assumptions when comparing the estimate with the EUR budget. A documented, labeled Retail Prices API fallback is available to the worker in eligible cases; failed or missing prices are not guessed or treated as zero. Actual historical spend and forecasts use authenticated Azure Cost Management REST APIs, not retail estimates.
-
-## Prompting main agents
-
-Name the current project, the approved input artifacts, the requested scope, and what the agent must not do.
+Name the project, the current stage or artifact paths, the requested scope, and explicit boundaries.
 
 ```text
-Review the approved FreshConnect requirements in agent-output/freshconnect/01-requirements.md.
-Assess the architecture and cost feasibility for Sweden Central.
-Do not deploy resources.
-Return the architecture assessment and cost artifacts for team review.
+/apex-start
+Project: freshconnect (Nordic Fresh Foods).
+Region: swedencentral. IaC tool: bicep.
+Capture requirements from our scenario answers and run the review. Do not deploy.
 ```
 
-To check the required review, name the artifact and lens:
+To continue or inspect a specific stage:
 
 ```text
-Show the recorded independent comprehensive requirements review for
-agent-output/freshconnect/01-requirements.md.
-Identify stale evidence or blockers, and preserve the existing review attempts.
+/apex-resume freshconnect
+Proceed with Architecture and deterministic cost estimation using the approved
+agent-output/freshconnect/01-requirements.md. Do not deploy resources.
 ```
 
 For deployment, authorization must be explicit and scoped:
 
 ```text
-Use the approved Bicep handoff and current validation evidence for FreshConnect.
-Show the what-if result and stop for approval before applying changes.
+We reviewed the current what-if preview and policy-precheck PROCEED result for
+FreshConnect in subscription <subscription-id>, resource group rg-freshconnect-dev-swc.
+We approve Step 6 deployment for this exact scope.
 ```
 
-## Skills and instructions
+## Bundled MCP servers
 
-Skills live under `.github/skills/`. Current APEX repository skills use one `apex-` prefix. Representative examples include:
-
-| Skill | Purpose |
-|---|---|
-| `apex-workflow-engine` | Workflow entry, dependencies, handoffs, state, and recovery |
-| `apex-azure-defaults` | Azure naming, security, tags, regions, and AVM guidance |
-| `apex-azure-artifacts` | Required artifact structures |
-| `apex-azure-adr` | Architecture decision records |
-| `apex-python-diagrams` | Python-based architecture diagrams |
-| `apex-github-operations` | GitHub branches, commits, pull requests, and Actions |
-| `apex-unslop` | Manual prose cleanup that preserves technical contracts |
-
-Instructions under `.github/instructions/` apply repository rules to matching files. Skills and instructions do not grant deployment permission or bypass the owning agent's workflow contract.
-
-## MCP servers
-
-Use the root `.mcp.json` in your Accelerator-derived repository. The [reviewed Accelerator configuration](https://github.com/jonathan-vella/apex-accelerator/blob/9e7432ca90a9db86e9f85f28d3afd6db78d97c19/.mcp.json) declares:
+`apex@apex-plugins` bundles two stdio MCP servers (`plugins/apex/mcp.json`) that start automatically in your Copilot host:
 
 | Server | Workshop use |
 |---|---|
-| `github` | Repository context and permitted GitHub tools |
-| `azure-mcp` | Azure tools, including retail pricing and policy context |
+| `apex-mcp` | 8 local tools: `apex_session`, `apex_requirements`, `apex_cost`, `apex_governance`, `apex_iac`, `apex_review`, `apex_catalog`, `apex_health` |
+| `apex-azure-mcp` | Pinned `@azure/mcp@3.0.0` running read-only across 44 Azure namespaces |
 
-The portable file uses a top-level `mcpServers` object. Check the configuration and authentication in your actual workspace; the server list may change. This docs repository's Astro-only `.vscode/mcp.json` is separate from the participant configuration.
+Run `/apex-health` to confirm both servers start cleanly. Do not add a legacy `.vscode/mcp.json` for APEX in your workshop repository.
 
 ## Secrets and sensitive output
 
 - Never paste credentials, access keys, connection strings, or tokens into chat.
-- Use placeholders and managed identities where the workflow supports them.
+- Use managed identities and Key Vault references.
 - Review generated files and terminal output before committing.
 - Rotate a credential immediately if it appears in chat, output, or Git history.
-- A model response is not evidence that a secret was protected or that a deployment succeeded.
 
 ## Workshop workflow mapping
 
 | MicroHack challenge | APEX workflow use |
 |---|---|
-| 1. Requirements | Requirements artifact, Challenger review, and approval |
-| 2. Architecture | Architecture and cost evidence, separate reviews, and approval |
-| 3. Implementation | Optional design, governance, plan review, code generation, validation, deployment authorization, and deployment |
-| 4. DR curveball | Controlled change to affected requirements, architecture, governance, plan, code, reviews, and approvals |
-| 5. Load testing | Workshop validation evidence for the deployed workload |
-| 6. Documentation | Two requested documents from observed state, or planned-only drafts if deployment is missing, failed, or unaccepted |
-| 7. Diagnostics | Workshop quick card from current evidence; optional scoped `09-Diagnose` health report |
+| 1. Requirements | Step 1 (`requirements`), `rubber-duck` review, and approval |
+| 2. Architecture | Step 2 (`architect`, `cost-estimate-subagent`), optional Step 3 (`design`), reviews, and approval |
+| 3. Implementation | Step 3.5 (`governance`), Step 4 (`iac-planner`), Step 5 (`codegen`, `iac-validate-subagent`), Step 6 (`deploy`, `iac-preview-subagent`, `policy-precheck-subagent`) |
+| 4. DR curveball | Controlled reopen of affected stages, ADR, updated IaC or paper design, renewed reviews and approvals |
+| 5. Load testing | Workshop validation evidence (`k6` or Azure Load Testing) for the deployed workload |
+| 6. Documentation | Step 7 (`as-built`) partial two-document scope grounded in observed state, or planned-only drafts if undeployed |
+| 7. Diagnostics | Workshop quick card from current evidence; optional read-only diagnostics via `apex-azure-diagnostics` |
 | 8. Team showcase | Decisions, findings, approvals, evidence, results, and unresolved risks |
 
 Challenges 5, 7, and 8 are workshop stages rather than numbered APEX workflow steps.
 
 ## Recovery and blockers
 
-1. Preserve the error and current artifacts.
-2. Confirm that the correct template-derived repository is open in the Dev Container.
-3. Check the Copilot session target, permitted model, owner, required inputs, task capability, and MCP authentication.
-4. Inspect the actual review result and recording error; do not treat an unrecorded response as a receipt.
-5. Recover current state and evidence rather than reinitializing the project or editing state JSON:
+1. Preserve the exact error and current artifacts.
+2. Run `/apex-health` to verify plugin status, Node 26, Python 3.15 FTS5, and both MCP servers.
+3. Resume the workflow rather than reinitializing or hand-editing `_meta/00-session-state.json`:
 
    ```text
-   /apex-workflow-start resume freshconnect
+   /apex-resume freshconnect
    ```
 
-   The read-only `apex-recall handoff freshconnect --json` and `apex-recall show freshconnect --json` commands can help inspect the recovery context. `00-handoff.md` summarizes evidence and blockers, not permission.
-
-6. Ask the facilitator when a required tool, review, approval, or deployment scope remains blocked.
+4. Ask the facilitator when a required tool, policy, review, or deployment scope remains blocked.
 
 ## Quick reference
 
 | Item | Location |
 |---|---|
-| Main agents | `.github/agents/*.agent.md` |
-| Skills | `.github/skills/*/SKILL.md` |
-| Instructions | `.github/instructions/*.instructions.md` |
-| Repository-wide Copilot rules | `.github/copilot-instructions.md` |
-| Participant MCP configuration | `.mcp.json` |
+| Installed plugin | `~/.copilot/installed-plugins/` (`apex@apex-plugins`) |
 | Workflow artifacts | `agent-output/{project}/` |
+| Session state | `agent-output/{project}/_meta/00-session-state.json` |
 | Bicep projects | `infra/bicep/{project}/` |
 | Terraform projects | `infra/terraform/{project}/` |
 
@@ -229,4 +186,4 @@ Challenges 5, 7, and 8 are workshop stages rather than numbered APEX workflow st
 - [Quick Reference Card](../quick-reference-card/)
 - [Hints and Tips](../hints-and-tips/)
 - [Troubleshooting](../../reference/troubleshooting/)
-- [Current APEX workflow](https://apexops.pro/concepts/workflow/)
+- [APEX Seven-Step Delivery Workflow](https://apexops.pro/docs/workflows/delivery/)

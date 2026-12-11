@@ -28,14 +28,14 @@ export const implementationRouteHeaders = [
 export const implementationRouteRows = [
   [
     "Bicep",
-    "<code>05-IaC Planner</code>",
-    "<code>06b-Bicep CodeGen</code>",
+    "<code>iac-planner</code>",
+    "<code>codegen</code> (AVM)",
     "<code>infra/bicep/freshconnect/</code>",
   ],
   [
     "Terraform",
-    "<code>05-IaC Planner</code>",
-    "<code>06t-Terraform CodeGen</code>",
+    "<code>iac-planner</code>",
+    "<code>codegen</code> (AVM-TF)",
     "<code>infra/terraform/freshconnect/</code>",
   ],
 ];
@@ -48,16 +48,16 @@ export const implementationCommandHeaders = [
 export const implementationCommandRows = [
   [
     "Bicep",
-    "Bicep validation and preview evidence from 07b-Bicep Deploy",
+    "Validation via <code>iac-validate-subagent</code>, what-if preview via <code>iac-preview-subagent</code>, L3 check via <code>policy-precheck-subagent</code>, and apply via <code>deploy</code>",
   ],
   [
     "Terraform",
-    "Terraform validation and preview evidence from 07t-Terraform Deploy",
+    "Validation via <code>iac-validate-subagent</code>, plan preview via <code>iac-preview-subagent</code>, L3 check via <code>policy-precheck-subagent</code>, and apply via <code>deploy</code>",
   ],
 ];
 
 :::note[Challenge Info]
-⏱️ **45 min** · 🏆 **25 pts** · 🤖 `01-Orchestrator` or domain owners, shared reviewer, track-specific CodeGen and Deploy agents (optional `10-Challenger`)
+⏱️ **45 min** · 🏆 **25 pts** · 🤖 `APEX` (`governance`, `iac-planner`, `codegen`, `iac-validate-subagent`, `deploy`, `iac-preview-subagent`, `policy-precheck-subagent`, `rubber-duck`)
 📄 governance constraints, approved plan and contracts, IaC handoff, deployment evidence, and workflow diagram
 
 :::
@@ -83,19 +83,16 @@ deployed is not enough.
 
 ## Your Tasks
 
-In the VS Code Copilot harness, use `01-Orchestrator` to delegate these bounded
-owner tasks, or select the needed domain owners directly. Owners invoke the shared
-independent `challenger-review-subagent` where required and the authorized parent
-records the actual result. If a delegated owner cannot launch the reviewer,
-Orchestrator can relay the same review as an independent sibling. `10-Challenger` is
-an optional manual wrapper, not a required handoff.
+Continue in `APEX` (or run `/apex-resume freshconnect`). `APEX` dispatches each
+hidden specialist in sequence, runs `rubber-duck` reviews where required, and
+pauses at every human approval gate.
 
-1. **Discover governance (~5 min).** Have `04g-Governance` reuse current authorized preliminary evidence or discover effective subscription and inherited policy constraints in `04-governance-constraints.md` and `.json`. Complete any required independent reconciliation review and the Governance approval. Only complete discovery can establish that no constraints apply.
-2. **Plan the implementation (~8 min).** Have `05-IaC Planner` create `04-implementation-plan.md` and its machine-readable contracts. The Planner invokes the independent comprehensive review; resolve blocking findings, verify the recorded review is current, and approve the plan and contracts.
-3. **Generate one IaC track (~10 min).** Have `06b-Bicep CodeGen` or `06t-Terraform CodeGen` implement the approved track. Keep the plan and contracts read-only and retain `05-iac-handoff.json`. Code review is optional; deterministic validation is not.
-4. **Validate and preview (~7 min).** Run the selected track's deterministic checks and Bicep what-if or Terraform plan. Review and accept the exact current preview, then obtain the matching policy precheck. Validation and preview acceptance do not authorize deployment.
-5. **Authorize and deploy (~10 min).** Review the current preview, policy precheck, tenant, subscription, environment, operation, phase, budget, and matching code and parameters. If the checks permit apply, separately authorize the exact scope as a team before `07b-Bicep Deploy` or `07t-Terraform Deploy` changes Azure. Record the actual result in `06-deployment-summary.md`; if a gate blocks or deployment fails, preserve the exact blocker instead of claiming success.
-6. **Explain the compressed workshop path (~5 min).** Create `03-des-deployment-workflow.md` showing bounded Orchestrator delegation and results or missing-input requests returning to it, or direct-owner entry. Include independent reviews and human stage gates, CodeGen and the IaC handoff, validation, the exact preview and policy precheck, separate human deployment authorization, actual results, and repair paths back to the owner of each blocker.
+1. **Discover governance (~5 min).** `APEX` dispatches `governance` (Step 3.5) to query effective subscription and inherited Azure Policy assignments via `apex_governance` and `apex-azure-mcp`, classifying `Deny`, `Modify`, `DeployIfNotExists`, and `Audit` effects into `governance-constraints.json` (and Markdown summary). Resolve any reconciliation findings and approve Governance. Only complete discovery can establish that no constraints apply.
+2. **Plan the implementation (~8 min).** `APEX` dispatches `iac-planner` (Step 4) to create `04-implementation-plan.md` and `iac-contract.json` using AVM (Bicep) or AVM-TF (Terraform) according to `decisions.iac_tool`. Review `rubber-duck` findings, resolve blockers, and approve the plan and contracts.
+3. **Generate one IaC track (~10 min).** `APEX` dispatches `codegen` (Step 5) to implement the approved contract and `iac-validate-subagent` to run lint/build or `fmt`/`validate`, check AVM standards, RBAC, security baseline, and governance L2 compliance, and emit `05-iac-handoff.json`. Keep the approved plan read-only.
+4. **Preview and L3 policy precheck (~7 min).** `APEX` dispatches `iac-preview-subagent` (`az deployment what-if` or `terraform plan`) and `policy-precheck-subagent` (live L3 policy check returning `deploy_gate`: `PROCEED` or `BLOCK`). Validation and preview acceptance do not authorize deployment.
+5. **Authorize and deploy (~10 min).** Review the current preview, `policy-precheck-subagent` result, tenant, subscription, environment, operation, budget, and parameters. If checks return `PROCEED`, give explicit human approval in the session so `deploy` (Step 6) can apply the changes. While Step 6 is not `in_progress` with recorded approval, `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands. Record the actual result in `06-deployment-summary.md`; if a gate blocks or deployment fails, preserve the exact blocker instead of claiming success.
+6. **Explain the workshop delivery flow (~5 min).** Create `03-des-deployment-workflow.md` showing `APEX` orchestration, hidden specialist handoffs, `rubber-duck` reviews, human stage gates, `05-iac-handoff.json`, preview and L3 policy precheck, explicit deployment authorization, `pretool-guard.mjs`, and repair paths back to the owning specialist.
 
 <ExpandableTable
   title="IaC Agent Routes"
@@ -173,7 +170,7 @@ If you hit a deployment blocker, record three things before you ask the agent to
 
 - Governance discovery is not optional because the challenge is time-boxed.
 - A missing, partial, stale, or failed Azure policy query does not prove that no constraints exist.
-- `05-IaC Planner` owns plan corrections. CodeGen must not silently rewrite the approved plan.
+- `iac-planner` owns plan corrections. `codegen` must not silently rewrite the approved plan.
 - A missing or failed review or validation is not success, and a policy precheck `BLOCK` cannot be approved away. Generic approval, preview acceptance, and automatically answered forms do not grant human permission to apply.
 - Preserve the exact preview, policy, deployment, and application-health limits in the summary.
 - If an affected gate cannot pass, record the blocker and keep any C4 paper path distinct from completed work.

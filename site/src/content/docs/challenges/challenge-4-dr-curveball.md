@@ -16,7 +16,7 @@ next:
 ---
 
 :::note[Challenge Info]
-⏱️ **45 min** · 🏆 **10 pts** · 🤖 `01-Orchestrator` or affected domain owners, shared reviewer, and the selected CodeGen/Deploy track (optional `10-Challenger`) · 📄 `agent-output/freshconnect/03-des-adr-NNNN-ha-dr-strategy.md`, updated IaC or paper design, updated diagram
+⏱️ **45 min** · 🏆 **10 pts** · 🤖 `APEX` (affected hidden specialists + `rubber-duck` review) · 📄 `agent-output/freshconnect/03-des-adr-NNNN-ha-dr-strategy.md`, updated IaC or paper design, updated diagram
 
 :::
 
@@ -42,19 +42,17 @@ You must recommend a resilient path quickly, then show how it changes the design
 
 ## Your Tasks
 
-Use `01-Orchestrator` in the VS Code Copilot harness to delegate bounded work to
-the affected owners, or select those owners directly. Required reviews use the shared
-independent `challenger-review-subagent` and actual recorded results. If a delegated
-owner cannot launch the reviewer, Orchestrator can relay it as an independent sibling.
-`10-Challenger` is an optional manual wrapper, not a required step.
+Continue in `APEX` (or run `/apex-resume freshconnect`) so `APEX` reopens the
+affected hidden specialists, runs `rubber-duck` reviews, and tracks updated
+approvals through `apex_session` and `apex_review`.
 
-1. Record the changed budget, region, and recovery targets as material changes. Use the owner workflow and recall to reopen affected work, supersede dependent stale evidence and approvals, and preserve earlier findings, review attempts, and artifact history.
-2. Have `02-Requirements` revise the requirements and recovery targets. Resolve blocking findings from its automatically invoked independent review, verify the recorded result is current, and approve the revised Requirements before Architecture.
-3. Have `03-Architect` revise the architecture, SKU evidence, and source-backed cost for `swedencentral` and `germanywestcentral`. For `practical-v1`, check current authorized-target feasibility evidence against the revised regions before Architecture approval; return stale or incomplete evidence to Governance. Compare the current registered `COMPLETE` estimate, currency, usage, and any conversion assumptions with €700 per month; a verified versioned result does not need a second alias. Resolve blocking findings from the automatically invoked separate architecture and cost reviews, verify their actual recorded results are current, and approve the revised Architecture.
-4. Have `04-Design` write the ADR as `agent-output/freshconnect/03-des-adr-NNNN-ha-dr-strategy.md` (next ADR number) with context, decision, consequences, and rejected alternatives. Return any change to an approved architecture decision to the Architect.
-5. Reconcile affected governance and renew its required review and approval. Have `05-IaC Planner` revise the plan and contracts, invoke its independent review, and approve the revised code-generation contract after resolving blocking findings and verifying the recorded review is current. Reuse unchanged evidence only when it is still current for the changed inputs.
-6. Have the selected CodeGen owner update the IaC track, or document the parameterized paper design. For changed code, retain a current `05-iac-handoff.json` and validate it before any deployment request; do not invent a handoff for a paper design.
-7. Update the diagram and cost view in both cases. Before any revised deployment, review the new exact preview and current policy precheck; if checks permit apply, separately authorize the actual tenant, subscription, environment, operation, phase, budget, code, parameters, and scope. Otherwise state that the result remains a paper exercise.
+1. Record the changed budget, secondary region, and recovery targets as material changes. Let `APEX` reopen affected steps, supersede stale dependent evidence and approvals, and preserve earlier findings and artifact history.
+2. Have `APEX` dispatch `requirements` to revise the requirements and recovery targets. Resolve blocking `rubber-duck` findings, verify the recorded review is current, and approve the revised Requirements before Architecture.
+3. Have `APEX` dispatch `architect` and `cost-estimate-subagent` to revise the architecture, SKU choices, and deterministic `apex_cost` retail estimate for `swedencentral` and `germanywestcentral`. Check current policy feasibility against the revised regions before Architecture approval. Compare the current registered `COMPLETE` estimate, currency, usage, and any conversion assumptions with €700 per month; a verified versioned result does not need a second alias. Resolve blocking `rubber-duck` findings for architecture and cost, and approve the revised Architecture.
+4. Have `APEX` dispatch `design` to write the ADR as `agent-output/freshconnect/03-des-adr-NNNN-ha-dr-strategy.md` (next ADR number) with context, decision, consequences, and rejected alternatives. Return any change to an approved architecture decision to `architect`.
+5. Reconcile affected `governance` constraints and renew approval. Have `APEX` dispatch `iac-planner` to revise `04-implementation-plan.md` and `iac-contract.json`, resolve blocking `rubber-duck` findings, and approve the revised contract.
+6. Have `APEX` dispatch `codegen` and `iac-validate-subagent` to update the IaC track, or document the parameterized paper design. For changed code, retain a current `05-iac-handoff.json` and validate it before any deployment request; do not invent a handoff for a paper design.
+7. Update the diagram and cost view in both cases. Before any revised deployment, review the fresh `iac-preview-subagent` preview and `policy-precheck-subagent` L3 gate (`PROCEED` or `BLOCK`). Give explicit human approval for the revised scope before `deploy` applies changes; otherwise state that the result remains a paper exercise.
 
 | Challenge 3 outcome | What you do now |
 | --- | --- |

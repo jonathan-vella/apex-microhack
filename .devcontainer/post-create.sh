@@ -1,11 +1,10 @@
-#!/bin/sh
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
-# k6 load testing (challenge 5)
-# The k6 apt repo only ships amd64/i386; install from GitHub release for any arch.
-K6_VERSION=$(curl -fsSL "https://api.github.com/repos/grafana/k6/releases/latest" | grep '"tag_name"' | sed -E 's/.*"v([^"]+)".*/\1/')
-ARCH=$(dpkg --print-architecture)
-curl -fsSL "https://github.com/grafana/k6/releases/download/v${K6_VERSION}/k6-v${K6_VERSION}-linux-${ARCH}.tar.gz" \
-  | sudo tar xz --strip-components=1 -C /usr/local/bin k6-v${K6_VERSION}-linux-${ARCH}/k6
+# Verify Python 3.15 SQLite FTS5 support required by APEX recall
+python3 -c "import sqlite3; c = sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE t USING fts5(x)')"
 
-which k6 || { echo "ERROR: k6 installation failed"; exit 1; }
+# Install GitHub Copilot CLI and the APEX vNext plugin
+npm install -g @github/copilot
+copilot plugin marketplace add jonathan-vella/apex-plugins
+copilot plugin install apex@apex-plugins

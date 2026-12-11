@@ -108,7 +108,7 @@ This is intentional — infrastructure documentation needs consistency!
 <details>
 <summary>💡 Service Selection (click to reveal)</summary>
 
-Before asking the `03-Architect` agent, consider these questions:
+Before asking `APEX` (and `architect`), consider these questions:
 
 **Understanding the Requirements:**
 
@@ -239,7 +239,7 @@ What's the impact if it's compromised?
 
 **Example Bicep Security Pattern:**
 
-The raw `Microsoft.Storage/storageAccounts` resource below illustrates the underlying ARM security properties enforced by Azure Policy. During implementation, `06b-Bicep CodeGen` and `06t-Terraform CodeGen` compose Azure Verified Modules (AVM) by default.
+The raw `Microsoft.Storage/storageAccounts` resource below illustrates the underlying ARM security properties enforced by Azure Policy. During implementation, `codegen` composes Azure Verified Modules (AVM for Bicep or AVM-TF for Terraform) by default.
 
 ```bicep
 // Storage Account - what does each setting protect against?
@@ -279,7 +279,7 @@ If Azure Policies are enabled, you may see deployment errors like:
 
 **Required Bicep Settings:**
 
-These raw `Microsoft.Storage/storageAccounts`, `Microsoft.Sql/servers`, and `Microsoft.Web/sites` snippets illustrate the underlying ARM security properties enforced by Azure Policy. In the APEX workflow, `06b-Bicep CodeGen` and `06t-Terraform CodeGen` compose Azure Verified Modules (AVM) by default rather than authoring raw resource blocks directly.
+These raw `Microsoft.Storage/storageAccounts`, `Microsoft.Sql/servers`, and `Microsoft.Web/sites` snippets illustrate the underlying ARM security properties enforced by Azure Policy. In the APEX workflow, `codegen` composes Azure Verified Modules (AVM or AVM-TF) by default rather than authoring raw resource blocks directly.
 
 ```bicep
 // Storage Account - all required for policy compliance
@@ -350,7 +350,7 @@ var kvName = 'kv-${take(projectName, 8)}-${environment}-${take(uniqueSuffix, 6)}
 
 **Required Tags:**
 
-`Environment` and `Project` are required in this workshop because `Setup-GovernancePolicies.ps1` deploys live `Deny` policies (`microhack-require-environment-tag` and `microhack-require-project-tag`) on the team subscription. In APEX, live Azure Policy discovered in `04g-Governance` (`04-governance-constraints.json`) always defines the required tag contract; the APEX lowercase 9-tag set is the greenfield fallback when no tag policy applies at any inherited scope.
+`Environment` and `Project` are required in this workshop because `Setup-GovernancePolicies.ps1` deploys live `Deny` policies (`microhack-require-environment-tag` and `microhack-require-project-tag`) on the team subscription. In APEX, live Azure Policy discovered by `governance` (`governance-constraints.json`) always defines the required tag contract; the APEX lowercase 9-tag set is the greenfield fallback when no tag policy applies at any inherited scope.
 
 ```bicep
 var tags = {
@@ -518,7 +518,7 @@ Include:
 - Gaps and planned-only status if deployment is missing, failed, or unaccepted"
 ```
 
-💡 **Coaching tip**: Ask `08-As-Built` for the two documents required by Challenge 6, grounded in observed results. If deployment is missing, failed, or unaccepted, request both as planned-only drafts or gap reports, not a verified as-built suite.
+💡 **Coaching tip**: Ask `APEX` (`as-built` specialist) for the two documents required by Challenge 6, grounded in observed results. If deployment is missing, failed, or unaccepted, request both as planned-only drafts or gap reports, not a verified as-built suite.
 
 **Document Types to Consider:**
 
@@ -623,9 +623,9 @@ These checks do not authorize a restart, scaling, configuration change, enabling
 | Over-engineering MVP         | Keep it simple — you have one day.                  |
 | Forgetting deployment gates  | Review validation and preview, obtain scoped approval, or use the paper path if blocked |
 
-## Agent-Specific Tips
+## Specialist-Specific Tips
 
-### 02-Requirements (Challenge 1)
+### requirements (Challenge 1)
 
 **Instead of asking "what should I do?"**, ask:
 
@@ -635,7 +635,7 @@ These checks do not authorize a restart, scaling, configuration change, enabling
 
 💡 Be specific about business context, not just technical features.
 
-### 03-Architect (Challenge 2)
+### architect (Challenge 2)
 
 **Instead of "design my architecture"**, try:
 
@@ -645,7 +645,7 @@ These checks do not authorize a restart, scaling, configuration change, enabling
 
 💡 Question recommendations — ask "why this service?" not just "what service?"
 
-### 05-IaC Planner (Challenge 3)
+### iac-planner (Challenge 3)
 
 **Instead of "write Bicep"**, ask:
 
@@ -655,7 +655,7 @@ These checks do not authorize a restart, scaling, configuration change, enabling
 
 💡 Review the module structure before generating code.
 
-### 06b-Bicep CodeGen (Challenge 3)
+### codegen (Challenge 3)
 
 **Instead of "generate all the code"**, try:
 
@@ -665,15 +665,15 @@ These checks do not authorize a restart, scaling, configuration change, enabling
 
 💡 Iterate incrementally — don't generate everything at once.
 
-### 08-As-Built and 09-Diagnose (Challenges 6-7)
+### as-built and Diagnostics (Challenges 6-7)
 
-**For `08-As-Built`, instead of "document everything"**, ask:
+**For `as-built`, instead of "document everything"**, ask:
 
 - "Who is the audience for this documentation?"
 - "What specific problem does this document solve?"
 - "Generate [document type] for [audience] covering [scenarios]"
 
-For Challenge 7, create the workshop's `07-diagnostics-quick-card.md` from current architecture, load-test evidence, and any observed state. Optionally use `09-Diagnose` with a confirmed target, symptom, time range, and authorized read scope; its authorized `08-resource-health-report.md` is a separate artifact.
+For Challenge 7, create the workshop's `07-diagnostics-quick-card.md` from current architecture, load-test evidence, and any observed state. Optionally ask `APEX` with the `apex-azure-diagnostics` skill and a confirmed target, symptom, time range, and authorized read scope; an authorized `08-resource-health-report.md` is a separate artifact.
 
 ## Paper Exercise Fallback
 

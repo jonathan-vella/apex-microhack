@@ -12,7 +12,7 @@ All require the **Azure CLI** (`az`) and **PowerShell 7+** (`pwsh`), both pre-in
 :::note
 
 These scripts are **for facilitators only**. Participants do not need to run them.
-The scripts live in this documentation repository, not in the participant template repo.
+The scripts live in this documentation repository, not in participant workshop repositories.
 
 :::
 
@@ -20,7 +20,7 @@ The scripts live in this documentation repository, not in the participant templa
 
 :::caution
 
-These event policies are workshop controls. They do not replace APEX Governance Step 3.5. Participants must still use `04g-Governance` to discover effective policy constraints, preserve the Markdown and JSON artifacts, complete reconciliation when constraints exist, and approve the result before IaC planning.
+These event policies are workshop controls. They do not replace APEX Governance Step 3.5. Participants must still let `APEX` run `governance` to discover effective policy constraints, preserve the Markdown and JSON artifacts (`governance-constraints.json`), complete reconciliation when constraints exist, and approve the result before IaC planning.
 
 :::
 

@@ -16,7 +16,7 @@ next:
 ---
 
 :::note[Challenge Info]
-⏱️ **5 min** · 🏆 **5 pts** · 🤖 optional: `09-Diagnose` · 📄 `agent-output/freshconnect/07-diagnostics-quick-card.md`
+⏱️ **5 min** · 🏆 **5 pts** · 🤖 optional: `APEX` with `apex-azure-diagnostics` skill · 📄 `agent-output/freshconnect/07-diagnostics-quick-card.md`
 
 :::
 
@@ -49,13 +49,14 @@ scenario as an example, not a measured result.
 4. Define the escalation trigger and save the final card at the required path. Label
    planned checks and missing telemetry rather than presenting them as observed results.
 
-:::caution[Optional Diagnose run]
-The card can be written from existing artifacts without running `09-Diagnose`. For an
-optional investigation, select `09-Diagnose` directly. Confirm the symptom, target
-resource, time range, authorized read scope, and permission before diagnostic queries.
-If the target is unknown, use only an explicitly approved discovery scope to identify
-it; discovery does not authorize diagnosing every resource. When requested and
-authorized, the agent's native report is `agent-output/freshconnect/08-resource-health-report.md`,
+:::caution[Optional diagnostics run]
+The card can be written from existing artifacts without running live diagnostics. For an
+optional read-only investigation, ask `APEX` using the `apex-azure-diagnostics` skill
+and `apex-azure-mcp`. Confirm the symptom, target resource, time range, authorized read
+scope, and permission before running queries. If the target is unknown, use only an
+explicitly approved discovery scope to identify it; discovery does not authorize
+diagnosing every resource. When requested and authorized, an optional separate health
+report can be saved as `agent-output/freshconnect/08-resource-health-report.md`,
 separate from the scored card.
 
 Neither the card nor a read-only investigation authorizes restart, scaling,

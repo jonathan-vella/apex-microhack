@@ -16,7 +16,7 @@ next:
 ---
 
 :::note[Challenge Info]
-⏱️ **30 min** · 🏆 **20 pts** · 🤖 `01-Orchestrator` or `02-Requirements`, shared reviewer (optional `10-Challenger`) · 📄 requirements, SKU manifest, and review findings
+⏱️ **30 min** · 🏆 **20 pts** · 🤖 `APEX` (`requirements` specialist + `rubber-duck` review) · 📄 requirements, SKU manifest, and review findings
 
 :::
 
@@ -47,11 +47,11 @@ API Management (APIM) is out of scope for this POC due to time constraints.
 ## Your Tasks
 
 1. Review the scenario and write down the business constraints you cannot ignore: scale, budget, timeline, compliance, and team capacity.
-2. In the VS Code Copilot harness, start with `01-Orchestrator` to delegate a bounded Requirements task, or select `02-Requirements` directly. Provide the `freshconnect` project, scenario, and your current answers; let Requirements surface gaps, trade-offs, and open questions.
+2. Open Copilot Chat, Copilot CLI, or Copilot App, select the `APEX` agent, and run `/apex-start` (or prompt `APEX` directly) for project `freshconnect`. `APEX` dispatches the hidden `requirements` specialist; share the scenario and your current answers so it surfaces gaps, trade-offs, and open questions.
 3. Refine the output until it separates functional requirements, non-functional requirements, operational expectations, and compliance needs.
-4. Confirm the requirements and initial `sku-manifest.json` and `sku-manifest.md` are saved, with your answers and SKU preferences preserved.
-5. Requirements automatically invokes the shared independent `challenger-review-subagent`; the authorized parent records its actual result. If a delegated owner cannot launch the reviewer, Orchestrator can relay the same review as an independent sibling task. `10-Challenger` is an optional manual wrapper, not a required step.
-6. Resolve blocking findings in the owned artifact, verify the recorded review is current, and explicitly approve Requirements as a team before Architecture. This stage approval does not authorize deployment.
+4. Confirm `agent-output/freshconnect/01-requirements.md`, structured state under `agent-output/freshconnect/_meta/00-session-state.json`, and initial SKU preferences are saved.
+5. `APEX` runs an adversarial `rubber-duck` review and records the findings through `apex_review`.
+6. Resolve blocking findings in `01-requirements.md`, verify the recorded review is current, and explicitly approve Requirements as a team before Architecture. Stage approval does not authorize deployment.
 
 ## Key Decisions
 

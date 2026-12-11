@@ -74,7 +74,7 @@ export const quickDiagnosisRows = [
   ],
 ];
 
-Use this page to diagnose setup, Azure deployment, validation, and Accelerator agent issues during the MicroHack.
+Use this page to diagnose setup, plugin health, Azure deployment, validation, and APEX agent issues during the MicroHack.
 
 ## Quick Diagnosis
 
@@ -110,23 +110,20 @@ Use this page to diagnose setup, Azure deployment, validation, and Accelerator a
 
 ### Container fails to build
 
-**Symptoms**: "Build failed" or timeout when reopening in container.
+**Symptoms**: "Build failed" or timeout when reopening in the minimal runtime-only container.
 
 **Fixes**:
 
-1. Ensure Docker Desktop is running and has at least 4 GB of RAM allocated. Check the build log and access to `mcr.microsoft.com` and your approved package feeds.
-2. Microsoft employees should fully close VS Code and use the host launcher before opening the container. Other organizations should configure their approved feeds on the host. See [Setup Guide: create your repository](../../getting-started/setup/#setup-steps).
-3. If build-time feed settings changed, relaunch with those settings and run `Dev Containers: Rebuild Container`. Wait for post-create setup and check the package-source labels in the startup output.
-4. If the build still fails, preserve the error and ask your organization or facilitator. Do not disable TLS checks, bypass execution policy, or switch to unapproved public feeds.
-
-The participant container uses digest-pinned Azure Linux 4 preview. Ubuntu in WSL is the host, not the container. Codespaces requires separate event validation.
+1. Confirm Docker Desktop is running with at least 4 GB of RAM allocated and outbound access to `mcr.microsoft.com`, `ghcr.io`, `github.com`, `registry.npmjs.org`, and `pypi.org`.
+2. Verify `.devcontainer/devcontainer.json`, `.devcontainer/Dockerfile`, and `.devcontainer/post-create.sh` match the minimal runtime-only track from `jonathan-vella/apex-microhack`. See [Setup Guide: Dev Container Track](../../getting-started/setup/#dev-container-track).
+3. Run `Dev Containers: Rebuild Container` and inspect `postCreateCommand` output to confirm `@github/copilot` and `apex@apex-plugins` installed cleanly.
+4. If corporate proxies block container builds, switch to the local host track or ask your facilitator. Do not disable TLS checks.
 
 ### Extensions not loading
 
-**Symptoms**: Copilot Chat or Bicep extension missing after container starts.
+**Symptoms**: Copilot Chat, Bicep, or Terraform extension missing after container starts.
 
-**Fix**: The recommended extensions are in `.vscode/extensions.json`.
-Run `Extensions: Show Recommended Extensions` and install any that are missing.
+**Fix**: Install the extensions listed in `.devcontainer/devcontainer.json` (`github.copilot-chat`, `ms-azuretools.vscode-bicep`, `hashicorp.terraform`) and reload VS Code.
 
 ## Azure CLI
 
@@ -187,30 +184,37 @@ param location string = resourceGroup().location
 
 ### Selected model is not available
 
-**Symptoms**: A Copilot session or Accelerator agent cannot start with the selected model.
+**Symptoms**: `APEX` or a hidden specialist cannot start with the selected model.
 
 **Fixes**:
 
-1. Confirm the session uses the **Copilot** harness; choosing a model does not select the harness.
-2. Check your Copilot plan entitlements, the selected model, and organization model policy.
-3. Ask the GitHub organization or enterprise owner to resolve blocked access, or select a permitted model.
-4. Reload VS Code after any policy changes and retry the bounded capability check.
-
-Current Accelerator agent definitions do not pin a model. Do not edit an agent file or invent a model pin to hide an access failure.
+1. Check your Copilot plan entitlements, the selected model, and your organization's model policy.
+2. Select an organization-permitted model and retry `/apex-health`.
+3. Reload VS Code after any policy changes.
 
 ### Agent not appearing in Chat
 
-**Symptoms**: An interactive agent such as `01-Orchestrator` does not appear in the agent picker.
+**Symptoms**: `APEX` does not appear in the Copilot agent picker.
 
 **Fixes**:
 
-1. Confirm that you opened the template-derived repository, not this documentation repository.
-2. Confirm the repository is open in its Dev Container.
-3. Verify the expected files exist under `.github/agents/`.
-4. Reload VS Code with `Developer: Reload Window`.
-5. Compare the repository with the current APEX Accelerator if files are missing.
+1. Confirm `apex@apex-plugins` is installed via Copilot CLI:
 
-Do not enable a legacy discovery setting as a substitute for loading the current repository configuration.
+   ```bash
+   copilot plugin list
+   ```
+
+2. If missing, install it:
+
+   ```bash
+   copilot plugin marketplace add jonathan-vella/apex-plugins
+   copilot plugin install apex@apex-plugins
+   ```
+
+3. Do not install a second copy inside VS Code; duplicate installs cause conflicting agent registrations.
+4. On Windows + WSL2, verify that Copilot and the plugin are installed on the same host OS (Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories).
+5. Reload VS Code with `Developer: Reload Window` and run `/apex-health`.
+6. If your repository still has copied legacy `.github/agents/` or `.vscode/mcp.json` entries from `apex-accelerator`, remove them so legacy numbered agents do not conflict with the plugin.
 
 ### Agent produces incomplete output
 
@@ -218,73 +222,62 @@ Do not enable a legacy discovery setting as a substitute for loading the current
 
 **Fixes**:
 
-1. Break large requests into smaller steps
-2. Provide explicit file paths when referencing artifacts
-3. Preserve the actual task error and ask `01-Orchestrator` to continue the remaining authorized work, or use the recovery steps below
-4. Review the resulting artifacts and recorded findings; an incomplete response is not a completed review or stage approval
+1. Break large requests into smaller steps.
+2. Provide explicit file paths when referencing artifacts.
+3. Run `/apex-resume freshconnect` to continue from the persisted `_meta/00-session-state.json` state.
+4. Review the resulting artifacts and recorded findings; an incomplete response is not a completed review or stage approval.
 
 ### Native task or independent review fails
 
-**Symptoms**: An owner cannot be dispatched, a reviewer fails, or findings are missing even though the agent appeared in Chat.
+**Symptoms**: `APEX` cannot dispatch a hidden specialist or `rubber-duck` review fails.
 
 **Fixes**:
 
-1. Check the **Copilot** session target, selected model policy, correct Accelerator repository, and availability of the declared native agent and task tools. Run the configuration checks in [setup step 9](../../getting-started/setup/#setup-steps). Retry only when the workflow permits and within the existing attempt budget.
-2. If a delegated owner returns `REVIEW_REQUIRED` because it cannot launch a nested task, the Orchestrator can invoke the same `challenger-review-subagent` as an independent sibling and return the actual recorded result to the owner.
-3. If a reviewer ran but its receipt is missing, preserve the real task result and recording error. Ask the owner or facilitator to investigate the existing review recorder and provenance checks; do not call it an unavailable reviewer merely to start a new review.
-4. If the parent reviewer, tool, or model is genuinely unavailable, stop the affected stage and escalate. Do not fabricate findings, reset review attempts, self-review, or use the optional `10-Challenger` wrapper to hide a failed automatic review.
+1. Run `/apex-health` to verify Node 26, Python 3.15 with FTS5, `apex-mcp`, and `apex-azure-mcp`.
+2. Confirm your organization permits the selected model and subagent tools in your Copilot host. See [Setup Steps](../../getting-started/setup/#setup-steps).
+3. If a review fails or returns a recording error, preserve the exact error and retry within the workflow. Do not fabricate findings, self-review, or hand-edit `_meta/00-session-state.json`.
+4. If the host or model policy blocks subagents, escalate to the facilitator.
 
 ### MCP servers not working
 
-**Symptoms**: A GitHub or Azure MCP server declared by the Accelerator returns an error or is unavailable.
+**Symptoms**: `apex-mcp` or `apex-azure-mcp` fails to start or returns errors.
 
 **Fixes**:
 
-1. Inspect root `.mcp.json` in the template-derived repository and identify the failing `github` or `azure-mcp` server. The portable configuration uses a top-level `mcpServers` object.
-2. Preserve the exact startup or authentication error.
-3. Confirm account and organization policy permits the declared server.
-4. For Azure-backed tools, confirm Azure sign-in and subscription context where required. For startup failures, check access to the approved package feed.
-5. Reload VS Code with `Developer: Reload Window`.
-6. Compare your MCP configuration with the [reviewed Accelerator configuration](https://github.com/jonathan-vella/apex-accelerator/blob/9e7432ca90a9db86e9f85f28d3afd6db78d97c19/.mcp.json). Do not add servers that have not been reviewed as a workaround.
+1. Run `/apex-health` and read the exact runtime or MCP error.
+2. Confirm Node.js is `26 LTS` (`>=26.13.1`) and Python is `>=3.15` with SQLite FTS5 (`python3 -c "import sqlite3; c = sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE t USING fts5(x)')"`).
+3. For `apex-azure-mcp`, confirm Azure CLI sign-in (`az account show`) and subscription context when running live Azure checks.
+4. Confirm you do not have conflicting legacy APEX entries in `.vscode/mcp.json` or `.mcp.json`.
+5. Reload VS Code (`Developer: Reload Window`) or restart Copilot CLI.
 
 GitHub reference: [Configure MCP server access](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-server-access)
 
-APEX reference: [MCP server integration](https://apexops.pro/concepts/how-it-works/mcp-integration/)
+APEX reference: [MCP servers](https://apexops.pro/docs/architecture/mcp-servers/)
 
 ### Pricing evidence is missing or incomplete
 
-**Symptoms**: Architecture has a cost summary but no current complete pricing result, or Azure MCP pricing fails.
+**Symptoms**: Architecture has a cost summary but no current `COMPLETE` pricing JSON, or `apex_cost` fails.
 
-1. Preserve the exact startup, tool-discovery, authentication, or pricing error. An unavailable tool does not by itself prove an Azure authentication failure.
-2. Check the current registered pricing JSON, initially `02-cost-estimate.json`, for `COMPLETE` status, matching meter identifiers, usage, currency, and source evidence. A valid registered versioned result can also be current.
-3. The pricing worker may use its [documented direct Retail Prices API fallback](https://github.com/jonathan-vella/apex-accelerator/blob/9e7432ca90a9db86e9f85f28d3afd6db78d97c19/.github/skills/apex-azure-defaults/references/pricing-guidance.md#constrained-direct-api-fallback) only for eligible MCP failures or ambiguities and must retain labelled evidence and the existing request budget. Otherwise stop and escalate; do not guess prices or invent a successful estimate.
-4. Compare the returned currency and usage assumptions with the EUR budget and document any conversion. Retail estimates are not actual spend; historical spend and forecasts use authorized Cost Management REST calls through `az rest`.
+1. Run `/apex-health` to verify `apex-mcp` is running and outbound HTTPS to the Azure Retail Prices API is permitted.
+2. Check the current registered pricing JSON (initially `02-cost-estimate.json`, or a verified current versioned result) for `COMPLETE` status, meter hashes, usage, and currency.
+3. Do not guess prices or invent an estimate when `apex_cost` fails; preserve the error and escalate.
+4. Compare the returned currency and usage assumptions with the EUR budget and document any conversion. Retail estimates are not actual spend.
 
 ### Resume a paused or interrupted workflow
 
 **Symptoms**: A stage was approved and paused, a task was interrupted, or the chat lost context.
 
-In Copilot Chat, use the project's resume command:
+In Copilot Chat, Copilot CLI, or Copilot App, run:
 
 ```text
-/apex-workflow-start resume freshconnect
+/apex-resume freshconnect
 ```
 
-For read-only inspection inside the participant container, run:
-
-```bash
-apex-recall handoff freshconnect --json
-apex-recall show freshconnect --json
-```
-
-The recovery summary `00-handoff.md` helps identify the current owner and evidence; it is not an approval. Preserve existing findings, attempts, and approvals. Do not hand-edit `00-session-state.json`, reinitialize the project, or reset review history to force progress. A resumed or replacement task still needs its original scope and any separate human authorization.
-
-New projects use `practical-v1`; older projects do not adopt it automatically. Follow the [workflow adoption guidance](https://github.com/jonathan-vella/apex-accelerator/blob/9e7432ca90a9db86e9f85f28d3afd6db78d97c19/.github/skills/apex-workflow-engine/references/practical-workflow.md) for any owner-approved migration.
+`APEX` reads persisted state from `agent-output/freshconnect/_meta/00-session-state.json`. Preserve existing findings, attempts, and approvals. Do not hand-edit `00-session-state.json`, reinitialize the project, or reset review history to force progress.
 
 ## Validation and Linting
 
-Run the commands in this section from the root of your working repository created
-from the accelerator template, not from this documentation repo.
+If your team enabled optional CI or lint hooks through `/apex-onboard`, run those validation commands from the root of your workshop repository. For docs site maintenance in `apex-microhack`, run `npm run lint:md` and `npm run build` in `site/`.
 
 ### `npm run lint:md` fails
 
@@ -418,9 +411,9 @@ If you cannot resolve a policy error after checking the table above, ask your fa
 
 1. Check the deployment status in the Azure portal (Resource group → Deployments)
 2. Look for the specific resource that failed and its error message
-3. Preserve the exact error and escalate to the facilitator or the selected
-   `07b-Bicep Deploy` or `07t-Terraform Deploy` agent. Participants must not
-   substitute direct Azure CLI deployment for the approved agent path.
+3. Preserve the exact error and escalate to the facilitator or `APEX` (`deploy`
+   specialist). Participants must not bypass `pretool-guard.mjs` or substitute
+   direct Azure CLI deployment for the approved agent path.
 
 ---
 
