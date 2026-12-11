@@ -13,7 +13,7 @@ prev:
 ---
 
 :::note[Challenge Info]
-⏱️ **60 min** · 🏆 **10 pts** · 🤖 optional: `04-Design` · 📄 Live presentation using all prior artifacts
+⏱️ **60 min** · 🏆 **10 pts** · 🤖 optional: `APEX` (`design` specialist) · 📄 Live presentation using all prior artifacts
 
 :::
 

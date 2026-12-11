@@ -13,8 +13,8 @@ sidebar:
 ## Key Actions at a Glance
 
 1. **Before the event** → Run the [Participation Gate](../../getting-started/setup/#participation-gate)
-2. **First 10 minutes** → Open the Dev Container; check the Copilot session target, permitted model, agents, tools, and root `.mcp.json`
-3. **APEX stages** → Use the Orchestrator or a direct owner, inspect required independent reviews, and approve the stage
+2. **First 10 minutes** → Open your clean workshop repo (local host or minimal Dev Container) and run `/apex-health`
+3. **APEX stages** → Select `APEX`, run `/apex-start` (or `/apex-resume freshconnect`), inspect `rubber-duck` reviews, and approve each stage
 4. **End of day** → Team lead confirms the authorized cleanup scope, deletes resources, and verifies cleanup
 
 ---
@@ -65,34 +65,31 @@ sidebar:
 
 ---
 
-## Custom Agents
+## APEX Agents and Slash Commands
 
-In VS Code, choose the **Copilot** session target separately from the model. Start with `01-Orchestrator` for bounded native delegation, or select a domain owner directly. The team still makes stage decisions and separately authorizes deployment.
+Select `APEX` in Copilot Chat, Copilot CLI, or Copilot App. `APEX` is the single visible orchestrator; it dispatches 12 hidden specialists and built-in `rubber-duck` reviews while pausing at every human gate.
 
-| Agent | Purpose | Challenges |
+| Slash command | Purpose |
+| --- | --- |
+| `/apex-health` | Verify plugin, Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp` |
+| `/apex-onboard` | Add optional governance baselines, git hooks, or CI validation |
+| `/apex-start` | Start a new workflow (`freshconnect`) |
+| `/apex-resume` | Resume a paused or interrupted workflow (`/apex-resume freshconnect`) |
+
+| Hidden specialist | Purpose | Challenges |
 | --- | --- | --- |
-| **01-Orchestrator** | Coordinate authorized owner tasks, gates, and recovery | All, optional entry point |
-| **02-Requirements** | Capture requirements and initial SKU evidence | 1, 4 revision |
-| **03-Architect** | Assess architecture and cost feasibility | 2, 4 revision |
-| **04-Design** | Create optional diagrams and ADRs | 2, 4 |
-| **04g-Governance** | Discover and reconcile effective Azure Policy constraints | 3, 4 revision |
-| **05-IaC Planner** | Create the implementation plan and contracts | 3, 4 revision |
-| **06b-Bicep CodeGen** | Generate the approved Bicep track | 3, 4 |
-| **06t-Terraform CodeGen** | Generate the approved Terraform track | 3, 4 |
-| **07b-Bicep Deploy** | Deploy the authorized Bicep scope | 3, 4 |
-| **07t-Terraform Deploy** | Deploy the authorized Terraform scope | 3, 4 |
-| **08-As-Built** | Generate requested documentation from actual evidence | 6 |
-| **09-Diagnose** | Investigate a confirmed scope and symptom; optional for the card | 7 |
-| **10-Challenger** | Optional interactive review and authorized fixes | 1-4 |
-| **11-Context Optimizer** | Audit Copilot context usage and recommend improvements; reference-only | — |
+| **requirements** | Capture requirements and initial SKU evidence | 1, 4 revision |
+| **architect** + **cost-estimate-subagent** | WAF architecture assessment and deterministic `apex_cost` retail estimate | 2, 4 revision |
+| **design** | Optional Python architecture diagrams and ADRs | 2, 4 |
+| **governance** | Discover live subscription and inherited Azure Policy constraints | 3, 4 revision |
+| **iac-planner** | Create `04-implementation-plan.md` and `iac-contract.json` (Bicep AVM or Terraform AVM-TF) | 3, 4 revision |
+| **codegen** + **iac-validate-subagent** | Generate IaC code, validate lint/security/governance rules, emit `05-iac-handoff.json` | 3, 4 |
+| **deploy** + **iac-preview-subagent** + **policy-precheck-subagent** | Run `what-if` / `terraform plan`, L3 policy precheck (`PROCEED`/`BLOCK`), and apply after explicit human approval | 3, 4 |
+| **as-built** | Generate requested documentation from observed Azure state | 6 |
 
-The reviewed agent definitions do not pin models. Check that the selected runtime, organization-permitted model, agents, and declared tools are available. The Context Optimizer is reference-only and does not replace an owner or a human approval gate.
+**Safety guard**: `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands in APEX workspaces until Step 6 is `in_progress` and explicit human approval is recorded.
 
-**How to use**: `Ctrl+Alt+I` → choose the Copilot target and `01-Orchestrator` or a direct owner → provide current artifacts and scope → inspect actual recorded review findings → resolve blockers → decide the stage gate. Required reviews use the independent `challenger-review-subagent`; Architecture and cost have separate lenses.
-
-**Continue or pause**: Approve and continue dispatches the next named owner in the same chat; approve and pause saves recovery context. Resume with `/apex-workflow-start resume freshconnect`. Missing or stale review evidence blocks the affected gate; preflight or a chat response alone is not a review receipt. New projects use `practical-v1`; existing projects remain legacy until owner-approved adoption.
-
-**Recovery vs. deployment**: `00-handoff.md` is a recovery summary, not approval. `05-iac-handoff.json` remains the CodeGen-to-Deploy artifact. Before deployment, separately approve the current preview and exact tenant, subscription, target, and operation.
+**Resume**: Use `/apex-resume freshconnect` after a pause or in a new chat session. Never hand-edit `_meta/00-session-state.json` to force progress.
 
 ---
 
@@ -111,12 +108,11 @@ The reviewed agent definitions do not pin models. Check that the selected runtim
 
 ## Essential CLI Commands
 
-Participant deployment is agent-owned. Use the approved `07b-Bicep Deploy` or
-`07t-Terraform Deploy` owner, directly or through Orchestrator, after the team reviews
-current validation and separately authorizes the current preview and exact scope.
-Participants can use the read-only and local validation examples below. Resource
-creation and direct deployment commands are for facilitators; the team lead owns
-cleanup. Each consequential action requires authorization for its exact scope.
+Participant deployment is agent-owned through `APEX` (`deploy` specialist) after
+reviewing `iac-preview-subagent`, `policy-precheck-subagent` (`PROCEED`), and
+giving explicit human approval for the exact scope. Participants can use the
+read-only and local validation examples below. Resource creation and direct
+deployment commands are for facilitators; the team lead owns cleanup.
 
 ```bash
 az account show --query name -o tsv

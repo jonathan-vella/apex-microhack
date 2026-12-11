@@ -1,44 +1,25 @@
-# Dev Container — APEX MicroHack
+# Dev Container — APEX vNext Runtime
 
-This dev container provides the complete environment for running the MicroHack workshop and building the documentation site.
+This minimal runtime-only dev container gives workshop participants a clean environment for APEX vNext (`apex@apex-plugins`) when local host installation is restricted on corporate laptops.
 
-## What's Included
+It includes zero synced agents, zero copied skills, and zero workspace MCP files. The plugin installs into `~/.copilot/installed-plugins/` during `postCreateCommand`.
 
-| Tool | Source | Purpose |
+## Included Runtimes
+
+| Tool | Version | Purpose |
 |---|---|---|
-| Node.js + npm | 24.x | Astro Starlight site + markdownlint-cli2 |
-| Azure CLI (az) | Latest | Azure resource management |
-| Bicep CLI | Latest | Infrastructure as Code |
-| GitHub CLI (gh) | Latest | Repository and PR management |
-| Python 3 + pip | 3.12 | Scripting utilities |
-| PowerShell (pwsh) | 7.x | Workshop automation scripts |
-| k6 | Latest | Load testing (challenge 5) |
+| Node.js + npm | 26 | Runs `apex-mcp`, `apex-azure-mcp`, and `pretool-guard.mjs` |
+| Python | 3.15 (with SQLite FTS5) | Recall index and architecture diagrams |
+| Azure CLI (`az`) | Latest | Live Azure Policy discovery, previews, and Step 6 deploy |
+| Bicep CLI (`bicep`) | Latest (via Azure CLI) | Bicep build, lint, and ARM preflight |
+| Terraform (`terraform`) | Latest | Terraform fmt, validate, and plan |
+| GitHub Copilot CLI (`@github/copilot`) | Latest | Plugin install and CLI sessions |
+| APEX plugin (`apex@apex-plugins`) | Latest | `APEX` agent, 12 hidden specialists, skills, and bundled MCP servers |
 
-VS Code extensions — Azure Bicep, Azure CLI Tools, PowerShell, Azure Resource Groups, Markdown linting, YAML support, Mermaid preview, Astro.
+## Using This Container in a Workshop Repository
 
-## Getting Started
-
-### 1. Open in Dev Container
-
-In VS Code: `Ctrl+Shift+P` → **Dev Containers: Reopen in Container**
-
-### 2. Start the Astro Dev Server
-
-```sh
-cd site
-npm install
-npm run dev
-```
-
-### 3. Preview the Site
-
-Open <http://localhost:4321/> in your browser. Port 4321 is auto-forwarded.
-
-## Useful Commands
-
-| Command | Purpose |
-|---|---|
-| `cd site && npm run dev` | Start dev server with live reload |
-| `cd site && npm run build` | Build site for production |
-| `cd site && npm run lint:md` | Lint all Markdown files |
-| `cd site && npm run preview` | Preview production build locally |
+1. Copy `.devcontainer/` into your clean workshop repository.
+2. Open the repository in VS Code and run **Dev Containers: Reopen in Container** (`Ctrl+Shift+P`).
+3. Wait for `postCreateCommand` to install `@github/copilot` and `apex@apex-plugins`.
+4. Run `/apex-health` in Copilot Chat or Copilot CLI to verify Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp`.
+5. Run `/apex-onboard` if your team wants optional governance baselines, git hooks, or CI validation workflows.

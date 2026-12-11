@@ -27,12 +27,13 @@ Key terms and definitions for APEX.
 | The platform being built | **FreshConnect** | the app, the project (when referring to the scenario) |
 | Azure deployment language | **Bicep** or **Terraform** | ARM templates (unless comparing) |
 | AI assistant | **GitHub Copilot** | Copilot (alone is acceptable), AI, the agent (when referring to the product) |
-| Specific AI persona | **Agent** (e.g., `02-Requirements`) | bot, assistant |
+| Specific AI persona | **Agent** or **Specialist** (e.g., `APEX`, `requirements`, `architect`) | bot, assistant, legacy numbered names (`01-Orchestrator`, `02-Requirements`) |
 | Scoring document | **Scoring rubric** | rubric, scorecard |
-| Working repository | **APEX Accelerator** (`apex-accelerator`) | starter repo, base repo |
+| APEX plugin | **APEX plugin** (`apex@apex-plugins`) | retired `apex-accelerator` template repo |
+| Working repository | **Workshop repository** (clean private repo) | starter repo, template clone |
 | This documentation repo | **Docs repo** (`apex-microhack`) | main repo, source repo |
 | Team subscription model | **One subscription per team** | shared subscription (prohibited) |
-| MCP server access | **Accelerator MCP configuration** | retired fixed server lists or one policy setting presented as universal |
+| MCP server access | **Bundled plugin MCP servers** (`apex-mcp`, `apex-azure-mcp`) | workspace `.mcp.json` or `.vscode/mcp.json` for APEX |
 | Post-event resource deletion | **Cleanup** | teardown, decommission |
 
 ## Azure Product Names
@@ -70,7 +71,7 @@ design decision, its context, and consequences. Generated with the `apex-azure-a
 validate team submissions, manually override published scores, assign awards,
 manage teams, and upload JSON score files. Compare with **Member**.
 
-**Agent** — A specialized role with declared tools and responsibilities. Agents are defined in `.github/agents/*.agent.md`; the reviewed definitions do not pin a model.
+**Agent** — A specialized role packaged inside `apex@apex-plugins`. `APEX` is the single visible orchestrator; it dispatches 12 hidden specialist agents (`requirements`, `architect`, `design`, `governance`, `iac-planner`, `codegen`, `deploy`, `as-built`, `cost-estimate-subagent`, `iac-validate-subagent`, `iac-preview-subagent`, `policy-precheck-subagent`).
 
 **Approval Gate** — A human decision after reviewing current artifacts, findings, and proposed next scope. The team can approve and continue or approve and pause; deployment needs separate approval of its current preview and exact scope.
 
@@ -88,10 +89,6 @@ declaratively. Files use the `.bicep` extension.
 workflow steps. There are 8 challenges progressing from requirements through
 deployment, documentation, diagnostics, and a final showcase.
 
-**Conductor** — Historical persona label for `01-Orchestrator`. The Orchestrator can delegate bounded work to domain owners, while retaining human gates and separate authorization for consequential actions.
-
-**Context Optimizer** — `11-Context Optimizer`, a reference capability that audits Copilot context use and recommends improvements. It does not edit agents or own a participant challenge-path handoff.
-
 **Conventional Commits** — A commit message format (`type: description`) used
 for automated versioning. Enforced by commitlint and lefthook.
 
@@ -101,8 +98,7 @@ disaster recovery requirements.
 
 ## D
 
-**Dev Container** — A Docker-based development environment defined in
-`.devcontainer/devcontainer.json`. Provides consistent tooling for all contributors.
+**Dev Container** — A minimal runtime-only Docker development environment defined in `.devcontainer/devcontainer.json` (Node 26, Python 3.15 with FTS5, `az`, `bicep`, `terraform`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`). Optional alternative to local host installation for locked-down corporate laptops.
 
 **Diagram** — A Mermaid workflow diagram explains delegation, decisions, and return paths. An optional rendered Azure architecture diagram uses `apex-python-diagrams` and has Python source, editable SVG, and PNG outputs.
 
@@ -138,7 +134,7 @@ submission and review, but it is not included in this repository.
 
 ## M
 
-**MCP** — Model Context Protocol. The reviewed participant Accelerator's root `.mcp.json` declares `github` and `azure-mcp` under `mcpServers`. This docs repo's Astro-only `.vscode/mcp.json` serves website maintenance and is separate.
+**MCP** — Model Context Protocol. `apex@apex-plugins` bundles two stdio MCP servers (`apex-mcp` with 8 local tools and read-only `apex-azure-mcp` using `@azure/mcp@3.0.0` across 44 namespaces). This docs repo's Astro-only `.vscode/mcp.json` serves website maintenance and is separate.
 
 **Member** — A Leaderboard App role (`member` in SWA). Members can view the
 leaderboard, see their own team's score breakdown, register their attendee
@@ -152,7 +148,7 @@ profile, and submit scores for their own team. Compare with **Admin**.
 
 ## P
 
-**Persona** — A historical display name or icon associated with an agent. Use the exact agent identifier, such as `02-Requirements`, for workflow instructions.
+**Persona** — A historical display name or icon associated with a legacy numbered agent. In APEX vNext, use `APEX` and the unnumbered specialist names (`requirements`, `architect`, `governance`, `iac-planner`, `codegen`, `deploy`, `as-built`).
 
 **Platform Engineering** — The discipline of designing and building
 standardized, self-service toolchains and workflows that enable infrastructure
@@ -164,11 +160,11 @@ by GitHub Copilot.
 
 ## R
 
-**Recovery** — Restoring current decisions, evidence, and blockers using `apex-recall` and `00-handoff.md`. Resume FreshConnect with `/apex-workflow-start resume freshconnect`; do not reinitialize existing work or edit state JSON to force progress.
+**Recovery** — Restoring current decisions, evidence, and blockers from `agent-output/{project}/_meta/00-session-state.json`. Resume FreshConnect with `/apex-resume freshconnect`; do not reinitialize existing work or hand-edit state JSON to force progress.
 
-**Retail Cost Estimate** — Pricing-worker evidence for planned or deployed SKUs, primarily from Azure MCP `pricing_get`, with a labeled direct-API fallback in eligible cases. A current registered `COMPLETE` estimate includes source, currency, and usage; it is not an actual-spend bill.
+**Retail Cost Estimate** — Deterministic 2-call `apex_cost` (`fetch_catalog` + `build_and_publish`) pricing evidence generated by `cost-estimate-subagent` against the public Azure Retail Prices API with 24-hour local caching, meter hashes, and 6-decimal rounding. A current registered `COMPLETE` estimate includes source, currency, and usage; it is not an actual-spend bill.
 
-**Review** — Independent assessment by `challenger-review-subagent`, with actual attributed findings recorded and checked for freshness and provenance. Architecture and cost use separate lenses. `10-Challenger` is an optional interactive wrapper, not a required manual step; missing or stale review evidence is not approval.
+**Review** — Adversarial assessment by built-in read-only `rubber-duck`, with findings and gate decisions recorded by `APEX` through `apex_review` and `apex_session`. Architecture and cost use separate lenses; missing or stale review evidence blocks progression.
 
 ## S
 
@@ -176,13 +172,13 @@ by GitHub Copilot.
 105 points across eight scored categories plus up to 25 bonus points for advanced features
 like zone redundancy and private endpoints.
 
-**Skill** — Reusable instructions under `.github/skills/*/SKILL.md`. Invocation flags determine whether a skill can load automatically or requires explicit invocation.
+**Skill** — Reusable instructions packaged inside `apex@apex-plugins` (`skills/*/SKILL.md`), including slash commands such as `/apex-health`, `/apex-onboard`, `/apex-start`, and `/apex-resume`.
 
 **Submission** — A score payload submitted by a team member through the
 Leaderboard App. Submissions enter a `Pending` state and must be approved
 by an admin before they affect the published leaderboard.
 
-**Subagent** — A bounded helper used by an owning agent for a permitted task such as validation, pricing, preview, or independent review. `challenger-review-subagent` is the shared reviewer; the main agent `10-Challenger` is an optional interactive wrapper.
+**Subagent** — A bounded hidden specialist or focused worker dispatched by `APEX` (`cost-estimate-subagent`, `iac-validate-subagent`, `iac-preview-subagent`, `policy-precheck-subagent`) or the built-in `rubber-duck` reviewer.
 
 ## V
 

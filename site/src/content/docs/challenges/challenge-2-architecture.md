@@ -16,7 +16,7 @@ next:
 ---
 
 :::note[Challenge Info]
-⏱️ **30 min** · 🏆 **25 pts** · 🤖 `01-Orchestrator` or `03-Architect`, `04g-Governance`, shared reviewer; optional `04-Design` and `10-Challenger` · 📄 architecture, cost, reviews, and optional design artifacts
+⏱️ **30 min** · 🏆 **25 pts** · 🤖 `APEX` (`architect`, `cost-estimate-subagent`, `governance`, `rubber-duck`; optional `design`) · 📄 architecture, cost, reviews, and optional design artifacts
 
 :::
 
@@ -42,13 +42,13 @@ must balance capability, cost, and operational complexity.
 
 ## Your Tasks
 
-1. Read the approved C1 requirements and SKU manifest. Identify decisions that still need architecture judgment.
-2. In the VS Code Copilot harness, use `01-Orchestrator` to delegate bounded work to `03-Architect`, or select the Architect directly. Supply the approved inputs and ask for an Azure Well-Architected Framework assessment and SKU evidence.
-3. For a new `practical-v1` project, select **target-verified policy evidence** (`target-verified`) for your dedicated team subscription rather than shared ALZ Corp (`assumed-corp`) assumptions so `04g-Governance` captures the active `microhack-*` policies. Authorize `04g-Governance` to collect preliminary `04-policy-feasibility.json` after Requirements approval, using the confirmed subscription and subscription-and-inherited policy read scope. Orchestrator can delegate this, or you can select Governance directly. This read-only collection is not formal Governance approval or permission to change Azure; a missing target, failed query, or partial coverage leaves Architecture provisional.
-4. Have the Architect obtain source-backed retail pricing from the pricing worker, using Azure MCP pricing or, after an eligible MCP failure or ambiguity, the worker's documented first-party fallback. Require a current `COMPLETE` JSON result and `03-des-cost-estimate.md`; confirm the parent registers the actual result and source-evidence paths in the project index or handoff. `02-cost-estimate.json` is the initial target; a verified current versioned result is also valid on its own. Check source freshness and that the estimate matches the current SKUs, regions, quantities, currency, and usage; document any conversion assumptions before comparing it with €500 per month.
-5. The Architect automatically invokes the shared independent `challenger-review-subagent` for a comprehensive architecture review and a separate cost-feasibility review; the authorized parent records the actual results. If a delegated owner cannot launch the reviewer, Orchestrator can relay it as an independent sibling. `10-Challenger` is an optional manual wrapper, not a required step.
-6. Resolve blocking findings in the owning artifacts, verify both review results and required policy and pricing evidence are current, and explicitly approve Architecture as a team.
-7. Use `04-Design` only when a diagram or ADR helps explain the approved design. Preserve the separate review evidence and its actual paths.
+1. Read the approved C1 requirements. Identify decisions that still need architecture judgment.
+2. Continue in `APEX` (or run `/apex-resume freshconnect`). `APEX` dispatches the hidden `architect` specialist to evaluate design options against the five Azure Well-Architected Framework pillars.
+3. If your workflow prompts for a policy source before Architecture (`target-verified` or `assumed-corp`), select **target-verified policy evidence** (`target-verified`) for your dedicated team subscription so `governance` captures the active `microhack-*` policies rather than assuming shared ALZ Corp defaults. Preliminary read-only policy checks do not replace formal Step 3.5 Governance or authorize Azure changes.
+4. `APEX` dispatches `cost-estimate-subagent`, which uses the deterministic 2-call `apex_cost` engine (`fetch_catalog` followed by `build_and_publish`) against the Azure Retail Prices API. Require a current `COMPLETE` JSON result and `03-des-cost-estimate.md`. `02-cost-estimate.json` is the initial target; a verified current versioned result is also valid on its own. Confirm the estimate matches your current SKUs, regions, quantities, currency, and usage, and document any conversion assumptions before comparing it with €500 per month.
+5. `APEX` runs adversarial `rubber-duck` reviews for architecture and cost feasibility and records the results through `apex_review`.
+6. Resolve blocking findings in the architecture and cost artifacts, verify both reviews and pricing evidence are current, and explicitly approve Architecture as a team.
+7. Ask `APEX` to dispatch the optional `design` specialist only when a Python architecture diagram or ADR helps explain the approved design.
 
 ## Key Decisions
 

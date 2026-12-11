@@ -4,8 +4,8 @@ Thanks for improving the APEX MicroHack documentation and facilitator materials.
 
 ## Scope
 
-This repository contains the **workshop docs site**, **facilitator guides**, and **governance scripts**.
-Participant work happens in the [APEX Accelerator](https://github.com/jonathan-vella/apex-accelerator) template repo. Changes to agents, skills, the dev container, or Bicep/Terraform scaffolds belong there, not here.
+This repository contains the **workshop docs site**, **facilitator guides**, **minimal runtime-only dev container**, and **governance scripts**.
+Participant workflows run through the [APEX plugin](https://github.com/jonathan-vella/apex-plugins) (`apex@apex-plugins`) installed into any clean repository. Changes to APEX agents, skills, hooks, or MCP servers belong in the APEX plugin repository, not here.
 
 ## Local development
 

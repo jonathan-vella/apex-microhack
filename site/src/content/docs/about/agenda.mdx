@@ -18,27 +18,27 @@ export const challengeSummaryHeaders = [
 ];
 
 export const challengeSummaryRows = [
-  ["1", "Requirements Capture", "30 min", "20", "<code>02-Requirements</code> with independent review"],
+  ["1", "Requirements Capture", "30 min", "20", "<code>APEX</code> (<code>requirements</code> + <code>rubber-duck</code> review)"],
   [
     "2",
     "Architecture Design",
     "30 min",
     "25",
-    "<code>03-Architect</code> with separate architecture and cost reviews; optional <code>04-Design</code>",
+    "<code>APEX</code> (<code>architect</code>, <code>cost-estimate-subagent</code>, <code>rubber-duck</code>; optional <code>design</code>)",
   ],
   [
     "3",
     "IaC Implementation &amp; Deploy",
     "45 min",
     "25",
-    "<code>04g-Governance</code>, <code>05-IaC Planner</code>, CodeGen, and matching Deploy owner with authorization",
+    "<code>APEX</code> (<code>governance</code>, <code>iac-planner</code>, <code>codegen</code>, <code>deploy</code> + preview/policy subagents)",
   ],
   [
     "4",
     "DR Curveball &amp; Deploy",
     "45 min",
     "10",
-    "<code>03-Architect</code>, optional <code>04-Design</code>, the selected CodeGen and Deploy owners, and required reviews",
+    "<code>APEX</code> (affected specialists + <code>rubber-duck</code> reviews)",
   ],
   [
     "5",
@@ -52,14 +52,14 @@ export const challengeSummaryRows = [
     "Documentation",
     "15 min",
     "5",
-    "<code>08-As-Built</code>",
+    "<code>APEX</code> (<code>as-built</code>)",
   ],
   [
     "7",
     "Diagnostics",
     "5 min",
     "5",
-    "Workshop quick card; optional <code>09-Diagnose</code>",
+    "Workshop quick card; optional <code>apex-azure-diagnostics</code>",
   ],
   ["8", "Team Showcase 🎤", "60 min", "10", "(presentation)"],
 ];
@@ -120,9 +120,9 @@ export const challengeSummaryRows = [
 
 **Bonus targets**: Zone Redundancy (+5), Private Endpoints (+5), Multi-Region DR (+10), Managed Identities (+5)
 
-`01-Orchestrator` can coordinate the owners through native tasks, or teams can
-select a specialist directly. Human stage approvals and separate deployment
-authorization remain required.
+`APEX` is the single visible orchestrator; it dispatches the 12 hidden
+specialists and `rubber-duck` reviews while keeping human stage approvals and
+explicit deployment authorization required.
 
 :::note
 
@@ -209,7 +209,7 @@ Use this short buffer to unblock teams, confirm deployments, and reset before th
 | Time  | Activity                                     |
 | ----- | -------------------------------------------- |
 | 15:15 | **Challenge 6: Documentation**               |
-| 15:25 | Request scoped documentation from **08-As-Built** |
+| 15:25 | Request scoped documentation from `APEX` (`as-built`) |
 | 15:30 | **Challenge 7: Diagnostics**                 |
 | 15:35 | Prep begins                                  |
 | 15:50 | Showcase starts                              |
@@ -240,7 +240,8 @@ pitch, 2-minute Q&A, stakeholder questions, facilitator feedback, and transition
 
 ## Quick Reference
 
-- **Template Repo**: [github.com/jonathan-vella/apex-accelerator](https://github.com/jonathan-vella/apex-accelerator)
+- **APEX Plugin**: [github.com/jonathan-vella/apex-plugins](https://github.com/jonathan-vella/apex-plugins) (`apex@apex-plugins`)
+- **APEX Docs**: [apexops.pro](https://apexops.pro/)
 - **Workshop Docs**: [microhack.apexops.pro](https://microhack.apexops.pro/)
 - **Challenges**: [microhack/challenges/](../../challenges/)
 - **Facilitator Guide**: Shared separately with coaches

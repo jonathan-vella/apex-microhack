@@ -16,7 +16,7 @@ next:
 ---
 
 :::note[Challenge Info]
-⏱️ **15 min** · 🏆 **5 pts** · 🤖 `08-As-Built` · 📄 `07-operations-runbook.md` + 1 additional `07-*.md` document
+⏱️ **15 min** · 🏆 **5 pts** · 🤖 `APEX` (`as-built` specialist) · 📄 `07-operations-runbook.md` + 1 additional `07-*.md` document
 
 :::
 
@@ -43,8 +43,7 @@ workshop story.
 ## Your Tasks
 
 1. Pick the two highest-value audiences for FreshConnect right now.
-2. Use `08-As-Built` directly, or ask `01-Orchestrator` to coordinate a bounded task.
-   Explicitly request a **partial two-document scope**: `agent-output/freshconnect/07-operations-runbook.md`
+2. Ask `APEX` to dispatch `as-built` (Step 7) for a **partial two-document scope**: `agent-output/freshconnect/07-operations-runbook.md`
    and one named additional `07-*.md` document, such as `07-design-document.md` or
    `07-backup-dr-plan.md`. Provide the audiences, relevant artifacts, and any approved
    Azure read scope.
@@ -121,7 +120,7 @@ ideas, and keep the output tight enough that another team could use it without c
 ## Watch Out
 
 - Two documents for the same audience usually means you skipped a more valuable gap.
-- Do not let `08-As-Built` generate generic Azure background that does not help
+- Do not let `as-built` generate generic Azure background that does not help
   FreshConnect.
 - The required operations guide still needs concrete steps, not architecture prose alone.
 - Do not describe planned resources, checks, or test results as observed. If evidence

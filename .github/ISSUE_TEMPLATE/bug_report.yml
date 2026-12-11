@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Participants working in the template repo should file bugs against
-        [apex-accelerator](https://github.com/jonathan-vella/apex-accelerator) instead.
+        Issues with APEX plugin agents, skills, hooks, or MCP servers belong in
+        [apex-plugins](https://github.com/jonathan-vella/apex-plugins) instead.
   - type: input
     id: location
     attributes:

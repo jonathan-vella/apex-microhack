@@ -18,9 +18,11 @@ A curated collection of guides to help you prepare for the key tools used in thi
 | Custom agents and delegation | [Read the VS Code guide](https://code.visualstudio.com/docs/agent-customization/custom-agents) |
 | MCP configuration formats | [Read the VS Code reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) |
 
-## GitHub Copilot
+## GitHub Copilot and APEX
 
 | Resource | Link |
 |---|---|
 | Quickstart for GitHub Copilot | [Read on GitHub Docs](https://docs.github.com/en/copilot/get-started/quickstart) |
 | Tips for building with GitHub Copilot | [View tutorials](https://github.com/features/copilot/tutorials) |
+| APEX vNext Quickstart | [Read on apexops.pro](https://apexops.pro/docs/start-here/quickstart/) |
+| APEX Seven-Step Delivery Workflow | [Read on apexops.pro](https://apexops.pro/docs/workflows/delivery/) |
