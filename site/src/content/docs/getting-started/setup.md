@@ -154,7 +154,7 @@ Confirm your network allows outbound HTTPS to:
 | GitHub Copilot | `copilot.github.com`, `api.githubcopilot.com`, `*.githubusercontent.com` |
 | Azure | `*.azure.com`, `*.microsoft.com`, `login.microsoftonline.com` |
 | Microsoft Learn and APEX docs | `learn.microsoft.com`, `apexops.pro` |
-| npm and PyPI (plugin/runtime install) | `registry.npmjs.org`, `pypi.org` |
+| `npm` and PyPI (plugin/runtime install) | `registry.npmjs.org`, `pypi.org` |
 | Terraform registry | `registry.terraform.io` |
 | Container registries (Dev Container track) | `mcr.microsoft.com`, `ghcr.io` |
 
