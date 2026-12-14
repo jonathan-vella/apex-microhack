@@ -106,8 +106,8 @@ APEX vNext runs on either a local host or a minimal runtime-only Dev Container. 
 
 | Track | Best for | What it installs |
 |---|---|---|
-| **Local host** | Machines where you can install Node 26, Python 3.15, and Azure/IaC CLIs natively (Windows, WSL2, Linux, macOS) | Host runtimes + `apex@apex-plugins` in `~/.copilot/installed-plugins/` |
-| **Minimal Dev Container** | Locked-down corporate laptops where local runtime installs are restricted | Runtime-only container (Node 26, Python 3.15 with FTS5, `az`, `bicep`, `terraform`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`) with zero synced agents or workspace MCP files |
+| **Local host** | Machines where you can install Node 26, Python 3.15, and Azure/IaC CLIs natively (Windows, WSL2, Linux, and macOS on Apple Silicon / M1+ with Homebrew) | Host runtimes + `apex@apex-plugins` in `~/.copilot/installed-plugins/` |
+| **Minimal Dev Container** | Locked-down corporate laptops where local runtime installs are restricted, or Intel Macs (alternatively use GitHub Codespaces or Remote Linux) | Runtime-only container (Node 26, Python 3.15 with FTS5, `az`, `bicep`, `terraform`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`) with zero synced agents or workspace MCP files |
 
 <details>
 <summary>Local host runtime prerequisites</summary>
@@ -116,15 +116,15 @@ APEX vNext runs on either a local host or a minimal runtime-only Dev Container. 
 |---|---|---|
 | GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions |
 | Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, and `pretool-guard.mjs` |
-| Python | `>=3.15` with SQLite FTS5 | Recall index and diagram generation |
+| Python | `>=3.15.0` with SQLite FTS5 | Recall index and diagram generation |
 | Azure CLI (`az`) | `>=2.55.0` | Live Azure Policy discovery, previews, and Step 6 deploy |
 | Bicep CLI (`bicep`) | `>=0.21.0` | Bicep build, lint, and ARM preflight (Bicep track) |
 | Terraform (`terraform`) | `>=1.11.0` | `terraform fmt`, `validate`, and `plan` (Terraform track) |
 | Git | Current stable | Repository version control |
 
-Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories, `PATH` entries, and Azure CLI token caches. Pick one host per workspace and run both Copilot and Azure CLI inside that same host.
+Automated setup scripts are available in [`jonathan-vella/apex-plugins`](https://github.com/jonathan-vella/apex-plugins): `setup-windows.ps1` (pass `-WithAzureTools` on Windows), `setup-macos.sh` on Apple Silicon macOS (Homebrew), and `setup-linux.sh` on Linux/WSL2. See [APEX Host setup](https://apexops.pro/docs/start-here/host-setup/) for platform-specific install commands.
 
-See [APEX Host setup](https://apexops.pro/docs/start-here/host-setup/) for platform-specific install commands.
+Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories, `PATH` entries, and Azure CLI token caches. Pick one host per workspace and run both Copilot and Azure CLI inside that same host.
 
 </details>
 
@@ -232,7 +232,7 @@ copilot plugin marketplace add github/awesome-copilot
 copilot plugin install apex@awesome-copilot
 ```
 
-Reload VS Code or Copilot App after installing so the host picks up `~/.copilot/installed-plugins/`.
+Reload VS Code or Copilot App after installing so the host picks up `~/.copilot/installed-plugins/`. On Windows, close VS Code and Copilot App before updating or uninstalling the plugin so running MCP server processes do not lock plugin files.
 
 </details>
 
