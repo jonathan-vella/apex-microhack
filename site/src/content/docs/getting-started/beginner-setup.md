@@ -28,15 +28,21 @@ Pick one host OS per workspace. Windows and WSL2 keep separate `~/.copilot/insta
 
 ## Step 2: Install core software
 
-Install the tools for your chosen track:
+:::tip
+
+**Fast path (Windows 11 with `winget`):** To install the Local host runtimes automatically instead of downloading each installer manually, run `setup-windows.ps1 -WithAzureTools` from [`jonathan-vella/apex-plugins`](https://github.com/jonathan-vella/apex-plugins). See [APEX Host setup](https://apexops.pro/docs/start-here/host-setup/) for full instructions.
+
+:::
+
+Or install the tools manually for your chosen track:
 
 | Software | Install link | Notes |
 |---|---|---|
 | **Visual Studio Code** | [Download VS Code](https://code.visualstudio.com/) | Install `github.copilot-chat` (and `ms-vscode-remote.remote-containers` for the Dev Container track) |
 | **Git** | [Download Git](https://git-scm.com/) | Or use [GitHub Desktop](https://desktop.github.com/) |
-| **Node.js 26 LTS** | [Download Node.js](https://nodejs.org/) | Required locally for `apex-mcp` and `apex-azure-mcp` (preinstalled in Dev Container) |
-| **Python 3.15+** | [Download Python](https://www.python.org/) | Must include SQLite FTS5 (preinstalled in Dev Container) |
-| **GitHub Copilot CLI** | `npm install -g @github/copilot` | Requires `>=1.0.115` (preinstalled in Dev Container) |
+| **Node.js 26 LTS** | [Download Node.js](https://nodejs.org/) | Requires `>=26.13.1` locally for `apex-mcp` and `apex-azure-mcp` (preinstalled in Dev Container) |
+| **Python 3.15+** | [Download Python](https://www.python.org/) | Requires `>=3.15.0` with SQLite FTS5 (preinstalled in Dev Container) |
+| **GitHub Copilot CLI** | `winget install GitHub.Copilot` (or `npm install -g @github/copilot`) | Requires `>=1.0.115` (preinstalled in Dev Container) |
 | **Azure CLI + Bicep** | [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli-windows) | Run `az bicep install` after installing Azure CLI (preinstalled in Dev Container) |
 | **Terraform** | [Install Terraform](https://developer.hashicorp.com/terraform/install) | Required for the Terraform track (preinstalled in Dev Container) |
 | **Docker Desktop** | [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/) | Required only if you use the minimal Dev Container track |
