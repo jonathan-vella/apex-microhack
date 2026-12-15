@@ -1,10 +1,10 @@
-# FjordDirect Legacy Workload (Challenge 2 Starter)
+# FjordDirect Legacy Workload (Challenge 1 Starter)
 
 This folder contains the intentionally flawed legacy Bicep template for **FjordDirect** (Stockholm, Sweden), a cold-chain logistics client engaging **Acme Cloud Practice** for pre-modernization discovery.
 
 ## Purpose
 
-Use this folder as the read-only IaC input for **Challenge 2** (`/apex-waf-assess` with `source: iac`, `action_register: true`, and `visual_charts: true`).
+Use this folder as the read-only IaC input for **Challenge 1 (Assess)** (`/apex-waf-assess` with `source: iac`, `action_register: true`, and `visual_charts: true`).
 
 ## Planted 5-Pillar WAF Gaps
 

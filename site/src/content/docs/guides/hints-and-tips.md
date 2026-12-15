@@ -21,7 +21,7 @@ Goal:
 [What artifact or decision you need right now]
 
 Context:
-[FreshConnect business facts, constraints, and prior artifact path]
+[MedFresh business facts, constraints, and prior artifact path]
 
 Decisions I need to make:
 - [decision 1]
@@ -36,8 +36,8 @@ usable workshop artifacts.
 
 ## WAF Decision Prompts
 
-Use these when you need sharper architecture trade-offs in Challenges 2-4 or a better
-defense in Challenge 7:
+Use these when you need sharper architecture trade-offs in Challenges 1-3 or a better
+defense in Challenge 5:
 
 - **Reliability:** What fails first, and how quickly does the business need to recover?
 - **Security:** What data or access path creates the highest risk if we simplify too far?
@@ -47,7 +47,7 @@ defense in Challenge 7:
 
 ## Diagram Choices
 
-- For the Challenge 3 workflow, use Mermaid to show bounded owner delegation, independent review, team approvals, and return paths. A workflow arrow does not authorize deployment.
+- For the Challenge 2-3 workflow, use Mermaid to show bounded owner delegation, independent review, team approvals, and return paths. A workflow arrow does not authorize deployment.
 - For an optional rendered Azure architecture diagram, `apex-python-diagrams` uses `scripts/dlib.py` and produces a Python source, editable SVG, and PNG. WAF and cost charts use the skill's `scripts/diagram_io.py` helper. These rendered diagrams are distinct from the Mermaid workflow.
 
 ## Understanding Agent Output Templates
@@ -112,7 +112,7 @@ Before asking `APEX` (and `architect`), consider these questions:
 
 **Understanding the Requirements:**
 
-- What are the key capabilities FreshConnect needs? (web portal, API, database, file storage, secrets, monitoring)
+- What are the key capabilities MedFresh needs? (web portal, API, database, file storage, secrets, monitoring)
 - How many concurrent users need to be supported at peak?
 - What's the growth trajectory? (seasonal spikes, planned expansion)
 
@@ -133,7 +133,7 @@ Before asking `APEX` (and `architect`), consider these questions:
 **Prompt the architect agent with business context:**
 
 ```
-"Design Azure architecture for FreshConnect: farm-to-table delivery platform
+"Design Azure architecture for MedFresh: farm-to-table delivery platform
 serving 500 concurrent users, with order management, inventory tracking,
 and delivery scheduling. Budget: €500/month. GDPR compliant (EU region).
 Small team needs managed services."
@@ -234,7 +234,7 @@ Identify gaps and recommend controls."
 ```
 
 💡 **Coaching tip**: Security isn't a checklist — it's about understanding _what_
-you're protecting and _why_. What data does FreshConnect store?
+you're protecting and _why_. What data does MedFresh store?
 What's the impact if it's compromised?
 
 **Example Bicep Security Pattern:**
@@ -366,13 +366,13 @@ var tags = {
 ### Multi-Region DR
 
 <details>
-<summary>🌍 Multi-Region DR (Challenge 3 v2 Track)</summary>
+<summary>🌍 Multi-Region DR (Challenge 2 Default Brief)</summary>
 
 **Discovery Questions:**
 
-When designing the Challenge 3 Multi-Region Active-Passive DR extension, ask:
+When designing the Challenge 2 EMEA Multi-Region Active-Passive DR offering (`RTO <= 1 hour`, `RPO <= 15 minutes`), ask:
 
-1. **Business Impact**: What does "disaster recovery" mean for FreshConnect?
+1. **Business Impact**: What does "disaster recovery" mean for MedFresh?
    - If swedencentral goes down, what business operations must continue?
    - What's the cost of 1 hour of downtime? 4 hours? 24 hours?
    - Which data can you afford to lose? (RPO question)
@@ -395,7 +395,7 @@ When designing the Challenge 3 Multi-Region Active-Passive DR extension, ask:
 **Prompt Engineering for DR:**
 
 ```
-"Update FreshConnect architecture for disaster recovery:
+"Update MedFresh architecture for disaster recovery:
 - Primary: swedencentral
 - Secondary: germanywestcentral
 - RTO: 4 hours, RPO: 1 hour
@@ -412,7 +412,7 @@ it's about identifying what _must_ survive and what recovery time the business c
 ### Documentation
 
 <details>
-<summary>📚 Documentation (Challenge 6)</summary>
+<summary>📚 Planned-State Handover Drafts (Challenge 3)</summary>
 
 **The Documentation Question:**
 
@@ -442,7 +442,7 @@ Whether the infrastructure is deployed or remains a plan, will your team underst
 **Prompt Engineering for Documentation:**
 
 ```
-"Generate operational runbook for FreshConnect targeted at on-call engineers.
+"Generate operational runbook for MedFresh targeted at on-call engineers.
 
 Context:
 - Use current deployment evidence to identify actual regions and resources
@@ -456,7 +456,7 @@ Include:
 - Gaps and planned-only status if deployment is missing, failed, or unaccepted"
 ```
 
-💡 **Coaching tip**: Ask `APEX` (`as-built` specialist) for the two documents required by Challenge 6, grounded in observed results. If deployment is missing, failed, or unaccepted, request both as planned-only drafts or gap reports, not a verified as-built suite.
+💡 **Coaching tip**: Ask `APEX` (`as-built` specialist) for the two documents required by Challenge 3, grounded in observed results. If deployment is missing, failed, or unaccepted, request both as planned-only drafts or gap reports, not a verified as-built suite.
 
 **Document Types to Consider:**
 
@@ -482,32 +482,28 @@ Include:
 
 ## Specialist-Specific Tips
 
-### `/apex-waf-assess` (Challenge 2)
+### `/apex-waf-assess` (Challenge 1: Assess)
 
 - Always pass `action_register: true` and `visual_charts: true` for IaC-only assessments so `.xlsx` and PNG/SVG outputs are generated.
 - Label retail estimates clearly; missing runtime telemetry or billing data is **unknown**, never `$0.00`.
 
-### `requirements`, `architect`, and `design` (Challenge 3)
+### `requirements`, `architect`, and `design` (Challenge 2: Design)
 
-- Keep Step 1 tied to Nordic Fresh Foods' v2 constraints (EU GDPR, `€700/month`, RTO/RPO).
+- Keep Step 1 tied to Acme's EMEA v2 constraints (EU GDPR, `€700/month`, `RTO <= 1 hour`, `RPO <= 15 minutes`).
 - Confirm USD-to-EUR conversion assumptions before approving Step 2's deterministic `apex_cost` JSON.
 - Stop cleanly after Step 3 (4K `dlib.py` diagram + ADR).
 
-### CoE Consumer Adaptation & `what-if` (Challenge 4)
+### CoE Consumer Adaptation, `what-if` & Planned-State `as-built` (Challenge 3: Deliver)
 
-- Keep imported `agent-output/university/` and `infra/bicep/university/` untouched; make all consumer edits in `infra/bicep/freshconnect-consumer/`.
-- Write live policy discovery only to gitignored `agent-output/university/tmp/`.
+- Keep imported `agent-output/university/` and `infra/bicep/university/` untouched; make all consumer edits in `infra/bicep/medfresh-consumer/`.
+- Write live policy discovery only to gitignored `agent-output/university/tmp/` (or use the labeled offline static comparison fallback).
 - Capture both exit status and diagnostics from `az deployment sub what-if`, including any unanalyzed nested-deployment resources.
+- Explicitly request a **planned-state draft/gap scope** from `as-built` grounded in `infra/bicep/medfresh-consumer/` and `06-preview-summary.md`, and never claim Step 6 deployment completion or observed live endpoints.
 
-### `/apex-rfi-rfp` (Challenge 5)
+### `/apex-rfi-rfp` (Challenge 4: Win)
 
 - Run `audit_pursuit_skus_and_rates.py` on the companion JSON/pricing-bundle fixtures (`skandiamart-draft-skus.json`, `skandiamart-draft-pricing-bundle.json`), not directly on `.xlsx`.
 - Run `xlsx_ast_cache.py --verify` in two steps: first on the original workbook to catch the `>255`-char footer (preserving SHA-256), then on a footer-fixed working copy to catch missing `<v>` formula caches.
-
-### `as-built` Planned-State Drafts (Challenge 6)
-
-- Explicitly request a **planned-state draft/gap scope** grounded in `infra/bicep/freshconnect-consumer/` and `06-preview-summary.md`.
-- Record the human out-of-order reason if invoking via `APEX` recall, and never claim Step 6 deployment completion or observed live endpoints.
 
 ---
 
@@ -517,5 +513,5 @@ Ask yourself: "What question would help me discover the answer?"
 
 If you are still blocked, raise your hand. Facilitators are there to coach, not solve.
 
-This microhack has 7 challenges total, designed to finish comfortably in one day with zero live Azure deployments.
+This microhack has 5 focused blocks, designed to finish comfortably in one day with zero live Azure deployments.
 Focus on mastering the APEX CoE, WAF, preview, and RFI/RFP workflows.

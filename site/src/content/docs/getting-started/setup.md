@@ -88,9 +88,9 @@ This workshop is **preview-only (zero live Azure deployments)**. Facilitators as
 | Azure Free Account (with credit card) | Yes |
 | **Azure Pass** | **No** |
 
-- **RBAC for Challenge 4 (`what-if` preview)**: Running `az deployment sub what-if` requires `Microsoft.Resources/deployments/*` plus deployment-equivalent resource permissions (typically **Contributor** on the target subscription), plus read access for Azure Policy discovery. Having RBAC to run `what-if` is **not** human authorization to deploy.
+- **RBAC for Challenge 3 (`what-if` preview)**: Running `az deployment sub what-if` requires `Microsoft.Resources/deployments/*` plus deployment-equivalent resource permissions (typically **Contributor** on the target subscription), plus Policy Reader access for live Azure Policy discovery. Having RBAC to run `what-if` is **not** human authorization to deploy.
 - **Facilitator policy setup**: Assigning and removing `microhack-*` policies requires **Owner** (or **Contributor** + **Resource Policy Contributor**) on the workshop subscription(s).
-- **Offline compile-only fallback**: Teams without live `what-if` RBAC can still complete C1, C2, C3, C5, C6, and C7 fully, and run C4's explicitly labeled offline `bicep lint` + `bicep build` fallback.
+- **Offline fallback**: Pods without live Azure Policy Reader or `what-if` RBAC can still complete C1, C2, C4, and C5 fully, and run C3's explicitly labeled offline static policy comparison + `bicep lint`/`build` fallback.
 
 Verify with:
 
@@ -170,8 +170,8 @@ Run this gate before the event starts. Every item below is a true blocker.
 | 1 | **Plugin installed** | `copilot plugin list` shows `apex@apex-plugins` | Required for `APEX`, hidden specialists, skills, and MCP servers |
 | 2 | **Runtime health passes** | `/apex-health` passes for Node 26, Python 3.15 FTS5 + `openpyxl`, `apex-mcp`, and `apex-azure-mcp` | Broken runtimes, missing `openpyxl`, or MCP errors stop workflow stages |
 | 3 | **`APEX` agent and model access** | `APEX` appears in the agent picker and your organization permits the selected model and subagent tools | A blocked agent or model stops delegation and reviews |
-| 4 | **Clean workshop repository** | Team has a clean private repository (onboarded with `/apex-onboard` in C1) | All workshop artifacts and IaC live in your team repository |
-| 5 | **Azure sign-in (C4 preview)** | `az login && az account show` succeeds (or confirm offline compile-only fallback) | Required for live policy discovery and `az deployment sub what-if` in C4 |
+| 4 | **Clean workshop repository** | Pod has a clean private repository (onboarded with `/apex-onboard` during Kickoff Onboarding) | All workshop artifacts and IaC live in your pod repository |
+| 5 | **Azure sign-in (C3 preview)** | `az login && az account show` succeeds (or confirm C3's offline static fallback) | Required for live policy discovery and `az deployment sub what-if` in C3 |
 
 :::caution
 
@@ -198,12 +198,12 @@ Complete all steps below before event day so your team starts Challenge 1 withou
 
 :::
 
-1. Create a new **Private** repository on GitHub for your team (for example `freshconnect-workshop`), initialized with a `README.md`.
+1. Create a new **Private** repository on GitHub for your team (for example `MedFresh-workshop`), initialized with a `README.md`.
 2. Clone it locally:
 
 ```bash
-git clone https://github.com/YOUR-OWNER/freshconnect-workshop.git
-cd freshconnect-workshop
+git clone https://github.com/YOUR-OWNER/MedFresh-workshop.git
+cd MedFresh-workshop
 ```
 
 </details>
@@ -308,14 +308,14 @@ Open Copilot Chat (`Ctrl+Alt+I`), Copilot CLI, or Copilot App, select the `APEX`
 
 ```text
 /apex-start
-Start a new project named freshconnect using the Nordic Fresh Foods scenario.
-Region: swedencentral. IaC tool: bicep (or terraform).
+Start a new project named acme-emea-v2 using the Acme EMEA CoE offering brief.
+Region: swedencentral. IaC tool: bicep.
 Capture requirements and ask us for any missing decisions. Do not deploy.
 ```
 
 `APEX` is the single visible orchestrator. It dispatches 12 hidden specialist agents for bounded tasks, runs adversarial `rubber-duck` reviews, tracks state through `apex_session` and `apex_review`, and pauses for your approval at every consequential gate:
 
-1. **Step 1: Requirements** (`requirements`) — writes `01-requirements.md` and structured state in `agent-output/freshconnect/_meta/00-session-state.json`.
+1. **Step 1: Requirements** (`requirements`) — writes `01-requirements.md` and structured state in `agent-output/MedFresh/_meta/00-session-state.json`.
 2. **Step 2: Architecture** (`architect`, `cost-estimate-subagent`) — produces the WAF architecture assessment and deterministic retail cost estimate through `apex_cost`, reviewed by `rubber-duck`.
 3. **Step 3: Design (optional)** (`design`) — produces Python architecture diagrams and ADRs when helpful.
 4. **Step 3.5: Governance** (`governance`) — discovers live subscription and inherited Azure Policy assignments into `governance-constraints.json`.
@@ -327,10 +327,10 @@ Capture requirements and ask us for any missing decisions. Do not deploy.
 To resume after a pause or in a new chat session, run:
 
 ```text
-/apex-resume freshconnect
+/apex-resume MedFresh
 ```
 
-The MicroHack scores this work across eight workshop challenges. Challenges 5, 7, and 8 are workshop stages rather than numbered APEX workflow steps, and Challenge 4 sends the team back through affected decisions and approvals.
+The MicroHack organizes this work into 5 unscored partner blocks (**Assess → Design → Deliver → Win → Showcase**) with zero live Azure deployments.
 
 </details>
 
@@ -340,12 +340,23 @@ The MicroHack scores this work across eight workshop challenges. Challenges 5, 7
 
 Confirm every item before event day:
 
-- [ ] My team has a clean private workshop repository (not a clone of `apex-microhack`).
+- [ ] My pod has a clean private workshop repository (not a clone of `apex-microhack`).
 - [ ] Either local host prerequisites or the minimal runtime-only `.devcontainer/` track is working.
 - [ ] `apex@apex-plugins` is installed via Copilot CLI (no duplicate VS Code install).
 - [ ] `/apex-health` passes for Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp`, and `python3 -c "import openpyxl"` succeeds.
 - [ ] `APEX` appears in the Copilot agent picker and our organization permits the selected model and subagents.
-- [ ] `az account show` returns our workshop subscription (or we have confirmed C4's offline compile-only fallback).
+- [ ] `az account show` returns our workshop subscription (or we have confirmed C3's offline static fallback).
+
+---
+
+## Kickoff Onboarding
+
+Complete this 15-minute procedure pre-event (recommended) or during the **09:00–09:45 Kickoff**:
+
+1. **Verify runtime health:** Run `/apex-health` in your clean pod repository and confirm Node 26, Python 3.15 FTS5, `openpyxl`, `apex-mcp`, and `apex-azure-mcp` are green.
+2. **Onboard your repository:** Run `/apex-onboard`, select `repo-hygiene`, `git-hooks`, `copilot-hooks`, and `ci-iac-validation` (inspect—do not run—the optional `governance-baseline` Entra OIDC bootstrap script), review `--dry-run`, and confirm apply.
+3. **Isolate private policy scratch:** Confirm `.gitignore` includes `agent-output/**/tmp/` so C3 live subscription policy discovery never leaks into Git.
+4. **Know the CoE provenance boundary:** In C3 you import pinned [jonathan-vella/apex-factory-coe](https://github.com/jonathan-vella/apex-factory-coe) (`c603ba22ad674485b7279a1d369386d1f056ea38`). Imported CoE files (`agent-output/university/`, `infra/bicep/university/`) stay **immutable**; all client adaptations live in your separate consumer folder (`infra/bicep/medfresh-consumer/`).
 
 ---
 
@@ -353,7 +364,7 @@ Confirm every item before event day:
 
 :::note
 
-Because this workshop is **preview-only (zero live Azure deployments)**, teams do not create Azure resource groups or incur cloud runtime charges.
+Because this workshop is **preview-only (zero live Azure deployments)**, pods do not create Azure resource groups or incur cloud runtime charges.
 
 :::
 
@@ -363,7 +374,7 @@ Cleanup steps at wrap-up:
 2. Confirm no accidental resource groups were created:
 
    ```bash
-   az group list --query "[?starts_with(name, 'rg-freshconnect')]" -o table
+   az group list --query "[?starts_with(name, 'rg-medfresh')]" -o table
    # Expected: empty result
    ```
 

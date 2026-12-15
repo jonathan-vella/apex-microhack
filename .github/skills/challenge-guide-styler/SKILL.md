@@ -20,18 +20,16 @@ Apply the canonical challenge template and visual style standards to workshop ch
 Every challenge file should follow this section order:
 
 1. **Frontmatter** — title, description, sidebar (order, badge), prev/next navigation
-2. **Challenge Info aside** — `:::note[Challenge Info]` with duration, points, agents, outputs
-3. **Objective** — one-paragraph goal statement
-4. **The Business Challenge** — scenario context connecting to Nordic Fresh Foods
-5. **Your Challenge** / **Your Tasks** — what participants must do
-6. **Success Criteria** — points table with criteria and scoring
-7. **Tips / Hints** — optional collapsible hints
-8. **Watch Out** — common pitfalls
-9. **Next Step** — link to next challenge
+2. **Challenge Info aside** — `:::note[Challenge Info]` with duration, agents, and outputs (no points)
+3. **Objective** — concise goal statement
+4. **The Business Challenge** — scenario context connecting to Acme Cloud Practice's EMEA client portfolio
+5. **Your Tasks** — what participants must do
+6. **Evidence Checklist** — verification table with focus, quality bar, and concrete evidence (no scoring or points)
+7. **Watch Out** — common pitfalls
 
 ## Constraints
 
-- Do not change point allocations without updating `facilitator/scoring-rubric.md`
+- Keep challenge durations aligned with `site/src/content/docs/about/agenda.mdx` and `scripts/check-content-invariants.mjs` (no scoring or points)
 - Sidebar badge text should match challenge duration
 - Use `prev`/`next` frontmatter for sequential challenge navigation
-- If the user explicitly requests prose cleanup, invoke `microhack-unslop` only after the challenge's APEX facts, artifacts, approvals, scoring, and structure are verified
+- If the user explicitly requests prose cleanup, invoke `microhack-unslop` only after the challenge's APEX facts, artifacts, approvals, and structure are verified

@@ -53,8 +53,6 @@ failover
 fetch_catalog
 FjordDirect
 FjordDirect's
-FreshConnect
-FreshConnect's
 FTS5
 germanywestcentral
 gitignored
@@ -68,7 +66,6 @@ Impl
 in_progress
 Inclusivity
 k6
-leaderboard
 learnings
 lefthook
 markdownlint
@@ -81,7 +78,6 @@ MicroHack
 microhacks
 namespaces
 NFRs
-Nordic Fresh Foods
 onboard
 onboarded
 Onboarded

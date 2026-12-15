@@ -1,4 +1,4 @@
-// Self-contained FreshConnect consumer workload module (governance-compliant for Setup-GovernancePolicies.ps1)
+// Self-contained MedFresh consumer workload module (governance-compliant for Setup-GovernancePolicies.ps1)
 // Satisfies: allowed-locations, Environment + Project tags, Storage HTTPS/TLS1_2/no public blob, App Service HTTPS-only.
 
 targetScope = 'resourceGroup'

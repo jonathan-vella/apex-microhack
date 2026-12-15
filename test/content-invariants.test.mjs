@@ -54,9 +54,26 @@ test("obsolete manual-only workflow claims are blocked but valid delegation is a
   }
 });
 
-test("C2 WAF assessment requires explicit action_register: true and estimate labeling", async () => {
+test("zero-scoring and retired FreshConnect guards catch violations", async () => {
+  const root = await mkdtemp(join(tmpdir(), "apex-microhack-scoring-"));
+  try {
+    await mkdir(join(root, "site/src/content/docs"), { recursive: true });
+    await writeFile(
+      join(root, "site/src/content/docs/sample.md"),
+      "See scoring-rubric.md for 20 pts on the leaderboard for FreshConnect.\n",
+    );
+    const result = await runChecks(root);
+    const joined = result.failures.join("\n");
+    assert.match(joined, /retired scoring, points, or leaderboard reference/);
+    assert.match(joined, /retired FreshConnect \/ Nordic Fresh Foods brand reference/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("C1 Assess requires explicit action_register: true and estimate labeling", async () => {
   const text = await readFile(
-    new URL("../site/src/content/docs/challenges/challenge-2-waf-assessment.md", import.meta.url),
+    new URL("../site/src/content/docs/challenges/challenge-1-assess.md", import.meta.url),
     "utf8",
   );
   assert.match(text, /action_register:\s*true/);
@@ -64,41 +81,29 @@ test("C2 WAF assessment requires explicit action_register: true and estimate lab
   assert.match(text, /retail estimate/i);
 });
 
-test("C4 enforces preview-only boundary, pinned CoE SHA, and separate consumer copy", async () => {
+test("C3 Deliver enforces pinned CoE SHA, preview-only, offline fallback, and planned-state as-built boundary", async () => {
   const text = await readFile(
-    new URL(
-      "../site/src/content/docs/challenges/challenge-4-coe-consumer-preview.md",
-      import.meta.url,
-    ),
+    new URL("../site/src/content/docs/challenges/challenge-3-deliver.md", import.meta.url),
     "utf8",
   );
   assert.match(text, /c603ba22ad674485b7279a1d369386d1f056ea38/);
   assert.match(text, /az deployment sub what-if/);
-  assert.match(text, /infra\/bicep\/freshconnect-consumer\//);
+  assert.match(text, /infra\/bicep\/medfresh-consumer\//);
   assert.match(text, /new, unreviewed consumer evidence/i);
+  assert.match(text, /offline static fallback/i);
   assert.match(text, /offline compile-only fallback/i);
-});
-
-test("C6 frames as-built as planned-state draft/gap mode, not Step 7 completion", async () => {
-  const text = await readFile(
-    new URL("../site/src/content/docs/challenges/challenge-6-as-built-docs.md", import.meta.url),
-    "utf8",
-  );
   assert.match(text, /07-operations-runbook\.md/);
   assert.match(text, /planned-state draft\/gap/i);
-  assert.match(text, /never claiming Step 6|Do not claim Step 6/i);
+  assert.match(text, /Do not claim Step 6/i);
 });
 
-test("quick reference bonus targets stay aligned with the scoring rubric (+20 max)", async () => {
-  const [reference, rubric] = await Promise.all([
-    readFile(
-      new URL("../site/src/content/docs/guides/quick-reference-card.md", import.meta.url),
-      "utf8",
-    ),
-    readFile(new URL("../facilitator/scoring-rubric.md", import.meta.url), "utf8"),
-  ]);
-  assert.match(reference, /Bonus Targets \(\+20 max\)/);
-  assert.match(rubric, /Bonus Points \(\+20 max\)/);
-  assert.match(reference, /WAF \/ WARP CSV Export \| \+5/);
-  assert.match(rubric, /WAF \/ WARP CSV Export \| \+5/);
+test("C4 Win covers companion JSON/bundle audits and two-step xlsx_ast_cache verification", async () => {
+  const text = await readFile(
+    new URL("../site/src/content/docs/challenges/challenge-4-win.md", import.meta.url),
+    "utf8",
+  );
+  assert.match(text, /skandiamart-draft-skus\.json/);
+  assert.match(text, /skandiamart-draft-pricing-bundle\.json/);
+  assert.match(text, /HeaderFooterLimitError/);
+  assert.match(text, /verify_pursuit_package\.py/);
 });

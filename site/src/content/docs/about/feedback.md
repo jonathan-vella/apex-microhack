@@ -57,13 +57,11 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 
 | Challenge | Rating | Comments |
 | --- | --- | --- |
-| 1: Repo Onboarding & CoE Blueprint (`/apex-onboard`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
-| 2: Standalone WAF Assessment (`/apex-waf-assess`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
-| 3: CoE Authoring — Steps 1–3 (`/apex-start`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
-| 4: CoE Consumer Adapt & Preview (`what-if`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
-| 5: RFI/RFP Audit & Compliance Response (`/apex-rfi-rfp`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
-| 6: Planned-State As-Built Drafts (`as-built`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
-| 7: Executive Stakeholder Showcase | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| C1: Assess — Standalone WAF Discovery (FjordDirect) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| C2: Design — CoE Reusable Offering (Acme EMEA) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| C3: Deliver — CoE Consumer Adapt, Preview & Handover (MedFresh) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| C4: Win — RFI/RFP Audit & Compliance Response (SkandiaMart) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| C5: Showcase — Executive & Practice Review | ☐1 ☐2 ☐3 ☐4 ☐5 | |
 
 ### 5. What did you learn? (Select all that apply)
 
@@ -93,7 +91,6 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 | GitHub Copilot                                       | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 | APEX Plugin (`APEX` + hidden specialists)            | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 | Deterministic pricing (`apex_cost`)                  | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
-| Rubric / leaderboard tools                           | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 
 ### 8. Did you encounter any technical issues?
 

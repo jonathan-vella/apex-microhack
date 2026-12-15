@@ -11,16 +11,16 @@ Start here if you are preparing for the event or running the workshop on your ow
 
 ## What You Will Do
 
-- Install `apex@apex-plugins` locally or open the minimal runtime-only dev container before the event starts.
-- Read the **Acme Cloud Practice** EMEA multi-client scenario (**FjordDirect** in Stockholm, **MedFresh Logistics / FreshConnect** in Madrid & Lisbon, and **SkandiaMart** across Copenhagen, Frankfurt & Dubai) and assign partner pod roles.
-- Work through the 7 challenges using `APEX` and its slash commands (`/apex-health`, `/apex-onboard`, `/apex-waf-assess`, `/apex-start`, `/apex-rfi-rfp`) — with **zero live Azure deployments**.
+- Install `apex@apex-plugins` locally or open the minimal runtime-only dev container and complete [Kickoff & Onboarding](setup/#kickoff-onboarding) (`/apex-health` + `/apex-onboard`).
+- Read the **Acme Cloud Practice** EMEA multi-client scenario (**FjordDirect** in Stockholm, **MedFresh** in Madrid & Lisbon, and **SkandiaMart** across Copenhagen, Frankfurt & Dubai).
+- Work through the 5 blocks (**Assess → Design → Deliver → Win → Showcase**) using `APEX` — with **zero live Azure deployments** and **no scoring**.
 
 ## What You Need
 
 - GitHub Copilot CLI (`>=1.0.115`) and a Copilot host (VS Code, Copilot CLI, or Copilot App) with an organization-permitted model.
 - The `apex@apex-plugins` plugin installed from `jonathan-vella/apex-plugins`, which bundles `apex-mcp` and read-only `apex-azure-mcp` automatically.
 - Local runtime prerequisites (Node 26, Python 3.15 with SQLite FTS5 and `openpyxl`, Azure CLI, and Bicep) **or** the minimal runtime-only `.devcontainer/` track.
-- Access to a policy-seeded Azure subscription for C4 live governance discovery and `az deployment sub what-if` (or use C4's explicitly labeled offline compile-only fallback).
+- Access to a policy-seeded Azure subscription for C3 live governance discovery and `az deployment sub what-if` (or use C3's explicitly labeled offline static + compile-only fallback).
 - A clean private workshop repository for your team.
 
 ## Start Here
@@ -31,7 +31,7 @@ Start here if you are preparing for the event or running the workshop on your ow
 
 :::note
 
-Self-guided learners follow the same flow. Complete setup first, verify `/apex-health`, then read Workshop Prep before starting [Challenge 1](../challenges/challenge-1-onboarding-coe/).
+Self-guided learners follow the same flow. Complete [Kickoff & Onboarding](setup/#kickoff-onboarding), read Workshop Prep, then start [C1: Assess](../challenges/challenge-1-assess/).
 
 :::
 
@@ -54,7 +54,7 @@ Self-guided learners follow the same flow. Complete setup first, verify `/apex-h
 | Verify plugin and runtime health | [Verify Runtime Health](setup/#ready-to-start-check) |
 | Confirm local host or dev container track | [Dev Container Track](setup/#dev-container-track) |
 | Check Azure sign-in and `APEX` agent | [Participation Gate](setup/#participation-gate) |
-| Start the first challenge | [Challenge 1: Onboarding & CoE](../challenges/challenge-1-onboarding-coe/) |
+| Start the first challenge | [C1: Assess](../challenges/challenge-1-assess/) |
 
 ### During the Workshop
 

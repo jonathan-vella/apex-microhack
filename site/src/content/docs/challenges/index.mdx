@@ -9,79 +9,59 @@ sidebar:
 
 import ChallengeChainTable from "../../../components/ChallengeChainTable.astro";
 
-Seven challenges take your **Acme Cloud Practice** pod across a full EMEA
-partner delivery and pre-sales day — repository onboarding, standalone
-Well-Architected assessment, Practice CoE authoring (Steps 1–3), client consumer
-adaptation with preview-only validation, RFI/RFP bid auditing, planned-state
-handover drafts, and executive defense.
+Five blocks take your **Acme Cloud Practice** pod across the four core motions
+of an EMEA Microsoft Partner — **Assess → Design → Deliver → Win → Showcase**.
 
 :::tip
 
-Zero live Azure deployments happen during this MicroHack. Challenge 4 stops at
-`bicep lint`/`build` and `az deployment sub what-if` (with an offline
-compile-only fallback), and Challenge 6 generates explicitly labeled
-planned-state `as-built` drafts directly from your adapted consumer Bicep.
+Zero live Azure deployments and zero point-chasing happen during this MicroHack.
+Complete the [Kickoff & Onboarding checklist](../getting-started/setup/#kickoff-onboarding)
+before C1, then focus on evidence quality, repeatability, and time saved.
 
 :::
 
 ## Fast Orientation
 
-1. Start by finding your current challenge in the pipeline below.
-2. Check the input artifact and required output before you open the page.
-3. Use [Quick Reference Card](../guides/quick-reference-card/) for commands,
-   naming, security baselines, and CoE hash-immutability rules.
-4. Use [Hints & Tips](../guides/hints-and-tips/) only when you need deeper prompt
-   patterns for WAF, CoE adaptation, or RFI/RFP auditing.
-
-:::caution
-
-`APEX` coordinates 12 hidden specialist agents and adversarial `rubber-duck`
-reviews while pausing at human approval gates. Preview permissions allow
-running `az deployment sub what-if`, not deploying resources.
-
-:::
+1. Complete [Kickoff & Onboarding](../getting-started/setup/#kickoff-onboarding) (`/apex-health` + `/apex-onboard`).
+2. Find your current block in the pipeline below and open that challenge page.
+3. Use [Quick Reference Card](../guides/quick-reference-card/) for commands, naming, security baselines, and CoE hash-immutability rules.
+4. Use [Hints & Tips](../guides/hints-and-tips/) only when you need deeper prompt patterns.
 
 ## Challenge Pipeline
 
 ```mermaid
 %%{init: {'theme':'neutral'}}%%
 graph LR
-    C1[C1 Onboard & CoE] --> C2[C2 WAF Assess]
-    C2 --> C3[C3 CoE Authoring]
-    C3 --> C4[C4 Consumer Preview]
-    C4 --> C5[C5 RFI/RFP Audit]
-    C5 --> C6[C6 As-Built Drafts]
-    C6 --> C7[C7 Showcase]
+    K[Kickoff & Onboard] --> C1[C1: Assess]
+    C1 --> C2[C2: Design]
+    C2 --> C3[C3: Deliver]
+    C3 --> C4[C4: Win]
+    C4 --> C5[C5: Showcase]
 
-    style C4 fill:#107c10,color:#fff
-    style C7 fill:#0078d4,color:#fff
+    style C3 fill:#107c10,color:#fff
+    style C5 fill:#0078d4,color:#fff
 ```
 
 <details>
 <summary>Text alternative: challenge pipeline</summary>
 
-C1 Onboarding & CoE -> C2 Standalone WAF Assessment -> C3 CoE Authoring (Steps
-1-3) -> C4 CoE Consumer Adapt & Preview -> C5 RFI/RFP Audit & Compliance
-Response -> C6 Planned-State As-Built Drafts -> C7 Executive Showcase
+Kickoff & Onboarding -> C1 Assess (FjordDirect WAF) -> C2 Design (Acme EMEA CoE
+IP) -> C3 Deliver (MedFresh Consumer Preview & Handover) -> C4 Win (SkandiaMart
+RFI/RFP) -> C5 Showcase
 
 </details>
 
 :::note
 
-**Dual-Track Pod Split (Optional):** 4–5 person teams can parallelize AI
-execution by running **Pod A** (C3 + C4 + C6) and **Pod B** (C2 + C5) in
-separate Git worktrees or branches between 10:20 and 15:00, then reuniting for
-C7 Showcase.
+**Dual-Track Pod Split (Optional):** 4–5 person pods can parallelize AI execution
+by running **Pod A** (Delivery: C2 + C3) and **Pod B** (Advisory & Bid Desk: C1
++ C4) in separate Git worktrees or branches, then reuniting for C5 Showcase.
 
 :::
 
 ## Challenge Chain
 
 <ChallengeChainTable />
-
-**Total:** 105 base points + up to 20 bonus points
-
-**Bonus targets:** WAF/WARP CSV export (+5, C2), AI Gateway/Foundry extension (+5, C3), Private Endpoints in consumer preview (+5, C4), Clean rebuilt `.xlsx` passing `xlsx_ast_cache.py --verify` (+5, C5)
 
 ## Optional Deep Guidance
 

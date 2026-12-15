@@ -64,13 +64,13 @@ Installing software is not enough for this MicroHack. Before event day, run `/ap
 
 ## Step 3: Create your clean workshop repository
 
-1. Open GitHub and click **New** to create a new **Private** repository for your team (for example `freshconnect-workshop`).
+1. Open GitHub and click **New** to create a new **Private** repository for your pod (for example `acme-workshop`).
 2. Initialize it with a `README.md` and click **Create repository**.
 3. Clone it locally using Git or GitHub Desktop:
 
 ```bash
-git clone https://github.com/YOUR-OWNER/freshconnect-workshop.git
-cd freshconnect-workshop
+git clone https://github.com/YOUR-OWNER/acme-workshop.git
+cd acme-workshop
 ```
 
 ![Code dropdown showing Open with GitHub Desktop on your repository](../../../assets/images/getting-started/02-your-repo-open-github-desktop.png)
@@ -112,4 +112,4 @@ Open your workshop repository in VS Code (from GitHub Desktop or `code .`).
 
 ## What to do next
 
-Once `/apex-health` passes and you have completed the [Setup Guide](../setup/) checks, read [Workshop Prep](../workshop-prep/) for the Nordic Fresh Foods scenario and team roles before event day.
+Once `/apex-health` passes and you have completed the [Setup Guide](../setup/) checks, read [Workshop Prep](../workshop-prep/) for the Acme Cloud Practice EMEA scenario and pod roles before event day.

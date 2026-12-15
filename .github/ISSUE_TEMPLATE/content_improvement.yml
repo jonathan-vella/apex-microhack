@@ -6,7 +6,7 @@ body:
     id: page
     attributes:
       label: Page or file
-      placeholder: "site/src/content/docs/challenges/challenge-4-coe-consumer-preview.md"
+      placeholder: "site/src/content/docs/challenges/challenge-3-deliver.md"
     validations:
       required: true
   - type: textarea

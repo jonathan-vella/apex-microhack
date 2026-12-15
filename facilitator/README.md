@@ -4,25 +4,23 @@
 
 | File | Purpose |
 | --- | --- |
-| [facilitator-guide.md](facilitator-guide.md) | 1-day run of show, Dual-Track Pod Split variant, preview-only RBAC, C4/C5 coaching |
-| [scoring-rubric.md](scoring-rubric.md) | Single source of truth for scoring (105 base + 20 bonus = 125 max) |
-| [solution-reference.md](solution-reference.md) | Reference outputs for C1–C6, planted WAF/RFP defects, and C4 governance delta |
+| [facilitator-guide.md](facilitator-guide.md) | 1-day run of show (Assess → Design → Deliver → Win → Showcase), Dual-Track Pod Split, preview-only RBAC, C1–C5 coaching |
+| [solution-reference.md](solution-reference.md) | Reference outputs for C1–C4, planted WAF/RFP defects, and C3 MedFresh policy delta |
 
 ## Quick Reference
 
-### Scoring Workflow
+### Facilitation Workflow (No Scoring)
 
-Use [scoring-rubric.md](scoring-rubric.md) as the source of truth for every point value and grading decision.
+This MicroHack uses **evidence checklists**, not points or rubrics:
 
-1. Review each team's artifacts in `agent-output/` and `infra/bicep/freshconnect-consumer/`.
-2. Confirm zero live Azure deployments occurred (`az group list` shows no workshop RGs).
-3. Record base and bonus scores using the rubric criteria.
-4. Add the Challenge 7 Executive Showcase score live during presentations.
+1. Verify every pod passes [Kickoff & Onboarding](../site/src/content/docs/getting-started/setup.md#kickoff-onboarding) (`/apex-health` + `/apex-onboard`).
+2. Coach pods through **C1 Assess → C2 Design → C3 Deliver → C4 Win → C5 Showcase** using each challenge's evidence checklist.
+3. Confirm zero live Azure deployments occurred (`az group list` shows no workshop RGs) and run `Remove-GovernancePolicies.ps1` at wrap-up.
 
 ### Emergency Contacts & Fallbacks
 
 | Issue | Action |
 | --- | --- |
-| Account lacks `what-if` RBAC in C4 | Use the explicitly labeled offline compile-only fallback (`bicep lint` + `bicep build`) |
-| Slower model / AI latency | Activate the **Dual-Track Pod Split** (Pod A: C3+C4+C6; Pod B: C2+C5) |
+| Account lacks Policy Reader or `what-if` RBAC in C3 | Use the explicitly labeled offline static comparison + compile-only fallback (`bicep lint` + `bicep build`) |
+| Slower model / AI latency | Activate the **Dual-Track Pod Split** (Pod A: C2 + C3; Pod B: C1 + C4) |
 | `openpyxl` missing on local host | Run `python3 -m pip install openpyxl` or switch to `.devcontainer/` |

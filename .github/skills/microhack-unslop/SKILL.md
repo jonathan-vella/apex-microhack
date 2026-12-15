@@ -3,7 +3,7 @@ name: microhack-unslop
 user-invocable: true
 disable-model-invocation: true
 argument-hint: "document path, audience, and review or edit scope"
-description: "Manually polish authorized APEX MicroHack prose for clear, concrete language while preserving verified APEX facts, workshop scoring, timings, commands, links, and participant/facilitator boundaries."
+description: "Manually polish authorized APEX MicroHack prose for clear, concrete language while preserving verified APEX facts, workshop timings, commands, links, and participant/facilitator boundaries."
 license: MIT
 metadata:
   author: jonathan-vella
@@ -27,9 +27,9 @@ Use this skill only when the user explicitly requests a prose review or cleanup.
 
 Preserve verified facts, commands, identifiers, source URLs, citations, uncertainty, requirement strength, model or tool names, dates, numbers, units, currencies, regions, and SKU names.
 
-Preserve the Nordic Fresh Foods scenario, challenge order, timings, points, bonus rules, scoring totals, rubric criteria, required challenge headings, frontmatter, anchors, tables, code fences, Mermaid blocks, navigation, and participant/facilitator boundaries unless the authorized task explicitly changes them.
+Preserve the Acme Cloud Practice EMEA scenario (FjordDirect, MedFresh, SkandiaMart), challenge order, timings, evidence checklists, required challenge headings, frontmatter, anchors, tables, code fences, Mermaid blocks, navigation, and participant/facilitator boundaries unless the authorized task explicitly changes them.
 
-Do not expose facilitator-only solutions or detailed scoring guidance in participant content. Do not rewrite generated files, historical evidence, approved artifacts, or quoted output as ordinary prose.
+Do not expose facilitator-only solutions in participant content. Do not rewrite generated files, historical evidence, approved artifacts, or quoted output as ordinary prose.
 
 ## APEX contract safeguards
 

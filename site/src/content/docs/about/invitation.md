@@ -13,7 +13,7 @@ validate, and present Azure infrastructure under realistic delivery pressure.
 ## What the Event Is
 
 A one-day hands-on microhack focused on platform engineering for Azure. Teams work through
-the Nordic Fresh Foods scenario from requirements to deployment planning and final showcase.
+the Acme Cloud Practice EMEA partner scenario (**FjordDirect**, **MedFresh**, and **SkandiaMart**) across Assess, Design, Deliver, Win, and Showcase.
 
 ## Who It Is For
 

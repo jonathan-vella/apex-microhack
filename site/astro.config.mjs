@@ -9,6 +9,15 @@ export default defineConfig({
   site: "https://microhack.apexops.pro",
   base: "/",
   trailingSlash: "always",
+  redirects: {
+    "/challenges/challenge-1-onboarding-coe/": "/getting-started/setup/#kickoff-onboarding",
+    "/challenges/challenge-2-waf-assessment/": "/challenges/challenge-1-assess/",
+    "/challenges/challenge-3-coe-authoring/": "/challenges/challenge-2-design/",
+    "/challenges/challenge-4-coe-consumer-preview/": "/challenges/challenge-3-deliver/",
+    "/challenges/challenge-5-rfi-rfp-pursuit/": "/challenges/challenge-4-win/",
+    "/challenges/challenge-6-as-built-docs/": "/challenges/challenge-3-deliver/",
+    "/challenges/challenge-7-executive-showcase/": "/challenges/challenge-5-showcase/",
+  },
   vite: {
     build: {
       chunkSizeWarningLimit: 650,

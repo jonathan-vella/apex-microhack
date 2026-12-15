@@ -5,13 +5,11 @@ import { fileURLToPath } from "node:url";
 const defaultRoot = fileURLToPath(new URL("..", import.meta.url));
 const textExtensions = new Set([".astro", ".md", ".mdx", ".yml", ".yaml"]);
 const challengeContract = [
-  ["challenge-1-onboarding-coe.md", 35, 10],
-  ["challenge-2-waf-assessment.md", 50, 20],
-  ["challenge-3-coe-authoring.md", 50, 20],
-  ["challenge-4-coe-consumer-preview.md", 60, 25],
-  ["challenge-5-rfi-rfp-pursuit.md", 60, 15],
-  ["challenge-6-as-built-docs.md", 30, 5],
-  ["challenge-7-executive-showcase.md", 70, 10],
+  ["challenge-1-assess.md", 60],
+  ["challenge-2-design.md", 60],
+  ["challenge-3-deliver.md", 90],
+  ["challenge-4-win.md", 60],
+  ["challenge-5-showcase.md", 60],
 ];
 
 async function collectFiles(path) {
@@ -40,11 +38,20 @@ async function collectFiles(path) {
 export async function runChecks(root = defaultRoot) {
   const includedRoots = [
     ".github/ISSUE_TEMPLATE",
+    ".github/agents",
+    ".github/skills",
     "facilitator",
+    "starter-kit",
     "site/src/content/docs",
     "site/src/components",
   ];
-  const includedFiles = ["README.md", "CONTRIBUTING.md", "AGENTS.md"];
+  const includedFiles = [
+    "README.md",
+    "CONTRIBUTING.md",
+    "AGENTS.md",
+    "scripts/README.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+  ];
   const files = [
     ...(await Promise.all(
       includedRoots.map((path) => collectFiles(join(root, path))),
@@ -97,12 +104,22 @@ export async function runChecks(root = defaultRoot) {
       message: "obsolete independent-review claim",
     },
     {
-      pattern: /\bChallenge 8\b|\bDR Curveball\b|105 base \+ 25 bonus|\/130\b/gi,
-      message: "retired 8-challenge or legacy scoring reference",
+      pattern:
+        /\bChallenge [678]\b|\b[78] challenges\b|\beight workshop challenges\b|\bDR Curveball\b|105 base \+ 25 bonus|\/130\b/gi,
+      message: "retired 7/8-challenge or legacy scoring reference",
     },
     {
       pattern: /\bImport-CoeArchetype\.ps1\b|\bimport-coe-archetype\.sh\b|\bLoad Testing\b|\bk6\b/gi,
       message: "retired importer or load-testing reference",
+    },
+    {
+      pattern:
+        /\bscoring-rubric\.md\b|\bHackerBoard\b|\bleaderboard\b|\bBonus Targets\b|\bBonus Points\b|\b\d+\s+pts\b/gi,
+      message: "retired scoring, points, or leaderboard reference",
+    },
+    {
+      pattern: /\bfreshconnect\b|\bNordic Fresh Foods\b/gi,
+      message: "retired FreshConnect / Nordic Fresh Foods brand reference (use Acme / MedFresh)",
     },
   ];
   const failures = [];
@@ -119,8 +136,7 @@ export async function runChecks(root = defaultRoot) {
   }
 
   let totalMinutes = 0;
-  let totalPoints = 0;
-  for (const [index, [fileName, minutes, points]] of challengeContract.entries()) {
+  for (const [fileName, minutes] of challengeContract) {
     const path = join(root, "site/src/content/docs/challenges", fileName);
     let text;
     try {
@@ -132,41 +148,35 @@ export async function runChecks(root = defaultRoot) {
       continue;
     }
 
-    const infoPattern = new RegExp(
-      `\\*\\*${minutes}\\s+min\\*\\*[\\s\\S]*?\\*\\*${points}\\s+pts\\*\\*`,
-    );
+    const infoPattern = new RegExp(`\\*\\*${minutes}\\s+min\\*\\*`);
     if (!infoPattern.test(text)) {
       failures.push(
-        `site/src/content/docs/challenges/${fileName}: expected ${minutes} min and ${points} pts`,
+        `site/src/content/docs/challenges/${fileName}: expected ${minutes} min`,
       );
     }
 
     totalMinutes += minutes;
-    totalPoints += points;
   }
 
-  if (challengeContract.length !== 7) {
-    failures.push(`challenge contract: expected 7 challenges, found ${challengeContract.length}`);
+  if (challengeContract.length !== 5) {
+    failures.push(`challenge contract: expected 5 challenges, found ${challengeContract.length}`);
   }
-  if (totalMinutes !== 355) {
-    failures.push(`challenge contract: expected 355 total minutes, found ${totalMinutes}`);
-  }
-  if (totalPoints !== 105) {
-    failures.push(`challenge contract: expected 105 base points, found ${totalPoints}`);
+  if (totalMinutes !== 330) {
+    failures.push(`challenge contract: expected 330 total minutes, found ${totalMinutes}`);
   }
 
-  return { failures, totalMinutes, totalPoints };
+  return { failures, totalMinutes };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { failures, totalMinutes, totalPoints } = await runChecks();
+  const { failures, totalMinutes } = await runChecks();
   if (failures.length > 0) {
     console.error("Content invariant checks failed:");
     for (const failure of failures) console.error(`- ${failure}`);
     process.exitCode = 1;
   } else {
     console.log(
-      `Content invariants passed: 7 challenges, ${totalMinutes} minutes, ${totalPoints} base points.`,
+      `Content invariants passed: 5 challenges, ${totalMinutes} minutes, zero scoring.`,
     );
   }
 }

@@ -1,4 +1,4 @@
-// FjordDirect Legacy Platform — Intentionally flawed brownfield Bicep for Challenge 2 (/apex-waf-assess)
+// FjordDirect Legacy Platform — Intentionally flawed brownfield Bicep for Challenge 1 (/apex-waf-assess)
 // Deliberate 5-pillar WAF defects & quick wins:
 // - Reliability: Single-instance Basic App Service Plan (B1), no zone redundancy, LRS storage, no geo-backup
 // - Security: SQL password auth, Storage public blob access + TLS 1.0 + HTTP allowed, Key Vault access policies (non-RBAC), no managed identity

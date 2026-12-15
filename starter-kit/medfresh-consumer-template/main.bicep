@@ -1,4 +1,4 @@
-// FreshConnect Consumer Adaptation Starter (Challenge 4 — Preview-Only)
+// MedFresh Consumer Adaptation Starter (Challenge 3 — Preview-Only)
 // Adapted from jonathan-vella/apex-factory-coe (university archetype) into a
 // self-contained subscription-scope consumer template without external rg-spoke,
 // hub Log Analytics, or SQL MI directory identity dependencies.
@@ -29,10 +29,10 @@ param location string = 'swedencentral'
 param environment string = 'dev'
 
 @description('Workload project tag value (satisfies microhack-require-project-tag).')
-param projectName string = 'freshconnect'
+param projectName string = 'medfresh'
 
 @description('Optional CostCenter tag for FinOps attribution.')
-param costCenter string = 'nordic-fresh-foods'
+param costCenter string = 'medfresh-emea'
 
 var rgName = 'rg-${projectName}-${environment}-${suffix}'
 var tags = {
@@ -58,7 +58,7 @@ resource workloadRg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
 }
 
 module workload 'modules/workload.bicep' = {
-  name: 'freshconnect-consumer-workload'
+  name: 'medfresh-consumer-workload'
   scope: workloadRg
   params: {
     location: location
