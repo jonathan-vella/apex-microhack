@@ -37,7 +37,7 @@ usable workshop artifacts.
 ## WAF Decision Prompts
 
 Use these when you need sharper architecture trade-offs in Challenges 2-4 or a better
-defense in Challenge 8:
+defense in Challenge 7:
 
 - **Reliability:** What fails first, and how quickly does the business need to recover?
 - **Security:** What data or access path creates the highest risk if we simplify too far?
@@ -366,11 +366,11 @@ var tags = {
 ### Multi-Region DR
 
 <details>
-<summary>🌍 Multi-Region DR (Challenge 4)</summary>
+<summary>🌍 Multi-Region DR (Challenge 3 v2 Track)</summary>
 
 **Discovery Questions:**
 
-When the DR curveball hits, instead of looking for "the answer," ask:
+When designing the Challenge 3 Multi-Region Active-Passive DR extension, ask:
 
 1. **Business Impact**: What does "disaster recovery" mean for FreshConnect?
    - If swedencentral goes down, what business operations must continue?
@@ -625,66 +625,32 @@ These checks do not authorize a restart, scaling, configuration change, enabling
 
 ## Specialist-Specific Tips
 
-### requirements (Challenge 1)
+### `/apex-waf-assess` (Challenge 2)
 
-**Instead of asking "what should I do?"**, ask:
+- Always pass `action_register: true` and `visual_charts: true` for IaC-only assessments so `.xlsx` and PNG/SVG outputs are generated.
+- Label retail estimates clearly; missing runtime telemetry or billing data is **unknown**, never `$0.00`.
 
-- "What NFRs should I capture for a farm-to-table delivery platform?"
-- "How do I translate 'peak season = 3x volume' into technical requirements?"
-- "What questions help uncover hidden requirements?"
+### `requirements`, `architect`, and `design` (Challenge 3)
 
-💡 Be specific about business context, not just technical features.
+- Keep Step 1 tied to Nordic Fresh Foods' v2 constraints (EU GDPR, `€700/month`, RTO/RPO).
+- Confirm USD-to-EUR conversion assumptions before approving Step 2's deterministic `apex_cost` JSON.
+- Stop cleanly after Step 3 (4K `dlib.py` diagram + ADR).
 
-### architect (Challenge 2)
+### CoE Consumer Adaptation & `what-if` (Challenge 4)
 
-**Instead of "design my architecture"**, try:
+- Keep imported `agent-output/university/` and `infra/bicep/university/` untouched; make all consumer edits in `infra/bicep/freshconnect-consumer/`.
+- Write live policy discovery only to gitignored `agent-output/university/tmp/`.
+- Capture both exit status and diagnostics from `az deployment sub what-if`, including any unanalyzed nested-deployment resources.
 
-- "What are the trade-offs between App Service and Container Apps for this workload?"
-- "How does the €500/month budget constraint affect service selection?"
-- "What WAF pillar is most at risk with this approach?"
+### `/apex-rfi-rfp` (Challenge 5)
 
-💡 Question recommendations — ask "why this service?" not just "what service?"
+- Run `audit_pursuit_skus_and_rates.py` on the companion JSON/pricing-bundle fixtures (`skandiamart-draft-skus.json`, `skandiamart-draft-pricing-bundle.json`), not directly on `.xlsx`.
+- Run `xlsx_ast_cache.py --verify` in two steps: first on the original workbook to catch the `>255`-char footer (preserving SHA-256), then on a footer-fixed working copy to catch missing `<v>` formula caches.
 
-### iac-planner (Challenge 3)
+### `as-built` Planned-State Drafts (Challenge 6)
 
-**Instead of "write Bicep"**, ask:
-
-- "What's the dependency order for deploying these resources?"
-- "Should Key Vault be in a separate module or main.bicep?"
-- "How do I structure modules for reusability?"
-
-💡 Review the module structure before generating code.
-
-### codegen (Challenge 3)
-
-**Instead of "generate all the code"**, try:
-
-- "Generate Key Vault module with name validation and uniqueSuffix parameter"
-- Start with one module, validate it works, then expand within the approved plan
-- Run `bicep build` after each major change
-
-💡 Iterate incrementally — don't generate everything at once.
-
-### as-built and Diagnostics (Challenges 6-7)
-
-**For `as-built`, instead of "document everything"**, ask:
-
-- "Who is the audience for this documentation?"
-- "What specific problem does this document solve?"
-- "Generate [document type] for [audience] covering [scenarios]"
-
-For Challenge 7, create the workshop's `07-diagnostics-quick-card.md` from current architecture, load-test evidence, and any observed state. Optionally ask `APEX` with the `apex-azure-diagnostics` skill and a confirmed target, symptom, time range, and authorized read scope; an authorized `08-resource-health-report.md` is a separate artifact.
-
-## Paper Exercise Fallback
-
-If deployment is blocked in Challenge 3 or 4, the fallback is not a free pass. Keep the
-same artifact contract and make the design evidence explicit.
-
-- State what you were trying to deploy.
-- Capture the exact blocker.
-- Show what you would change next.
-- Update the ADR or diagram to reflect the intended end state.
-- Avoid language that implies the change was deployed when it was not.
+- Explicitly request a **planned-state draft/gap scope** grounded in `infra/bicep/freshconnect-consumer/` and `06-preview-summary.md`.
+- Record the human out-of-order reason if invoking via `APEX` recall, and never claim Step 6 deployment completion or observed live endpoints.
 
 ---
 
@@ -694,5 +660,5 @@ Ask yourself: "What question would help me discover the answer?"
 
 If you are still blocked, raise your hand. Facilitators are there to coach, not solve.
 
-This microhack has 8 challenges total; not every team will complete all of them.
-Focus on learning the workflow and prompt-engineering skills.
+This microhack has 7 challenges total, designed to finish comfortably in one day with zero live Azure deployments.
+Focus on mastering the APEX CoE, WAF, preview, and RFI/RFP workflows.

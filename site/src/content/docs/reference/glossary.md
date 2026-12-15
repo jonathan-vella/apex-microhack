@@ -23,7 +23,7 @@ Key terms and definitions for APEX.
 | Event participant | **Participant** | attendee, student, user (in workshop context) |
 | Challenge tasks | **Challenge 1**, **Challenge 2**, etc. | Task, Exercise, Lab |
 | The surprise DR requirement | **Curveball** (Challenge 4) | twist, surprise, pivot |
-| The fictional company | **Nordic Fresh Foods** | NFF, the customer (reserve "customer" for the C8 role) |
+| The fictional company | **Nordic Fresh Foods** | NFF, the customer (reserve "customer" for the C7 executive role) |
 | The platform being built | **FreshConnect** | the app, the project (when referring to the scenario) |
 | Azure deployment language | **Bicep** or **Terraform** | ARM templates (unless comparing) |
 | AI assistant | **GitHub Copilot** | Copilot (alone is acceptable), AI, the agent (when referring to the product) |
@@ -86,7 +86,9 @@ declaratively. Files use the `.bicep` extension.
 ## C
 
 **Challenge** — A time-boxed task in the microhack aligned to one or more
-workflow steps. There are 8 challenges progressing from requirements through
+workflow steps. There are 7 challenges covering repo onboarding, standalone WAF
+assessment, CoE authoring (Steps 1–3), CoE consumer adaptation and preview,
+RFI/RFP auditing, planned-state `as-built` drafts, and the executive showcase.
 deployment, documentation, diagnostics, and a final showcase.
 
 **Conventional Commits** — A commit message format (`type: description`) used

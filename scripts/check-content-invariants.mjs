@@ -5,14 +5,13 @@ import { fileURLToPath } from "node:url";
 const defaultRoot = fileURLToPath(new URL("..", import.meta.url));
 const textExtensions = new Set([".astro", ".md", ".mdx", ".yml", ".yaml"]);
 const challengeContract = [
-  ["challenge-1-requirements.md", 30, 20],
-  ["challenge-2-architecture.md", 30, 25],
-  ["challenge-3-implementation.mdx", 45, 25],
-  ["challenge-4-dr-curveball.md", 45, 10],
-  ["challenge-5-load-testing.md", 30, 5],
-  ["challenge-6-documentation.md", 15, 5],
-  ["challenge-7-diagnostics.md", 5, 5],
-  ["challenge-8-partner-showcase.md", 60, 10],
+  ["challenge-1-onboarding-coe.md", 35, 10],
+  ["challenge-2-waf-assessment.md", 50, 20],
+  ["challenge-3-coe-authoring.md", 50, 20],
+  ["challenge-4-coe-consumer-preview.md", 60, 25],
+  ["challenge-5-rfi-rfp-pursuit.md", 60, 15],
+  ["challenge-6-as-built-docs.md", 30, 5],
+  ["challenge-7-executive-showcase.md", 70, 10],
 ];
 
 async function collectFiles(path) {
@@ -97,6 +96,10 @@ export async function runChecks(root = defaultRoot) {
       pattern: /\bhuman-selected main reviewer,\s+not an automatic helper\b/gi,
       message: "obsolete independent-review claim",
     },
+    {
+      pattern: /\bChallenge 8\b|\bDR Curveball\b|105 base \+ 25 bonus|\/130\b/gi,
+      message: "retired 8-challenge or legacy scoring reference",
+    },
   ];
   const failures = [];
 
@@ -138,11 +141,11 @@ export async function runChecks(root = defaultRoot) {
     totalPoints += points;
   }
 
-  if (challengeContract.length !== 8) {
-    failures.push(`challenge contract: expected 8 challenges, found ${challengeContract.length}`);
+  if (challengeContract.length !== 7) {
+    failures.push(`challenge contract: expected 7 challenges, found ${challengeContract.length}`);
   }
-  if (totalMinutes !== 260) {
-    failures.push(`challenge contract: expected 260 total minutes, found ${totalMinutes}`);
+  if (totalMinutes !== 355) {
+    failures.push(`challenge contract: expected 355 total minutes, found ${totalMinutes}`);
   }
   if (totalPoints !== 105) {
     failures.push(`challenge contract: expected 105 base points, found ${totalPoints}`);
@@ -159,7 +162,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exitCode = 1;
   } else {
     console.log(
-      `Content invariants passed: 8 challenges, ${totalMinutes} minutes, ${totalPoints} base points.`,
+      `Content invariants passed: 7 challenges, ${totalMinutes} minutes, ${totalPoints} base points.`,
     );
   }
 }

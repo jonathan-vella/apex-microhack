@@ -2,11 +2,11 @@
 
 > **For MicroHack coaches and facilitators only.**
 
-| File                                           | Purpose                                              |
-| ---------------------------------------------- | ---------------------------------------------------- |
-| [facilitator-guide.md](facilitator-guide.md)   | Detailed schedule, curveball script, troubleshooting |
-| [scoring-rubric.md](scoring-rubric.md)         | WAF-aligned scoring criteria (105 + 25 pts)          |
-| [solution-reference.md](solution-reference.md) | Expected outputs, Bicep patterns, commands           |
+| File | Purpose |
+| --- | --- |
+| [facilitator-guide.md](facilitator-guide.md) | 1-day run of show, Dual-Track Pod Split variant, preview-only RBAC, C4/C5 coaching |
+| [scoring-rubric.md](scoring-rubric.md) | Single source of truth for scoring (105 base + 20 bonus = 125 max) |
+| [solution-reference.md](solution-reference.md) | Reference outputs for C1–C6, planted WAF/RFP defects, and C4 governance delta |
 
 ## Quick Reference
 
@@ -14,19 +14,15 @@
 
 Use [scoring-rubric.md](scoring-rubric.md) as the source of truth for every point value and grading decision.
 
-1. Review each team's artifacts in `agent-output/{team}/` and `infra/bicep/{team}/`.
-2. Record the base and bonus scores using the rubric criteria.
-3. Add the Team Showcase score from Challenge 8 using the rubric.
-4. If your event package includes HackerBoard, enter the same rubric-based scores there for the live leaderboard.
+1. Review each team's artifacts in `agent-output/` and `infra/bicep/freshconnect-consumer/`.
+2. Confirm zero live Azure deployments occurred (`az group list` shows no workshop RGs).
+3. Record base and bonus scores using the rubric criteria.
+4. Add the Challenge 7 Executive Showcase score live during presentations.
 
-### Curveball Timing
+### Emergency Contacts & Fallbacks
 
-⚡ **13:30** — Announce the multi-region DR requirement (see [facilitator-guide.md](facilitator-guide.md) for script)
-
-### Emergency Contacts
-
-| Issue        | Action                                       |
-| ------------ | -------------------------------------------- |
-| Copilot down | Use template files; extend time              |
-| Azure issues | Check status.azure.com, try secondary region |
-| Team stuck   | Provide direct help; skip design artifacts if needed |
+| Issue | Action |
+| --- | --- |
+| Account lacks `what-if` RBAC in C4 | Use the explicitly labeled offline compile-only fallback (`bicep lint` + `bicep build`) |
+| Slower model / AI latency | Activate the **Dual-Track Pod Split** (Pod A: C3+C4+C6; Pod B: C2+C5) |
+| `openpyxl` missing on local host | Run `python3 -m pip install openpyxl` or switch to `.devcontainer/` |

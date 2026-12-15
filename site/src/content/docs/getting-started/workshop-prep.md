@@ -118,18 +118,17 @@ Design and deploy the Azure infrastructure for the **FreshConnect MVP** (Minimum
 
 ### The MicroHack Journey
 
-8 challenges across a 1-day hackathon:
+7 challenges across a 1-day preview-only hackathon (zero live Azure deployments):
 
-1. **Requirements** — Capture requirements, review independent findings, and approve them for Architecture
-2. **Architecture** — Assess architecture and cost evidence, resolve review findings, and approve the design
-3. **Implementation** — Discover governance, approve the IaC plan, generate and validate code, then authorize deployment
-4. **DR Curveball** — Revise affected requirements, design, plan, code, and approvals for disaster recovery
-5. **Load Testing** — Validate performance under stress
-6. **Documentation** — Request scoped guides and runbooks, distinguishing observed from planned state
-7. **Diagnostics** — Build an evidence-based troubleshooting quick card
-8. **Team Showcase** — Present your solution to stakeholders
+1. **Repo Onboarding & CoE Blueprint** — Run `/apex-onboard`, enforce `agent-output/**/tmp/` gitignore hygiene, and inspect the pinned CoE Master Repo (`jonathan-vella/apex-factory-coe`).
+2. **Standalone WAF Assessment** — Run `/apex-waf-assess` (`source: iac`, `action_register: true`, `visual_charts: true`) on acquired **FjordDirect** legacy Bicep to produce 5-pillar scores, v1.6.0 quick wins, AAC 4K diagram, cost charts, and an `.xlsx` Action Register.
+3. **CoE Authoring (Steps 1–3)** — Use `/apex-start` to design, deterministically price (`apex_cost`), and diagram (`dlib.py` 4K + ADR) a reusable v2 capability extension, stopping cleanly after Step 3.
+4. **CoE Consumer Adapt & Preview** — Import the pinned `apex-factory-coe` archetype untouched, run live governance discovery into gitignored `tmp/` (catching the `Project` tag delta), adapt a standalone consumer Bicep copy (`infra/bicep/freshconnect-consumer/`), and validate with `bicep lint`/`build` and `az deployment sub what-if` (or offline compile fallback).
+5. **RFI/RFP Audit & Compliance Response** — Run `/apex-rfi-rfp` on the **SkandiaMart** solicitation packet to catch retiring SKUs, `DevTestConsumption`, oversized Excel footers, missing `<v>` formula caches, scope bloat, and `$0.00`-masked lines while answering `SM-01`–`SM-12` with verified Learn citations.
+6. **Planned-State As-Built Drafts & Prep** — Generate explicitly labeled planned-state `07-operations-runbook.md` + 1 stakeholder `07-*.md` draft from your adapted C4 consumer Bicep and preview evidence, then stage 4 showcase artifacts.
+7. **Executive Stakeholder Showcase** — Defend your WAF, CoE, consumer preview, and RFP audit evidence in a 15-minute executive panel slot.
 
-Not all teams will complete all challenges — the goal is mastering the platform engineering workflow.
+**Optional Dual-Track Pod Split (4–5 person teams):** Run **Pod A** (C3 + C4 + C6) and **Pod B** (C2 + C5) in parallel Git worktrees/branches between 10:20 and 15:00 to cut wall-clock AI execution time to ~45–55 minutes per pod.
 
 ---
 
@@ -190,8 +189,8 @@ Not all teams will complete all challenges — the goal is mastering the platfor
 
 - Have the challenge doc open on your device
 - Call out the next step before Driver finishes the current one
-- Track time per challenge — 8 challenges in one day means the pace stays tight
-- In **Challenge 4** (DR Curveball): Help the team pivot quickly
+- Track time per challenge — 7 challenges in one day means steady pacing
+- In **Challenge 4** (CoE Consumer Preview): Keep `university/` untouched and drive the standalone consumer adaptation
 
 **Coaching Mindset:**
 
@@ -236,15 +235,15 @@ Not all teams will complete all challenges — the goal is mastering the platfor
 - Note key decisions and rationale
 - Track which challenges are complete
 - Document blockers and solutions
-- Prepare for **Challenge 8: Team Showcase**
+- Prepare for **Challenge 7: Executive Stakeholder Showcase**
 
 **Tips:**
 
 - Keep a running log in a text file or notepad
 - Screenshot interesting outputs and architectures
 - Prepare 2-minute summary for final presentation
-- In **Challenge 4**: Document ADR (Architecture Decision Record) reasoning
-- In **Challenges 6-7**: Lead documentation agent interactions
+- In **Challenge 3**: Document ADR (Architecture Decision Record) reasoning
+- In **Challenge 6**: Lead planned-state `as-built` draft interactions
 
 **Capture These Details:**
 
@@ -256,20 +255,20 @@ Not all teams will complete all challenges — the goal is mastering the platfor
 
 ### Role Rotation (Optional)
 
-For **8 challenges**, consider rotating every 2 challenges:
+For **7 challenges**, rotate every 2 challenges (or split into Dual-Track Pods for C2–C6):
 
 | Challenges | Driver | Navigator | Architect | Documenter |
 | ---------- | ------ | --------- | --------- | ---------- |
 | 1-2        | A      | B         | C         | D          |
 | 3-4        | B      | C         | D         | A          |
 | 5-6        | C      | D         | A         | B          |
-| 7-8        | D      | A         | B         | C          |
+| 7          | D      | A         | B         | C          |
 
 **Suggested Leads:**
 
-- **Challenge 6 (Documentation)**: Documenter leads
-- **Challenge 7 (Diagnostics)**: Architect leads
-- **Challenge 8 (Showcase)**: Documenter presents, everyone supports
+- **Challenge 2 (WAF Assessment) & Challenge 5 (RFI/RFP)**: Architect + Documenter co-lead
+- **Challenge 4 (CoE Consumer Preview)**: Driver + Navigator co-lead
+- **Challenge 6 (Planned-State As-Built Drafts) & Challenge 7 (Showcase)**: Documenter leads, everyone presents one artifact
 
 ---
 
@@ -280,7 +279,7 @@ Before starting, agree on:
 - [ ] Who plays which role initially
 - [ ] Will we rotate roles? After which challenges?
 - [ ] How do we make decisions when we disagree? (Vote? Discuss? Architect decides?)
-- [ ] Break strategy (together or staggered? Lunch 12:00-12:45, Break 15:00-15:15)
+- [ ] Break strategy (together or staggered? Lunch 12:00-12:45, Break 13:45-14:00)
 - [ ] How do we support each other when stuck?
 
 ---

@@ -1,0 +1,45 @@
+{
+  "schema_version": "retail-rate-quote-v1",
+  "source_workbook": "skandiamart-draft-boq.xlsx",
+  "currency": "USD",
+  "region": "swedencentral",
+  "items": [
+    {
+      "line_id": "L01",
+      "workbook_row": 2,
+      "serviceName": "Azure App Service",
+      "armSkuName": "P1v3",
+      "skuName": "P1v3",
+      "armRegionName": "swedencentral",
+      "type": "Consumption",
+      "unitPrice": 0.19,
+      "unitOfMeasure": "1 Hour",
+      "monthlyCost": 277.4
+    },
+    {
+      "line_id": "L03",
+      "workbook_row": 4,
+      "serviceName": "Redis Cache",
+      "armSkuName": "Standard_C1",
+      "skuName": "C1",
+      "productName": "Azure Cache for Redis Standard",
+      "armRegionName": "swedencentral",
+      "type": "Consumption",
+      "unitPrice": 0.138,
+      "unitOfMeasure": "1 Hour",
+      "monthlyCost": 100.74
+    },
+    {
+      "line_id": "L05",
+      "workbook_row": 6,
+      "serviceName": "Virtual Machines",
+      "armSkuName": "Standard_B2s",
+      "skuName": "B2s",
+      "armRegionName": "swedencentral",
+      "type": "DevTestConsumption",
+      "unitPrice": 0.03356,
+      "unitOfMeasure": "1 Hour",
+      "monthlyCost": 24.5
+    }
+  ]
+}

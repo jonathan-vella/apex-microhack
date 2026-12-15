@@ -12,10 +12,10 @@ sidebar:
 
 ## Key Actions at a Glance
 
-1. **Before the event** → Run the [Participation Gate](../../getting-started/setup/#participation-gate)
+1. **Before the event** → Run the [Participation Gate](../../getting-started/setup/#participation-gate) and confirm `openpyxl` is installed
 2. **First 10 minutes** → Open your clean workshop repo (local host or minimal Dev Container) and run `/apex-health`
-3. **APEX stages** → Select `APEX`, run `/apex-start` (or `/apex-resume freshconnect`), inspect `rubber-duck` reviews, and approve each stage
-4. **End of day** → Team lead confirms the authorized cleanup scope, deletes resources, and verifies cleanup
+3. **APEX modes** → Use `/apex-onboard` (C1), `/apex-waf-assess` (C2), `/apex-start` Steps 1–3 (C3), CoE import + `what-if` preview (C4), `/apex-rfi-rfp` (C5), and planned-state `as-built` drafts (C6)
+4. **End of day** → Facilitators remove `microhack-*` policies (`Remove-GovernancePolicies.ps1`); zero workshop resource groups were deployed
 
 ---
 
@@ -23,30 +23,27 @@ sidebar:
 
 | Time        | Challenge       | Duration | Points |
 | ----------- | --------------- | -------- | ------ |
-| 09:00-10:00 | Intro           | 60 min   | —      |
-| 10:00-11:00 | **Challenge 1** | 60 min   | 20     |
-| 11:00-12:00 | **Challenge 2** | 60 min   | 25     |
+| 09:00-09:45 | Kickoff & Demo  | 45 min   | —      |
+| 09:45-10:20 | **Challenge 1** | 35 min   | 10     |
+| 10:20-11:10 | **Challenge 2** | 50 min   | 20     |
+| 11:10-12:00 | **Challenge 3** | 50 min   | 20     |
 | 12:00-12:45 | 🍽️ Lunch        | 45 min   | —      |
-| 12:45-13:30 | **Challenge 3** | 45 min   | 25     |
-| 13:30-14:15 | **Challenge 4** | 45 min   | 10     |
-| 14:15-14:30 | Checkpoint      | 15 min   | —      |
-| 14:30-15:00 | **Challenge 5** | 30 min   | 5      |
-| 15:00-15:15 | ☕ Break        | 15 min   | —      |
-| 15:15-15:30 | **Challenge 6** | 15 min   | 5      |
-| 15:30-15:35 | **Challenge 7** | 5 min    | 5      |
-| 15:35-15:50 | Prep            | 15 min   | —      |
-| 15:50-16:50 | **Challenge 8** | 60 min   | 10     |
-| 16:50-17:00 | Wrap-up         | 10 min   | —      |
+| 12:45-13:45 | **Challenge 4** | 60 min   | 25     |
+| 13:45-14:00 | ☕ Break        | 15 min   | —      |
+| 14:00-15:00 | **Challenge 5** | 60 min   | 15     |
+| 15:00-15:30 | **Challenge 6** | 30 min   | 5      |
+| 15:30-16:40 | **Challenge 7** | 70 min   | 10     |
+| 16:40-17:00 | Wrap-up         | 20 min   | —      |
 
-**Total Points**: 105 base + 25 bonus
+**Total Points**: 105 base + 20 bonus = 125 max
 
 ## Scoring & Leaderboard
 
 | Method              | How                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------ |
-| **Rubric scoring**  | All scoring is manual. Facilitators review artifacts and verify deployments against the rubric.   |
+| **Rubric scoring**  | All scoring is manual. Facilitators review team artifacts and preview evidence against the rubric. |
 | **Leaderboard**     | Use your facilitator worksheet or HackerBoard instance if your event package includes one         |
-| **Tooling**         | Optional: record rubric-based totals in HackerBoard when that tooling is available (it does not calculate scores automatically) |
+| **Tooling**         | Optional: record rubric-based totals in HackerBoard when available (it does not calculate scores automatically) |
 | **Rubric**          | Scoring Rubric (available from facilitator) — single source of truth for points |
 
 ---
@@ -69,27 +66,25 @@ sidebar:
 
 Select `APEX` in Copilot Chat, Copilot CLI, or Copilot App. `APEX` is the single visible orchestrator; it dispatches 12 hidden specialists and built-in `rubber-duck` reviews while pausing at every human gate.
 
-| Slash command | Purpose |
-| --- | --- |
-| `/apex-health` | Verify plugin, Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp` |
-| `/apex-onboard` | Add optional governance baselines, git hooks, or CI validation |
-| `/apex-start` | Start a new workflow (`freshconnect`) |
-| `/apex-resume` | Resume a paused or interrupted workflow (`/apex-resume freshconnect`) |
+| Slash command | Purpose | Challenges |
+| --- | --- | --- |
+| `/apex-health` | Verify plugin, Node 26, Python 3.15 FTS5, `openpyxl`, `apex-mcp`, and `apex-azure-mcp` | Kickoff, C1 |
+| `/apex-onboard` | Configure `.apex/defaults.json`, `lefthook.yml`, advisory hooks, and PR CI validation | C1 |
+| `/apex-waf-assess` | Standalone 5-pillar WAF assessment (`source=iac`, `action_register: true`, `visual_charts: true`) | C2 |
+| `/apex-start` / `/apex-resume` | Start or resume gated delivery Steps 1–3 (`requirements`, `architect` + `apex_cost`, `design`) | C3 |
+| `/apex-rfi-rfp` | Forensic bid audit (`draft_audit_remediation`) and cited compliance matrix (`questionnaire_matrix`) | C5 |
 
 | Hidden specialist | Purpose | Challenges |
 | --- | --- | --- |
-| **requirements** | Capture requirements and initial SKU evidence | 1, 4 revision |
-| **architect** + **cost-estimate-subagent** | WAF architecture assessment and deterministic `apex_cost` retail estimate | 2, 4 revision |
-| **design** | Optional Python architecture diagrams and ADRs | 2, 4 |
-| **governance** | Discover live subscription and inherited Azure Policy constraints | 3, 4 revision |
-| **iac-planner** | Create `04-implementation-plan.md` and `iac-contract.json` (Bicep AVM or Terraform AVM-TF) | 3, 4 revision |
-| **codegen** + **iac-validate-subagent** | Generate IaC code, validate lint/security/governance rules, emit `05-iac-handoff.json` | 3, 4 |
-| **deploy** + **iac-preview-subagent** + **policy-precheck-subagent** | Run `what-if` / `terraform plan`, L3 policy precheck (`PROCEED`/`BLOCK`), and apply after explicit human approval | 3, 4 |
-| **as-built** | Generate requested documentation from observed Azure state | 6 |
+| **requirements** | Capture requirements and initial SKU evidence | C3 |
+| **architect** + **cost-estimate-subagent** | WAF assessment and deterministic `apex_cost` retail estimate | C2, C3, C5 |
+| **design** | 4K AAC Python architecture diagrams (`dlib.py`) and ADRs | C2, C3 |
+| **governance** (`apex-azure-governance-discovery`) | Live subscription policy delta into gitignored `tmp/` | C4 |
+| **as-built** | Planned-state draft/gap operational docs from adapted C4 consumer Bicep | C6 |
 
-**Safety guard**: `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands in APEX workspaces until Step 6 is `in_progress` and explicit human approval is recorded.
+**Safety guard**: `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands in APEX workspaces without explicit human Step 6 approval. Zero live deployments occur in this workshop.
 
-**Resume**: Use `/apex-resume freshconnect` after a pause or in a new chat session. Never hand-edit `_meta/00-session-state.json` to force progress.
+**Resume**: Use `/apex-resume <project>` after a pause or in a new chat session. Never hand-edit `_meta/00-session-state.json`.
 
 ---
 
@@ -108,48 +103,41 @@ Select `APEX` in Copilot Chat, Copilot CLI, or Copilot App. `APEX` is the single
 
 ## Essential CLI Commands
 
-Participant deployment is agent-owned through `APEX` (`deploy` specialist) after
-reviewing `iac-preview-subagent`, `policy-precheck-subagent` (`PROCEED`), and
-giving explicit human approval for the exact scope. Participants can use the
-read-only and local validation examples below. Resource creation and direct
-deployment commands are for facilitators; the team lead owns cleanup.
+Zero live Azure deployments occur during this workshop. Use the read-only,
+local validation, CoE import, and `what-if` preview commands below. Preview
+permissions allow `az deployment sub what-if`, not deploying resources.
 
 ```bash
 az account show --query name -o tsv
 bicep --version
+python3 -c "import openpyxl; print(openpyxl.__version__)"
 
-# Facilitator only: create a resource group after scoped authorization
-az group create -n rg-freshconnect-dev-swc -l swedencentral
+# Challenge 4: Import pinned CoE Master Archetype from your cloned apex-microhack repo
+bash "<path-to-apex-microhack>/scripts/import-coe-archetype.sh" --target .
 
-# Validate Bicep
-bicep build main.bicep
-bicep lint main.bicep
+# Validate adapted consumer Bicep
+bicep lint infra/bicep/freshconnect-consumer/main.bicep
+bicep build infra/bicep/freshconnect-consumer/main.bicep --stdout > /dev/null
 
-# Facilitator diagnostic example: What-If
-az deployment group what-if -g rg-freshconnect-dev-swc -f main.bicep
-
-# Facilitator only: deployment after preview and separate scoped authorization
-az deployment group create -g rg-freshconnect-dev-swc -f main.bicep
-
-# Cleanup (END OF DAY — team lead confirms the authorized scope!)
-az group delete -n rg-freshconnect-dev-swc --yes --no-wait
-az group delete -n rg-freshconnect-dev-gwc --yes --no-wait  # if secondary region was used
-# Verify cleanup:
-az group list --query "[?starts_with(name, 'rg-freshconnect')]" -o table
+# Preview-only what-if (never run create or azd provision!)
+az deployment sub what-if \
+  --location swedencentral \
+  --template-file infra/bicep/freshconnect-consumer/main.bicep \
+  --parameters infra/bicep/freshconnect-consumer/main.bicepparam
 ```
 
-Ask your facilitator to remove governance policies only within the approved cleanup scope.
+At wrap-up, facilitators run `Remove-GovernancePolicies.ps1` to remove `microhack-*` policies. No workshop resource groups are created.
 
 ---
 
-## Bonus Targets (+25 max)
+## Bonus Targets (+20 max)
 
 | Enhancement | Points | What to prove |
-| ----------- | ------ | ------------- |
-| Zone Redundancy | +5 | Supported SKU with zone redundancy enabled |
-| Private Endpoints | +5 | Private connectivity for the relevant services |
-| Multi-Region DR | +10 | Resources deployed in 2+ regions |
-| Managed Identities | +5 | Identity-based access with no hard-coded connection strings |
+| --- | --- | --- |
+| WAF / WARP CSV Export | +5 | `assets/04-microsoft-waf-review-export.csv` from `export-waf-review-csv.mjs` (C2) |
+| AI Gateway / Foundry CoE Extension | +5 | AI Order-Triage extension designed, priced, and diagrammed in C3 |
+| Private Endpoints in Preview | +5 | Local VNet + Private Endpoint adapted cleanly in `freshconnect-consumer` preview (C4) |
+| Clean Rebuilt RFP Workbook | +5 | Rebuilt `.xlsx` passing `xlsx_ast_cache.py --verify` with zero errors (C5) |
 
 ---
 
@@ -157,14 +145,13 @@ Ask your facilitator to remove governance policies only within the approved clea
 
 | Challenge | Input evidence | Output evidence | Next action |
 | --- | --- | --- | --- |
-| 1 | Scenario brief | Requirements, SKU manifest, requirements review findings, approval | C2: Architecture |
-| 2 | Approved C1 evidence | Architecture, current `COMPLETE` pricing JSON, `03-des-cost-estimate.md`, separate reviews, approval, optional design artifacts | C3: Implementation |
-| 3 | Approved C1-C2 evidence | Governance constraints, approved plan and contracts, `05-iac-handoff.json`, validation, deployment summary, workflow diagram | C4: DR curveball |
-| 4 | C3 evidence and changed requirement | Revised affected artifacts, reviews and approvals, ADR, updated IaC or paper design, updated cost and diagram | C5: Load test |
-| 5 | Deployed endpoint or fallback plan | `agent-output/freshconnect/05-load-test-results.md` | C6: Documentation |
-| 6 | Prior artifacts and available observations | `agent-output/freshconnect/07-operations-runbook.md` plus one `07-*.md` document; request both as planned-only drafts if deployment is missing, failed, or unaccepted | C7: Diagnostics |
-| 7 | Platform evidence and docs | `agent-output/freshconnect/07-diagnostics-quick-card.md`; optional separate `agent-output/freshconnect/08-resource-health-report.md` | C8: Showcase |
-| 8 | All prior artifacts, reviews, approvals, and evidence | Live presentation and Q&A | Wrap-up |
+| 1 | Clean repo + brief | `.apex/defaults.json`, `lefthook.yml`, `.github/hooks/`, `.gitignore` (`agent-output/**/tmp/`), `coe-onboarding-notes.md` | C2: WAF Assessment |
+| 2 | `starter-kit/fjorddirect-legacy/` | `02-architecture-assessment.md`, `_meta/waf-scores.json`, AAC diagram, cost charts, `04-assessment-action-register.xlsx` | C3: CoE Authoring |
+| 3 | FreshConnect v2 brief | Approved `01-requirements.md`, `02-architecture-assessment.md`, `COMPLETE` `apex_cost` JSON, 4K `dlib.py` diagram, ADR (stop after Step 3) | C4: Consumer Preview |
+| 4 | Pinned `apex-factory-coe` + consumer starter | Untouched `university/`, `tmp/` governance delta, `infra/bicep/freshconnect-consumer/`, `06-preview-summary.md` | C5: RFI/RFP Pursuit |
+| 5 | `starter-kit/skandiamart-rfp/` | `source-manifest.json`, SKU/bundle + two-step `xlsx_ast_cache.py` audits, `pursuit-changelog-bridge.md`, `pursuit-compliance-matrix.md` | C6: As-Built Drafts |
+| 6 | C4 consumer Bicep + preview summary | Planned-state `07-operations-runbook.md` + 1 stakeholder `07-*.md` draft (explicitly labeled planned/unobserved) | C7: Showcase |
+| 7 | All C1–C6 artifacts | 7-minute live executive pitch + 5-minute Q&A | Wrap-up |
 
 ## Artifact Handoff Contract
 
@@ -195,14 +182,13 @@ Return: [file name, format, and evidence required]
 - C3 Mermaid workflow diagrams should show delegation, independent review, team gates, and return paths.
 - Optional rendered Azure architecture diagrams use `apex-python-diagrams` with `.py`, editable `.svg`, and `.png` outputs; they are distinct from the Mermaid workflow.
 - ADRs should always cover `Context`, `Decision`, `Consequences`, and `Alternatives`.
-- Keep diagrams readable enough to present in Challenge 8 without rework.
+- Keep diagrams readable enough to present in Challenge 7 without rework.
 
-## Paper Exercise Rules
+## Offline Compile-Only Fallback Rules
 
-- Use the paper path only when deployment is genuinely blocked.
-- Keep the same output artifact names where possible.
-- Record the blocker, intended change, and expected outcome.
-- Do not present design intent as deployed evidence.
+- Use the offline compile-only fallback in Challenge 4 if your account lacks live `what-if` RBAC (`Microsoft.Resources/deployments/*` + resource permissions).
+- Record passing `bicep lint` and `bicep build` output alongside the exact RBAC gap.
+- Never claim a live `what-if` preview succeeded when running offline.
 
 ---
 
@@ -226,42 +212,28 @@ flowchart TD
 
 Deployment still requires a current preview and separate scoped authorization.
 
-**Challenge 4 — ADR Template:**
+**Challenge 3 — ADR Template:**
 
 ```markdown
-# ADR: Multi-Region Disaster Recovery
+# ADR: FreshConnect v2 Capability Extension
 
 ## Context
 
-[Why DR is needed now]
+[Business trigger, EU GDPR, €700/month budget ceiling]
 
 ## Decision
 
-[What approach we chose]
+[Chosen DR or AI Gateway extension approach]
 
 ## Consequences
 
-[Cost, complexity, benefits]
+[Cost, complexity, operational impact, rejected alternatives]
 ```
 
-**Challenge 6 — Documentation Prompts:**
+**Challenge 6 — Planned-State Documentation Prompts:**
 
-- "Generate ops runbook for [audience]"
-- "Create cost breakdown with optimization tips"
-- "Document DR procedures for compliance audit"
-
-**Challenge 7 — Diagnostic Queries:**
-
-Use these read-only examples only for a confirmed target and authorized read scope.
-
-```bash
-# Quick health check
-az webapp show --name <app-name> --resource-group <rg> --query state
-
-# Application Insights query
-az monitor app-insights query --app <app-id> \
-  --analytics-query "requests | where timestamp > ago(1h) | summarize avg(duration)"
-```
+- "Generate planned-state `07-operations-runbook.md` from `infra/bicep/freshconnect-consumer/` and `06-preview-summary.md`, explicitly labeling planned vs. unobserved state"
+- "Generate planned-state `07-design-document.md` or `07-backup-dr-plan.md` with post-deployment verification gaps"
 
 ---
 
@@ -269,16 +241,10 @@ az monitor app-insights query --app <app-id> \
 
 | Resource    | Pattern                        | Max |
 | ----------- | ------------------------------ | --- |
-| Key Vault   | `kv-{project}-{env}-{suffix}`  | 24  |
-| Storage     | `st{project}{env}{suffix}`     | 24  |
-| SQL Server  | `sql-{project}-{env}-{suffix}` | 63  |
-| App Service | `app-{project}-{env}-{region}` | 60  |
-
-**Generate unique suffix**:
-
-```bicep
-var uniqueSuffix = uniqueString(resourceGroup().id)
-```
+| Key Vault   | `kv-{project}-{suffix}`        | 24  |
+| Storage     | `st{project}{suffix}`          | 24  |
+| SQL Server  | `sql-{project}-{suffix}`       | 63  |
+| App Service | `app-{project}-{suffix}`       | 60  |
 
 ---
 
@@ -287,39 +253,30 @@ var uniqueSuffix = uniqueString(resourceGroup().id)
 - [ ] `supportsHttpsTrafficOnly: true`
 - [ ] `minimumTlsVersion: 'TLS1_2'`
 - [ ] `allowBlobPublicAccess: false`
-- [ ] `azureADOnlyAuthentication: true`
-- [ ] Managed Identity (no connection strings)
+- [ ] `enableRbacAuthorization: true` + `enablePurgeProtection: true` (Key Vault)
+- [ ] `httpsOnly: true` (App Service) + Managed Identity
+- [ ] Required `Environment` and `Project` tags on every resource
 
 ---
 
 ## Budget Guide
 
-| Phase           | Budget     | Region               |
-| --------------- | ---------- | -------------------- |
-| Challenges 1-3  | €500/month | swedencentral        |
-| After Curveball | €700/month | + germanywestcentral |
-
----
-
-## Load Test Targets
-
-| Metric           | Target      |
-| ---------------- | ----------- |
-| Concurrent Users | 500         |
-| P95 Response     | ≤ 2 seconds |
-| Error Rate       | ≤ 1%        |
+| Scope | Budget Ceiling | Region |
+| --- | --- | --- |
+| FreshConnect MVP Baseline | ~€500/month | `swedencentral` |
+| C3 v2 Capability Extension | ~€700/month | `swedencentral` (+ `germanywestcentral` for DR track) |
 
 ---
 
 ## Help
 
-| Problem               | Solution                   |
-| --------------------- | -------------------------- |
-| Agent not responding  | Check the Copilot target, task capability, error, and recovery context |
-| Bicep won't compile   | Check `bicep build` output |
-| Name too long         | Use `take()` function      |
-| Zone redundancy error | Use P1v3+ SKU              |
+| Problem | Solution |
+| --- | --- |
+| Agent not responding | Run `/apex-health` and check Copilot target/model |
+| Bicep won't compile | Run `bicep lint` and `bicep build` on `infra/bicep/freshconnect-consumer/main.bicep` |
+| Missing `what-if` RBAC in C4 | Use the explicitly labeled offline compile-only fallback |
+| `openpyxl` missing in C5 | Run `python3 -m pip install openpyxl` or use `.devcontainer/` |
 
 ---
 
-**Team**: **\*\*\*\***\_**\*\*\*\*** **Score**: **\_**/130
+**Team**: **\*\*\*\***\_**\*\*\*\*** **Score**: **\_**/125
