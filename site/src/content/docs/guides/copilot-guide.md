@@ -90,7 +90,7 @@ Pause for team approval after:
 - Code validation, exact preview, and L3 policy precheck (`PROCEED`), before explicitly approving Step 6 `deploy`.
 - Deployment evidence, before treating the environment as verified.
 
-Challenge 4 changes material requirements (budget, secondary region, RTO/RPO). Let `APEX` reopen affected stages, supersede stale dependent evidence, preserve review history, and collect renewed approvals.
+Challenge 4 imports the pinned `apex-factory-coe` archetype untouched, runs a live governance delta check into gitignored `tmp/`, and validates a separately named consumer Bicep copy with `az deployment sub what-if` (zero live Azure deployments).
 
 ## Deterministic pricing evidence
 
@@ -145,18 +145,17 @@ Run `/apex-health` to confirm both servers start cleanly. Do not add a legacy `.
 
 ## Workshop workflow mapping
 
-| MicroHack challenge | APEX workflow use |
-|---|---|
-| 1. Requirements | Step 1 (`requirements`), `rubber-duck` review, and approval |
-| 2. Architecture | Step 2 (`architect`, `cost-estimate-subagent`), optional Step 3 (`design`), reviews, and approval |
-| 3. Implementation | Step 3.5 (`governance`), Step 4 (`iac-planner`), Step 5 (`codegen`, `iac-validate-subagent`), Step 6 (`deploy`, `iac-preview-subagent`, `policy-precheck-subagent`) |
-| 4. DR curveball | Controlled reopen of affected stages, ADR, updated IaC or paper design, renewed reviews and approvals |
-| 5. Load testing | Workshop validation evidence (`k6` or Azure Load Testing) for the deployed workload |
-| 6. Documentation | Step 7 (`as-built`) partial two-document scope grounded in observed state, or planned-only drafts if undeployed |
-| 7. Diagnostics | Workshop quick card from current evidence; optional read-only diagnostics via `apex-azure-diagnostics` |
-| 8. Team showcase | Decisions, findings, approvals, evidence, results, and unresolved risks |
+| MicroHack challenge | APEX v1.6.0 workflow use |
+| --- | --- |
+| 1. Onboarding & CoE Blueprint | `/apex-health`, `/apex-onboard`, pinned `apex-factory-coe` inspection |
+| 2. Standalone WAF Assessment | `/apex-waf-assess` (`workflow_mode=assessment`, `source=iac`, `action_register=true`, `visual_charts=true`, v1.6.0 quick wins, AAC diagram, `rubber-duck`) |
+| 3. CoE Authoring (Steps 1–3) | `/apex-start`: Step 1 (`requirements`), Step 2 (`architect`, `cost-estimate-subagent`), Step 3 (`design` 4K `dlib.py` diagram + ADR), `rubber-duck` reviews — stop after Step 3 |
+| 4. CoE Consumer Adapt & Preview | `Import-CoeArchetype` (pinned `apex-factory-coe`), `apex-azure-governance-discovery` into gitignored `tmp/`, standalone `infra/bicep/freshconnect-consumer/` copy, `bicep lint`/`build`, `az deployment sub what-if` (or offline compile fallback) — zero live deployment |
+| 5. RFI/RFP Audit & Response | `/apex-rfi-rfp` (`draft_audit_remediation` + `questionnaire_matrix`, `extract_pursuit_sources.py`, `audit_pursuit_skus_and_rates.py`, two-step `xlsx_ast_cache.py --verify`, `apex_cost`, `verify_pursuit_package.py`) |
+| 6. Planned-State As-Built Drafts | `APEX` (`as-built` explicitly requested planned-state draft/gap scope from adapted C4 consumer Bicep + preview summary — not Step 7 completion) |
+| 7. Executive Stakeholder Showcase | Live defense of WAF, CoE design, consumer governance delta/preview/drafts, and RFP audit |
 
-Challenges 5, 7, and 8 are workshop stages rather than numbered APEX workflow steps.
+Challenge 7 is a workshop presentation stage rather than a numbered APEX workflow step. Zero live Azure deployments are executed during this workshop.
 
 ## Recovery and blockers
 

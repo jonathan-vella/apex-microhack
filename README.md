@@ -8,10 +8,11 @@
 
 | Repository / Package | Purpose | Who uses it |
 |---|---|---|
-| **This repo** (`apex-microhack`) | Workshop docs, facilitator guides, scoring rubric, governance scripts, and minimal runtime-only `.devcontainer/` | Facilitators, content maintainers, participants copying `.devcontainer/` |
-| **[APEX Plugin](https://github.com/jonathan-vella/apex-plugins)** (`apex@apex-plugins`) | Agent Plugins 1.0.0 package with the `APEX` orchestrator, 12 hidden specialists, skills, hooks, and bundled MCP servers | Participants (install once via Copilot CLI into any clean workshop repository) |
+| **This repo** (`apex-microhack`) | Workshop docs, `starter-kit/` assets (FjordDirect WAF Bicep, FreshConnect consumer starter, SkandiaMart RFI/RFP fixtures), facilitator guides, scoring rubric, governance & CoE import scripts, and minimal `.devcontainer/` | Facilitators, content maintainers, participants copying starter assets & `.devcontainer/` |
+| **[APEX Plugin](https://github.com/jonathan-vella/apex-plugins)** (`apex@apex-plugins` v1.6.0+) | Agent Plugins 1.0.0 package with the `APEX` orchestrator, 12 hidden specialists, 41 skills (`/apex-onboard`, `/apex-waf-assess`, `/apex-start`, `/apex-rfi-rfp`), hooks, and bundled MCP servers | Participants (install once via Copilot CLI into any clean workshop repository) |
+| **[APEX Factory CoE](https://github.com/jonathan-vella/apex-factory-coe)** (pinned commit `c603ba22`) | Public CoE Master Repository containing the pre-validated `university` archetype (`agent-output/university/` + `infra/bicep/university/`) | Participants importing immutable CoE provenance in Challenge 4 |
 
-APEX stands for **Agentic Platform Engineering eXperience for Azure**. Teams use GitHub Copilot with `apex@apex-plugins` to move from requirements through Azure platform design, governance, IaC planning, and delivery.
+APEX stands for **Agentic Platform Engineering eXperience for Azure**. This 1-day **preview-only** MicroHack (zero live Azure deployments) covers repo onboarding, standalone 5-pillar WAF assessment, CoE authoring (Steps 1–3), CoE consumer adaptation with live governance delta & `what-if` preview, RFI/RFP pursuit auditing, planned-state `as-built` drafts, and an executive showcase.
 
 Participants create a clean workshop repository, install `apex@apex-plugins` (locally or via the minimal runtime-only dev container), and run `/apex-onboard`. Participant guidance is published at [microhack.apexops.pro](https://microhack.apexops.pro/). APEX vNext documentation lives at [apexops.pro](https://apexops.pro/).
 
@@ -39,9 +40,11 @@ Participants create a clean workshop repository, install `apex@apex-plugins` (lo
 
 ```text
 site/                   # Astro Starlight documentation site
+starter-kit/            # Seeded FjordDirect WAF Bicep, FreshConnect consumer starter, SkandiaMart RFP packet
 facilitator/            # Facilitator guide, scoring rubric, solution reference
-scripts/                # Governance PowerShell scripts and validation checks
-.devcontainer/          # Minimal runtime-only dev container for APEX vNext
+scripts/                # Governance scripts, pinned CoE importers, and validation checks
+test/                   # Automated invariant, link, CoE importer, and starter-kit tests
+.devcontainer/          # Minimal runtime-only dev container for APEX vNext (+ openpyxl)
 ```
 
 ## Quick Links

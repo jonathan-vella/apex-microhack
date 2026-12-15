@@ -9,16 +9,18 @@ sidebar:
 
 import ChallengeChainTable from "../../../components/ChallengeChainTable.astro";
 
-Eight challenges take you from problem framing to stakeholder defense. Treat this
-page as the map for the whole workshop: skim the chain here, then open only the
-challenge you are working on.
+Seven challenges take you across the full APEX v1.6.0 platform engineering
+lifecycle in a single day — repository onboarding, standalone Well-Architected
+assessment, CoE authoring (Steps 1–3), CoE consumer adaptation with preview-only
+validation, commercial RFI/RFP pursuit auditing, planned-state `as-built` drafts,
+and executive defense.
 
 :::tip
 
-The workshop is now reference-driven by design. Each challenge page tells you what
-to do now, what artifact to produce, what decisions matter, and what the next
-challenge needs. Use the shared guides only for optional depth or when you hit a
-decision you cannot resolve quickly.
+Zero live Azure deployments happen during this MicroHack. Challenge 4 stops at
+`bicep lint`/`build` and `az deployment sub what-if` (with an offline
+compile-only fallback), and Challenge 6 generates explicitly labeled
+planned-state `as-built` drafts directly from your adapted consumer Bicep.
 
 :::
 
@@ -27,17 +29,15 @@ decision you cannot resolve quickly.
 1. Start by finding your current challenge in the pipeline below.
 2. Check the input artifact and required output before you open the page.
 3. Use [Quick Reference Card](../guides/quick-reference-card/) for commands,
-   naming, security baselines, Mermaid conventions, and handoff rules.
+   naming, security baselines, and CoE hash-immutability rules.
 4. Use [Hints & Tips](../guides/hints-and-tips/) only when you need deeper prompt
-   patterns, WAF prompts, governance help, DR guidance, or load-test ideas.
+   patterns for WAF, CoE adaptation, or RFI/RFP auditing.
 
 :::caution
 
-The arrows show workshop order. `APEX` coordinates the 12 hidden specialist
-agents and `rubber-duck` reviews through bounded tasks and pauses for your team
-at each stage gate. Challenge 3 includes Governance, IaC planning, code
-generation, validation, preview, live policy precheck, and separate human
-authorization before deployment.
+`APEX` coordinates 12 hidden specialist agents and adversarial `rubber-duck`
+reviews while pausing at human approval gates. Preview permissions allow
+running `az deployment sub what-if`, not deploying resources.
 
 :::
 
@@ -46,32 +46,32 @@ authorization before deployment.
 ```mermaid
 %%{init: {'theme':'neutral'}}%%
 graph LR
-    C1[C1 Requirements] --> C2[C2 Architecture]
-    C2 --> C3[C3 Implementation]
-    C3 --> CB[Curveball]
-    CB --> C4[C4 DR]
-    C4 --> C5[C5 Load Test]
-    C5 --> C6[C6 Docs]
-    C6 --> C7[C7 Diagnostics]
-    C7 --> C8[C8 Showcase]
+    C1[C1 Onboard & CoE] --> C2[C2 WAF Assess]
+    C2 --> C3[C3 CoE Authoring]
+    C3 --> C4[C4 Consumer Preview]
+    C4 --> C5[C5 RFI/RFP Audit]
+    C5 --> C6[C6 As-Built Drafts]
+    C6 --> C7[C7 Showcase]
 
-    style CB fill:#d83b01,color:#fff
-    style C8 fill:#0078d4,color:#fff
+    style C4 fill:#107c10,color:#fff
+    style C7 fill:#0078d4,color:#fff
 ```
 
 <details>
 <summary>Text alternative: challenge pipeline</summary>
 
-C1 Requirements -> C2 Architecture -> C3 Implementation -> Curveball -> C4 DR ->
-C5 Load Test -> C6 Documentation -> C7 Diagnostics -> C8 Showcase
+C1 Onboarding & CoE -> C2 Standalone WAF Assessment -> C3 CoE Authoring (Steps
+1-3) -> C4 CoE Consumer Adapt & Preview -> C5 RFI/RFP Audit & Compliance
+Response -> C6 Planned-State As-Built Drafts -> C7 Executive Showcase
 
 </details>
 
 :::note
 
-Challenge 4 is announced as a surprise midway through the event. If your Challenge 3
-deployment did not complete, you still continue by documenting the DR design as a
-paper exercise and carrying that design evidence into later challenges.
+**Dual-Track Pod Split (Optional):** 4–5 person teams can parallelize AI
+execution by running **Pod A** (C3 + C4 + C6) and **Pod B** (C2 + C5) in
+separate Git worktrees or branches between 10:20 and 15:00, then reuniting for
+C7 Showcase.
 
 :::
 
@@ -79,9 +79,9 @@ paper exercise and carrying that design evidence into later challenges.
 
 <ChallengeChainTable />
 
-**Total:** 105 base points + up to 25 bonus points
+**Total:** 105 base points + up to 20 bonus points
 
-**Bonus targets:** Zone Redundancy (+5), Private Endpoints (+5), Multi-Region DR (+10), Managed Identities (+5)
+**Bonus targets:** WAF/WARP CSV export (+5, C2), AI Gateway/Foundry extension (+5, C3), Private Endpoints in consumer preview (+5, C4), Clean rebuilt `.xlsx` passing `xlsx_ast_cache.py --verify` (+5, C5)
 
 ## Optional Deep Guidance
 

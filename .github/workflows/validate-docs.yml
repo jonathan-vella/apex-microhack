@@ -4,10 +4,12 @@ on:
   pull_request:
     paths:
       - "site/**"
+      - "starter-kit/**"
       - "facilitator/**"
-      - "scripts/check-content-invariants.mjs"
-      - "scripts/check-internal-links.mjs"
+      - "scripts/**"
       - "test/**"
+      - ".devcontainer/**"
+      - "lefthook.yml"
       - "package.json"
       - "README.md"
       - "AGENTS.md"
@@ -30,12 +32,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Check stable content invariants
-        run: node scripts/check-content-invariants.mjs
-
-      - name: Run repository tests
-        run: npm test
-
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -43,8 +39,26 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
 
+      - name: Setup Python + openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install openpyxl for starter-kit tests
+        run: python3 -m pip install --no-cache-dir openpyxl
+
+      - name: Check stable content invariants
+        run: node scripts/check-content-invariants.mjs
+
+      - name: Run repository tests
+        run: npm test
+
       - name: Install dependencies
         run: npm ci
+        working-directory: site
+
+      - name: Lint site code
+        run: npm run lint:code
         working-directory: site
 
       - name: Build Astro site
@@ -61,7 +75,7 @@ jobs:
       - name: Install Vale
         uses: errata-ai/vale-action@v3
         with:
-          files: '["site/src/content", "facilitator", "README.md", "AGENTS.md"]'
+          files: '["site/src/content", "facilitator", "starter-kit", "README.md", "AGENTS.md"]'
           fail_on_error: true
           filter_mode: nofilter
           reporter: github-check

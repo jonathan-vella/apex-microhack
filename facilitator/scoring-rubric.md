@@ -6,198 +6,111 @@
 > point values and grading rules from this rubric. If another file conflicts
 > with this rubric, this file wins.
 
-> **105-point base + 25 bonus** | WAF-aligned | Scored by facilitators using the rubric
-
-> **Note**: Challenge 8 (Team Showcase) is scored by facilitators using the rubric on a 0-10 scale.
-
-## Recommended Scoring Workflow
-
-> [!TIP]
-> All scoring is manual. Score directly from this rubric by reviewing team artifacts and verifying deployments.
-> If your event package includes HackerBoard or other facilitator tooling, enter the same rubric-based totals
-> there after review. The tooling records scores; it does not calculate them.
-
-1. Review each team's deliverables under `agent-output/{team}/` and `infra/bicep/{team}/` or `infra/terraform/{team}/`.
-2. Validate deployment and bonus criteria in the Azure portal or CLI where needed.
-3. Record the Team Showcase score during the presentation.
-4. Keep the final totals in your chosen leaderboard tool or facilitator worksheet.
-
----
+> **105-point base + 20 bonus = 125 max** | Preview-only (zero live Azure deployments) | Scored manually by facilitators
 
 ## Scoring Overview
 
-| Category                | Points  | Review Method |
-| ----------------------- | ------- | ------------- |
-| Requirements & Planning | 20      | Manual: review artifact |
-| Architecture Design     | 25      | Manual: review artifact |
-| Implementation Quality  | 25      | Manual: review IaC files |
-| Deployment Success      | 10      | Manual: verify in Azure Portal/CLI |
-| Load Testing            | 5       | Manual: review artifact |
-| Documentation           | 5       | Manual: review artifact |
-| Diagnostics             | 5       | Manual: review artifact |
-| Team Showcase           | 10      | Manual: facilitator scores live |
-| **Base Total**          | **105** |               |
-| **Bonus Points**        | +25     | Manual: verify in Azure Portal/CLI |
-| **Max Total**           | **130** |               |
-
-> [!NOTE]
-> Facilitators score manually using this rubric. If your event package includes optional tooling (e.g., HackerBoard), use it to _record_ rubric-based totals; it does not calculate scores automatically.
+| # | Challenge | Base Points | Review Method |
+| --- | --- | ---: | --- |
+| C1 | Repo Onboarding & CoE Blueprint | 10 | Manual: inspect `.apex/defaults.json`, `lefthook.yml`, `.gitignore`, `coe-onboarding-notes.md` |
+| C2 | Standalone WAF Assessment | 20 | Manual: inspect `agent-output/fjorddirect-assess/` bundle & `rubber-duck` acceptance |
+| C3 | CoE Authoring (Steps 1–3) | 20 | Manual: inspect `agent-output/freshconnect-v2/` artifacts, `apex_cost` JSON, 4K diagram, ADR |
+| C4 | CoE Consumer Adapt & Preview | 25 | Manual: verify untouched `university/`, `tmp/` delta, `freshconnect-consumer/`, `06-preview-summary.md` |
+| C5 | RFI/RFP Audit & Compliance Response | 15 | Manual: inspect `agent-output/skandiamart-rfp/` audits, bridge, compliance matrix, `verify_pursuit_package.py` PASS |
+| C6 | Planned-State As-Built Drafts | 5 | Manual: inspect two `07-*.md` drafts grounded in adapted IaC with explicit planned-state labels |
+| C7 | Executive Stakeholder Showcase | 10 | Manual: facilitator scores live (0–10 scale) |
+| | **Base Total** | **105** | |
+| | **Bonus Points** | **+20** | Manual: verify optional deliverables below |
+| | **Max Total** | **125** | |
 
 ---
-
-> [!NOTE]
-> Current APEX alignment evidence is part of facilitator review. Check required `rubber-duck` findings, approvals, governance artifacts, plan contracts, validation, and deployment authorization before accepting a team's workflow claims. These checks do not change the published point totals.
 
 ## Detailed Criteria
 
-### 1. Requirements (20 pts)
+### C1: Repo Onboarding & CoE Blueprint (10 pts)
 
-**Evidence**: `01-requirements.md`, SKU manifest, recorded independent requirements review findings, and team approval
+| Criterion | Points |
+| --- | ---: |
+| Green `/apex-health` (incl. `openpyxl`) | 2 |
+| `/apex-onboard` modules applied cleanly | 3 |
+| `.gitignore` includes `agent-output/**/tmp/` | 2 |
+| `agent-output/coe-onboarding-notes.md` separates immutable CoE provenance from consumer files | 3 |
 
-| Criterion                | Points |
-| ------------------------ | ------ |
-| Project context complete | 4      |
-| Functional requirements  | 4      |
-| NFRs (SLA, RTO, RPO)     | 4      |
-| Compliance identified    | 4      |
-| Budget stated            | 4      |
+### C2: Standalone WAF Assessment (20 pts)
 
-### 2. Architecture (25 pts)
+| Criterion | Points |
+| --- | ---: |
+| Explicit read-only IaC scope (`action_register: true`, `visual_charts: true`) | 3 |
+| 5-pillar WAF report + deterministic `_meta/waf-scores.json` + v1.6.0 quick wins | 5 |
+| Validated AAC existing-state diagram | 4 |
+| Cost report + charts labeled as retail estimates/gaps (never observed spend) | 4 |
+| Prioritized `.xlsx` Action Register + top 3 Week-1 quick wins + `rubber-duck` acceptance | 4 |
 
-**Evidence**: architecture assessment, `03-des-cost-estimate.md`, a current registered
-`COMPLETE` cost estimate with source, usage and currency evidence, separate recorded
-architecture and cost reviews, and team approval. The initial JSON target is
-`02-cost-estimate.json`; a current registered versioned estimate is also valid.
+### C3: CoE Authoring — Steps 1–3 (20 pts)
 
-| Criterion            | Points |
-| -------------------- | ------ |
-| Cost estimation      | 5      |
-| Reliability patterns | 5      |
-| Security controls    | 5      |
-| Scalability approach | 5      |
-| Service selection    | 5      |
+| Criterion | Points |
+| --- | ---: |
+| Approved `01-requirements.md` + `sku-manifest` + resolved `rubber-duck` findings | 5 |
+| Approved `02-architecture-assessment.md` + separate architecture `rubber-duck` review | 5 |
+| Registered `COMPLETE` `apex_cost` JSON + `03-des-cost-estimate.md` with USD/EUR & usage math + cost `rubber-duck` review | 5 |
+| Validated 4K `dlib.py` AAC diagram + `03-des-adr-0001-*.md` (stops cleanly after Step 3) | 5 |
 
-### 3. Implementation (25 pts)
+### C4: CoE Consumer Adapt & Preview (25 pts)
 
-**Evidence**: governance constraints, approved plan and contracts, selected IaC folder, `05-iac-handoff.json`, and validation output
+| Criterion | Points |
+| --- | ---: |
+| Pinned `apex-factory-coe` (`c603ba22`) imported untouched; CoE review hashes intact | 5 |
+| Live governance delta check in gitignored `tmp/` catches consumer `Project` tag + Deny policies | 6 |
+| Separately named `infra/bicep/freshconnect-consumer/` compiles and lints clean with required tags/security controls | 7 |
+| `az deployment sub what-if` exit status + diagnostics captured in `06-preview-summary.md` (max 5/7 if using labeled offline compile-only fallback) and explicitly labeled as new, unreviewed consumer evidence | 7 |
 
-| Criterion          | Points |
-| ------------------ | ------ |
-| IaC compiles       | 5      |
-| IaC lints clean    | 5      |
-| Naming conventions | 5      |
-| Security hardened  | 5      |
-| Modular structure  | 5      |
+### C5: RFI/RFP Audit & Compliance Response (15 pts)
 
-### 4. Deployment (10 pts)
+| Criterion | Points |
+| --- | ---: |
+| Immutable SHA-256 `_meta/source-manifest.json` (originals untouched) | 3 |
+| Deterministic catches via `audit_pursuit_skus_and_rates.py` (3 retiring SKUs + `Bv1` advisory + `DevTestConsumption`) and two-step `xlsx_ast_cache.py --verify` (footer >255 chars + missing `<v>` caches) | 4 |
+| `pursuit-changelog-bridge.md` removes `L02` scope bloat and replaces `L07` `$0.00` with `"PARTNER QUOTE REQUIRED"` | 4 |
+| `pursuit-compliance-matrix.md` answers `SM-01`–`SM-12` with verified Learn `<title>` citations + epistemic tags and passes `verify_pursuit_package.py` | 4 |
 
-**Verification**: Azure Portal / CLI
+### C6: Planned-State As-Built Drafts (5 pts)
 
-| Criterion              | Points | Notes |
-| ---------------------- | ------ | ----- |
-| What-If executed       | 2      | Paper-exercise teams: score 0 for deployment criteria |
-| Deployment succeeded   | 4      | Paper-exercise teams: score 0 |
-| Core resources running | 2      | Paper-exercise teams: score 0 |
-| Summary documented     | 2      | Paper-exercise teams: can earn this for documenting what they _would_ deploy |
+| Criterion | Points |
+| --- | ---: |
+| `07-operations-runbook.md` grounded in adapted `freshconnect-consumer` Bicep & preview | 2 |
+| Second stakeholder `07-*.md` draft (`07-design-document.md` or `07-backup-dr-plan.md`) | 2 |
+| Explicit planned-state / unobserved live state disclaimer & post-deploy gap list (never claims Step 6/7 completion) | 1 |
 
-> [!NOTE]
-> **Paper-exercise variant (Challenge 3 deployment failed)**: Teams that pivoted to the paper exercise cannot earn What-If, deployment, or running-resources points. They can still earn the Summary documented point by describing their intended deployment. Implementation quality is still scored against any IaC artifacts they actually produced in Challenge 3; if there is no submitted evidence for an implementation criterion, score that criterion 0. All other categories are scored normally using the artifacts the team did submit.
+### C7: Executive Stakeholder Showcase (10 pts)
 
-### 5. Load Testing (5 pts)
-
-**File**: `agent-output/{team}/05-load-test-results.md`
-
-| Criterion          | Points |
-| ------------------ | ------ |
-| Test executed      | 2      |
-| Targets documented | 1      |
-| Results analyzed   | 2      |
-
-### 6. Documentation (5 pts)
-
-**Files**: `agent-output/{team}/07-operations-runbook.md` and at least one additional `07-*.md` document generated by `as-built`
-
-Evaluate observed claims against deployment evidence. For the paper path, an
-explicitly requested draft or gap report must identify planned and unverified state;
-do not treat it as a verified as-built suite.
-
-| Criterion                 | Points |
-| ------------------------- | ------ |
-| Operations guide complete | 2      |
-| Architecture documented   | 2      |
-| Clear formatting          | 1      |
-
-### 7. Diagnostics (5 pts)
-
-**Scored file**: `agent-output/{team}/07-diagnostics-quick-card.md`
-
-An optional `07-ab-diagnostics-runbook.md` can add depth but does not replace the
-card. An optional authorized diagnostic investigation can produce a separate
-`08-resource-health-report.md`; that report is not required for this score.
-
-| Criterion                    | Points |
-| ---------------------------- | ------ |
-| Troubleshooting steps clear  | 2      |
-| Monitoring queries included  | 2      |
-| Incident response documented | 1      |
-
-### 8. Team Showcase (10 pts)
-
-**Scoring method**: Facilitators score this criterion using the rubric on a 0-10 scale
-
-| Criterion               | Points |
-| ----------------------- | ------ |
-| Technical communication | 3      |
-| Stakeholder engagement  | 2      |
-| Solution justification  | 2      |
-| Team collaboration      | 2      |
-| Active listening        | 1      |
+| Criterion | Points |
+| --- | ---: |
+| Technical & commercial clarity across all 4 workstreams | 3 |
+| Evidence discipline & honesty on preview/planned boundaries | 3 |
+| Direct, defensible stakeholder Q&A handling | 2 |
+| Balanced team participation & active peer questioning | 2 |
 
 ---
 
-## Bonus Points (+25 max)
+## Bonus Points (+20 max)
 
-| Enhancement        | Points | Verification                          |
-| ------------------ | ------ | ------------------------------------- |
-| Zone Redundancy    | +5     | P1v3+ SKU, `zoneRedundant: true` (or Terraform equivalent) |
-| Private Endpoints  | +5     | PE resources in Bicep                 |
-| Multi-Region DR    | +10    | Resources in 2+ regions               |
-| Managed Identities | +5     | SystemAssigned, no connection strings |
-
----
-
-## Score Sheet
-
-| Team | Req | Arch | Impl | Deploy | Load | Docs | Diag | Show | Bonus | Total |
-| ---- | --- | ---- | ---- | ------ | ---- | ---- | ---- | ---- | ----- | ----- |
-| 1    | /20 | /25  | /25  | /10    | /5   | /5   | /5   | /10  |       | /105  |
-| 2    | /20 | /25  | /25  | /10    | /5   | /5   | /5   | /10  |       | /105  |
-| 3    | /20 | /25  | /25  | /10    | /5   | /5   | /5   | /10  |       | /105  |
-| 4    | /20 | /25  | /25  | /10    | /5   | /5   | /5   | /10  |       | /105  |
+| Enhancement | Points | Verification |
+| --- | ---: | --- |
+| WAF / WARP CSV Export | +5 | `agent-output/fjorddirect-assess/assets/04-microsoft-waf-review-export.csv` (C2) |
+| AI Gateway / Foundry CoE Extension | +5 | AI Order-Triage extension completed through Step 3 in C3 |
+| Private Endpoints in Consumer Preview | +5 | Local VNet + Private Endpoint adapted cleanly in `freshconnect-consumer` preview (C4) |
+| Clean Rebuilt RFP Workbook | +5 | Rebuilt `.xlsx` passing `xlsx_ast_cache.py --verify` with zero errors (C5) |
 
 ---
 
 ## Grading Scale
 
-Percentage is calculated from the 105-point base score.
-Bonus points are additive to the total but do not affect the grade tier.
+Percentage is calculated from the 105-point base score. Bonus points are additive.
 
-| Percentage | Grade                |
-| ---------- | -------------------- |
-| ≥90%       | 🏆 OUTSTANDING       |
-| ≥80%       | 🥇 EXCELLENT         |
-| ≥70%       | 🥈 GOOD              |
-| ≥60%       | 🥉 SATISFACTORY      |
-| <60%       | 📚 NEEDS IMPROVEMENT |
-
----
-
-## Award Categories (Optional)
-
-| Award                | Criteria         |
-| -------------------- | ---------------- |
-| 🏆 Best Overall      | Highest total    |
-| 🛡️ Security Champion | Best security    |
-| 💰 Cost Optimizer    | Best efficiency  |
-| 📐 Best Architecture | Most WAF-aligned |
-| 🚀 Speed Demon       | First to deploy  |
+| Percentage | Grade |
+| --- | --- |
+| ≥90% | 🏆 OUTSTANDING |
+| ≥80% | 🥇 EXCELLENT |
+| ≥70% | 🥈 GOOD |
+| ≥60% | 🥉 SATISFACTORY |
+| <60% | 📚 NEEDS IMPROVEMENT |

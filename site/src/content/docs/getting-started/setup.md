@@ -75,7 +75,7 @@ Current APEX reference: [MCP servers](https://apexops.pro/docs/architecture/mcp-
 
 :::caution
 
-This is a bring-your-own-subscription event. Azure is required because teams deploy real infrastructure, validate quota, apply governance constraints, and clean up real resources.
+This workshop is **preview-only (zero live Azure deployments)**. Facilitators assign `microhack-*` Azure Policies pre-event using `scripts/Setup-GovernancePolicies.ps1` and remove them at wrap-up using `scripts/Remove-GovernancePolicies.ps1`.
 
 :::
 
@@ -88,10 +88,9 @@ This is a bring-your-own-subscription event. Azure is required because teams dep
 | Azure Free Account (with credit card) | Yes |
 | **Azure Pass** | **No** |
 
-- **One Azure subscription per team** is the only supported model. Shared subscriptions are not supported.
-- **Owner** is the preferred role because facilitators deploy Azure Policy assignments for governance challenges.
-- If your organization restricts Owner, confirm with your facilitator whether **Contributor** plus **Resource Policy Contributor** is accepted for your event.
-- Your subscription must have enough quota in `swedencentral`. See [Quota and Estimated Costs](#quota-and-estimated-costs).
+- **RBAC for Challenge 4 (`what-if` preview)**: Running `az deployment sub what-if` requires `Microsoft.Resources/deployments/*` plus deployment-equivalent resource permissions (typically **Contributor** on the target subscription), plus read access for Azure Policy discovery. Having RBAC to run `what-if` is **not** human authorization to deploy.
+- **Facilitator policy setup**: Assigning and removing `microhack-*` policies requires **Owner** (or **Contributor** + **Resource Policy Contributor**) on the workshop subscription(s).
+- **Offline compile-only fallback**: Teams without live `what-if` RBAC can still complete C1, C2, C3, C5, C6, and C7 fully, and run C4's explicitly labeled offline `bicep lint` + `bicep build` fallback.
 
 Verify with:
 
@@ -106,8 +105,8 @@ APEX vNext runs on either a local host or a minimal runtime-only Dev Container. 
 
 | Track | Best for | What it installs |
 |---|---|---|
-| **Local host** | Machines where you can install Node 26, Python 3.15, and Azure/IaC CLIs natively (Windows, WSL2, Linux, and macOS on Apple Silicon / M1+ with Homebrew) | Host runtimes + `apex@apex-plugins` in `~/.copilot/installed-plugins/` |
-| **Minimal Dev Container** | Locked-down corporate laptops where local runtime installs are restricted, or Intel Macs (alternatively use GitHub Codespaces or Remote Linux) | Runtime-only container (Node 26, Python 3.15 with FTS5, `az`, `bicep`, `terraform`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`) with zero synced agents or workspace MCP files |
+| **Local host** | Machines where you can install Node 26, Python 3.15 + `openpyxl`, and Azure/Bicep CLIs natively (Windows, WSL2, Linux, and macOS on Apple Silicon / M1+ with Homebrew) | Host runtimes + `apex@apex-plugins` in `~/.copilot/installed-plugins/` |
+| **Minimal Dev Container** | Locked-down corporate laptops where local runtime installs are restricted, or Intel Macs (alternatively use GitHub Codespaces or Remote Linux) | Runtime-only container (Node 26, Python 3.15 with FTS5 + `openpyxl`, `az`, `bicep`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`) |
 
 <details>
 <summary>Local host runtime prerequisites</summary>
@@ -116,11 +115,10 @@ APEX vNext runs on either a local host or a minimal runtime-only Dev Container. 
 |---|---|---|
 | GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions |
 | Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, and `pretool-guard.mjs` |
-| Python | `>=3.15.0` with SQLite FTS5 | Recall index and diagram generation |
-| Azure CLI (`az`) | `>=2.55.0` | Live Azure Policy discovery, previews, and Step 6 deploy |
-| Bicep CLI (`bicep`) | `>=0.21.0` | Bicep build, lint, and ARM preflight (Bicep track) |
-| Terraform (`terraform`) | `>=1.11.0` | `terraform fmt`, `validate`, and `plan` (Terraform track) |
-| Git | Current stable | Repository version control |
+| Python | `>=3.15.0` with SQLite FTS5 + `openpyxl` | Recall index, 4K diagrams, and `/apex-rfi-rfp` workbook auditors |
+| Azure CLI (`az`) | `>=2.55.0` | Live Azure Policy discovery and `az deployment sub what-if` previews |
+| Bicep CLI (`bicep`) | `>=0.21.0` | Bicep build and lint (Bicep-only track) |
+| Git | Current stable | Repository version control and pinned CoE import |
 
 Automated setup scripts are available in [`jonathan-vella/apex-plugins`](https://github.com/jonathan-vella/apex-plugins): `setup-windows.ps1` (pass `-WithAzureTools` on Windows), `setup-macos.sh` on Apple Silicon macOS (Homebrew), and `setup-linux.sh` on Linux/WSL2. See [APEX Host setup](https://apexops.pro/docs/start-here/host-setup/) for platform-specific install commands.
 
@@ -453,34 +451,23 @@ az group delete --name rg-quota-test --yes --no-wait
 
 ## Cleanup
 
-:::caution
+:::note
 
-The team lead is responsible for cleanup. Before leaving the event, delete team resources and confirm cleanup is complete. Do not leave workshop resources running overnight.
+Because this workshop is **preview-only (zero live Azure deployments)**, teams do not create Azure resource groups or incur cloud runtime charges.
 
 :::
 
-Cleanup steps:
+Cleanup steps at wrap-up:
 
-1. Delete all resource groups created during the microhack:
-
-   ```bash
-   az group delete -n rg-freshconnect-dev-swc --yes --no-wait
-   # Repeat for any additional resource groups (e.g., secondary region)
-   az group delete -n rg-freshconnect-dev-gwc --yes --no-wait
-   ```
-
-2. Ask your facilitator to remove governance policies from the team subscription.
-   If you are running the workshop as a facilitator or self-guided owner, use the
-   [Governance Scripts](../../reference/governance-scripts/) reference in this docs repo.
-
-3. Verify cleanup is complete:
+1. Facilitators remove the `microhack-*` governance policies from each workshop subscription using `scripts/Remove-GovernancePolicies.ps1` (see [Governance Scripts](../../reference/governance-scripts/)).
+2. Confirm no accidental resource groups were created:
 
    ```bash
    az group list --query "[?starts_with(name, 'rg-freshconnect')]" -o table
    # Expected: empty result
    ```
 
-Cleanup must be confirmed before the team leaves the event venue.
+3. Verify `agent-output/**/tmp/` remains untracked and unpushed in your team repository.
 
 ---
 

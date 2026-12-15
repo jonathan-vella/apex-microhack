@@ -55,26 +55,24 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 
 ### 4. Rate each challenge (1=Poor, 5=Excellent)
 
-| Challenge                            | Rating         | Comments |
-| ------------------------------------ | -------------- | -------- |
-| 1: Requirements (`requirements`)     | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 2: Architecture (`architect`)        | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 3: Implementation (Bicep or Terraform) | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 4: DR Curveball                      | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 5: Load Testing                      | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 6: Documentation                     | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 7: Diagnostics                       | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
-| 8: Team Showcase                     | ☐1 ☐2 ☐3 ☐4 ☐5 |          |
+| Challenge | Rating | Comments |
+| --- | --- | --- |
+| 1: Repo Onboarding & CoE Blueprint (`/apex-onboard`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| 2: Standalone WAF Assessment (`/apex-waf-assess`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| 3: CoE Authoring — Steps 1–3 (`/apex-start`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| 4: CoE Consumer Adapt & Preview (`what-if`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| 5: RFI/RFP Audit & Compliance Response (`/apex-rfi-rfp`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| 6: Planned-State As-Built Drafts (`as-built`) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| 7: Executive Stakeholder Showcase | ☐1 ☐2 ☐3 ☐4 ☐5 | |
 
 ### 5. What did you learn? (Select all that apply)
 
-☐ AI-assisted platform engineering approach
-☐ GitHub Copilot custom agents
-☐ Bicep / Infrastructure as Code
-☐ Azure Well-Architected Framework
-☐ Cost estimation with Azure MCP pricing tools
-☐ Multi-region DR patterns
-☐ Load testing basics
+☐ AI-assisted platform engineering & CoE reuse
+☐ Standalone 5-pillar Well-Architected Framework assessments
+☐ Bicep adaptation, live policy delta checks, and `what-if` preview
+☐ Deterministic retail pricing (`apex_cost`) & 4K AAC diagrams
+☐ Commercial RFI/RFP auditing (`audit_pursuit_skus_and_rates.py`, `xlsx_ast_cache.py`)
+☐ Planned-state `as-built` operational documentation
 ☐ Other: __________________
 
 ### 6. Which learning was most valuable?

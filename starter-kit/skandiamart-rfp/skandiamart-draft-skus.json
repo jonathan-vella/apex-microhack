@@ -1,0 +1,43 @@
+{
+  "source_workbook": "skandiamart-draft-boq.xlsx",
+  "sheet": "BoQ_Draft",
+  "default_region": "swedencentral",
+  "candidates": [
+    {
+      "row": 2,
+      "line_id": "L01",
+      "service": "App Service",
+      "sku": "P1v3",
+      "region": "swedencentral"
+    },
+    {
+      "row": 4,
+      "line_id": "L03",
+      "service": "Azure Cache for Redis",
+      "sku": "Standard C1",
+      "tier": "Standard",
+      "region": "swedencentral"
+    },
+    {
+      "row": 5,
+      "line_id": "L04",
+      "service": "Application Insights",
+      "sku": "Classic",
+      "region": "swedencentral"
+    },
+    {
+      "row": 6,
+      "line_id": "L05",
+      "service": "Virtual Machines",
+      "sku": "Standard_B2s",
+      "region": "swedencentral"
+    },
+    {
+      "row": 7,
+      "line_id": "L06",
+      "service": "Public IP Addresses",
+      "sku": "Basic",
+      "region": "swedencentral"
+    }
+  ]
+}

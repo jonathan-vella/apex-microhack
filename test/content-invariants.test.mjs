@@ -54,38 +54,42 @@ test("obsolete manual-only workflow claims are blocked but valid delegation is a
   }
 });
 
-test("architecture guidance accepts the registered versioned pricing result", async () => {
+test("C2 WAF assessment requires explicit action_register: true and estimate labeling", async () => {
   const text = await readFile(
-    new URL("../site/src/content/docs/challenges/challenge-2-architecture.md", import.meta.url),
+    new URL("../site/src/content/docs/challenges/challenge-2-waf-assessment.md", import.meta.url),
     "utf8",
   );
-  assert.match(text, /02-cost-estimate\.json/);
-  assert.match(text, /03-des-cost-estimate\.md/);
-  assert.match(text, /\bCOMPLETE\b/);
-  assert.match(text, /versioned result does not need a second alias/i);
+  assert.match(text, /action_register:\s*true/);
+  assert.match(text, /visual_charts:\s*true/);
+  assert.match(text, /retail estimate/i);
 });
 
-test("diagnostics guidance keeps the card required and the native report optional", async () => {
+test("C4 enforces preview-only boundary, pinned CoE SHA, and separate consumer copy", async () => {
   const text = await readFile(
-    new URL("../site/src/content/docs/challenges/challenge-7-diagnostics.md", import.meta.url),
+    new URL(
+      "../site/src/content/docs/challenges/challenge-4-coe-consumer-preview.md",
+      import.meta.url,
+    ),
     "utf8",
   );
-  assert.match(text, /07-diagnostics-quick-card\.md/);
-  assert.match(text, /optional[^.]{0,200}08-resource-health-report\.md/i);
-  assert.match(text, /does not replace the card/i);
+  assert.match(text, /c603ba22ad674485b7279a1d369386d1f056ea38/);
+  assert.match(text, /az deployment sub what-if/);
+  assert.match(text, /infra\/bicep\/freshconnect-consumer\//);
+  assert.match(text, /new, unreviewed consumer evidence/i);
+  assert.match(text, /offline compile-only fallback/i);
 });
 
-test("challenge chain uses the current DR ADR and does not require an optional design output", async () => {
+test("C6 frames as-built as planned-state draft/gap mode, not Step 7 completion", async () => {
   const text = await readFile(
-    new URL("../site/src/components/ChallengeChainTable.astro", import.meta.url),
+    new URL("../site/src/content/docs/challenges/challenge-6-as-built-docs.md", import.meta.url),
     "utf8",
   );
-  assert.match(text, /03-des-adr-NNNN-ha-dr-strategy\.md/);
-  assert.doesNotMatch(text, /04-adr-ha-dr-strategy\.md/);
-  assert.doesNotMatch(text, /03-des-architecture-diagram\.md/);
+  assert.match(text, /07-operations-runbook\.md/);
+  assert.match(text, /planned-state draft\/gap/i);
+  assert.match(text, /never claiming Step 6|Do not claim Step 6/i);
 });
 
-test("the quick reference keeps the rubric's deployed multi-region bonus", async () => {
+test("quick reference bonus targets stay aligned with the scoring rubric (+20 max)", async () => {
   const [reference, rubric] = await Promise.all([
     readFile(
       new URL("../site/src/content/docs/guides/quick-reference-card.md", import.meta.url),
@@ -93,6 +97,8 @@ test("the quick reference keeps the rubric's deployed multi-region bonus", async
     ),
     readFile(new URL("../facilitator/scoring-rubric.md", import.meta.url), "utf8"),
   ]);
-  assert.match(reference, /\| Multi-Region DR \| \+10 \| Resources deployed in 2\+ regions \|/);
-  assert.match(rubric, /\| Multi-Region DR\s+\| \+10\s+\| Resources in 2\+ regions\s+\|/);
+  assert.match(reference, /Bonus Targets \(\+20 max\)/);
+  assert.match(rubric, /Bonus Points \(\+20 max\)/);
+  assert.match(reference, /WAF \/ WARP CSV Export \| \+5/);
+  assert.match(rubric, /WAF \/ WARP CSV Export \| \+5/);
 });
