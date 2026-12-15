@@ -49,6 +49,7 @@ devcontainer
 devs
 EMEA
 Entra
+eXperience
 failover
 fetch_catalog
 FjordDirect

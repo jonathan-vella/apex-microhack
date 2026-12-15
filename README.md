@@ -32,7 +32,7 @@ Participants create a clean workshop repository, install `apex@apex-plugins` (lo
 
 ## Maintainer Commands
 
-- Use Node 24 (`.node-version` or `.nvmrc`) for docs site maintenance and CI parity.
+- Use Node 26 (`.node-version` or `.nvmrc`) for docs site maintenance and CI parity.
 - `npm install`
 - `cd site && npm install && npm run lint:md && npm run build`
 
