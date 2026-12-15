@@ -167,3 +167,14 @@ untracked
 VNet
 workstreams
 worktrees
+Acme
+Acme's
+billable
+EMEA
+FjordDirect's
+FreshConnect's
+MedFresh
+MedFresh's
+redrawing
+SkandiaMart's
+SOW

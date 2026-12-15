@@ -20,7 +20,7 @@ next:
 
 ## Objective
 
-- **Do now:** Verify your APEX v1.6.0 environment, onboard a clean team consumer repository, and inspect the pinned Center of Excellence (CoE) Master Repository.
+- **Do now:** Verify your APEX environment, onboard a clean Acme client delivery repository, and inspect Acme's pinned Center of Excellence (CoE) Master Repository.
 - **Input:** Clean private team repository, installed `apex@apex-plugins`, and [Workshop Prep](../../getting-started/workshop-prep/).
 - **Output:** Onboarded repository config (`.apex/defaults.json`, `lefthook.yml`, `.github/hooks/apex-repo-hooks.json`, PR CI workflow, `.gitignore` with `agent-output/**/tmp/`) and `agent-output/coe-onboarding-notes.md`.
 - **Required to move on:** Green `/apex-health`, applied `/apex-onboard` modules, private scratch ignore rule, and documented CoE vs. consumer ownership boundaries.
@@ -29,7 +29,7 @@ next:
 
 ## The Business Challenge
 
-Nordic Fresh Foods Group is scaling from a single delivery team into a multi-brand platform engineering organization. Before assessing acquired workloads or adapting standardized infrastructure, every team repository needs consistent guardrails, secret protection, and a clear contract with the Platform CoE.
+**Acme Cloud Practice** delivers Azure platforms for clients across EMEA. To improve delivery speed and repeatability across engagements, every client repository starts with consistent repo guardrails, secret protection, and a clear boundary between immutable **Acme CoE Master IP** and client-specific consumer adaptations.
 
 ## Your Tasks
 

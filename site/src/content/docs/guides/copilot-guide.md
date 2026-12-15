@@ -145,10 +145,10 @@ Run `/apex-health` to confirm both servers start cleanly. Do not add a legacy `.
 
 ## Workshop workflow mapping
 
-| MicroHack challenge | APEX v1.6.0 workflow use |
+| MicroHack challenge | APEX workflow use |
 | --- | --- |
 | 1. Onboarding & CoE Blueprint | `/apex-health`, `/apex-onboard`, pinned `apex-factory-coe` inspection |
-| 2. Standalone WAF Assessment | `/apex-waf-assess` (`workflow_mode=assessment`, `source=iac`, `action_register=true`, `visual_charts=true`, v1.6.0 quick wins, AAC diagram, `rubber-duck`) |
+| 2. Standalone WAF Assessment | `/apex-waf-assess` (`workflow_mode=assessment`, `source=iac`, `action_register=true`, `visual_charts=true`, five-pillar quick wins, AAC diagram, `rubber-duck`) |
 | 3. CoE Authoring (Steps 1–3) | `/apex-start`: Step 1 (`requirements`), Step 2 (`architect`, `cost-estimate-subagent`), Step 3 (`design` 4K `dlib.py` diagram + ADR), `rubber-duck` reviews — stop after Step 3 |
 | 4. CoE Consumer Adapt & Preview | `Import-CoeArchetype` (pinned `apex-factory-coe`), `apex-azure-governance-discovery` into gitignored `tmp/`, standalone `infra/bicep/freshconnect-consumer/` copy, `bicep lint`/`build`, `az deployment sub what-if` (or offline compile fallback) — zero live deployment |
 | 5. RFI/RFP Audit & Response | `/apex-rfi-rfp` (`draft_audit_remediation` + `questionnaire_matrix`, `extract_pursuit_sources.py`, `audit_pursuit_skus_and_rates.py`, two-step `xlsx_ast_cache.py --verify`, `apex_cost`, `verify_pursuit_package.py`) |

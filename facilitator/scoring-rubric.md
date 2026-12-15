@@ -41,7 +41,7 @@
 | Criterion | Points |
 | --- | ---: |
 | Explicit read-only IaC scope (`action_register: true`, `visual_charts: true`) | 3 |
-| 5-pillar WAF report + deterministic `_meta/waf-scores.json` + v1.6.0 quick wins | 5 |
+| 5-pillar WAF report + deterministic `_meta/waf-scores.json` + five-pillar quick wins | 5 |
 | Validated AAC existing-state diagram | 4 |
 | Cost report + charts labeled as retail estimates/gaps (never observed spend) | 4 |
 | Prioritized `.xlsx` Action Register + top 3 Week-1 quick wins + `rubber-duck` acceptance | 4 |

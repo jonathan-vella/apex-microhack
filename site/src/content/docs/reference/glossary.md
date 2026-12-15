@@ -23,7 +23,8 @@ Key terms and definitions for APEX.
 | Event participant | **Participant** | attendee, student, user (in workshop context) |
 | Challenge tasks | **Challenge 1**, **Challenge 2**, etc. | Task, Exercise, Lab |
 | The surprise DR requirement | **Curveball** (Challenge 4) | twist, surprise, pivot |
-| The fictional company | **Nordic Fresh Foods** | NFF, the customer (reserve "customer" for the C7 executive role) |
+| The partner practice | **Acme Cloud Practice** | EMEA Microsoft Partner (advisory, delivery, CoE, bid desk) |
+| The EMEA client portfolio | **FjordDirect**, **MedFresh Logistics (`FreshConnect`)**, **SkandiaMart** | Stockholm (C2), Madrid & Lisbon (C4/C6), Copenhagen/Frankfurt/Dubai (C5) |
 | The platform being built | **FreshConnect** | the app, the project (when referring to the scenario) |
 | Azure deployment language | **Bicep** or **Terraform** | ARM templates (unless comparing) |
 | AI assistant | **GitHub Copilot** | Copilot (alone is acceptable), AI, the agent (when referring to the product) |

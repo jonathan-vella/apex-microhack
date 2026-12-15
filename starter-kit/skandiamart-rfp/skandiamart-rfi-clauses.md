@@ -1,8 +1,8 @@
 # SkandiaMart Enterprise Retail — Cloud & GDPR RFI Solicitation
 
-**Issuer:** SkandiaMart Nordic Retail AB (Stockholm & Copenhagen)
+**Issuer:** SkandiaMart Retail Group (Copenhagen, Frankfurt & Dubai — Pan-EMEA)
 **Solicitation ID:** `SM-RFI-2026-042`
-**Scope:** FreshConnect B2B wholesale ordering & supplier portal integration on Microsoft Azure
+**Scope:** European wholesale ordering & supplier portal integration on Microsoft Azure (prepared by **Acme Cloud Practice** Bid Desk)
 **Required Region:** European Union (`swedencentral` primary; single-region multi-AZ acceptable unless multi-region DR is explicitly mandated)
 
 ---

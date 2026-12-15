@@ -33,7 +33,7 @@ Because this workshop performs **zero live Azure deployments**, Step 6 (`deploy`
 
 ## The Business Challenge
 
-Operations and security teams cannot wait until launch day to see how the adapted FreshConnect consumer workload will be run, monitored, and recovered. They need concrete pre-deployment drafts tied directly to the adapted Bicep and `what-if` diagnostics—with honest tracking of every item that can only be verified after a real deployment.
+Handover documentation is where partner delivery teams routinely lose days of billable effort. **MedFresh Logistics'** operations and security leads want pre-deployment handover drafts for FreshConnect tied directly to your adapted Bicep and `what-if` diagnostics — with honest tracking of every item that can only be verified after a real deployment.
 
 ## Your Tasks
 

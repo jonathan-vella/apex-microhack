@@ -29,10 +29,10 @@ next:
 
 ## The Business Challenge
 
-Instead of repeating basic infrastructure boilerplate, the Platform CoE is designing a reusable **FreshConnect v2 Capability Extension** for upcoming Nordic expansion. Choose **one** scoped extension:
+To accelerate time to market across EMEA engagements (serving clients in London, Frankfurt, Madrid, Warsaw, and Dubai), **Acme's Platform CoE** is authoring a reusable **v2 Practice Offering** instead of repeating custom architecture, pricing, and diagram work for every new client. Choose **one** scoped offering:
 
-- **Default Track — Multi-Region Active-Passive DR Add-on:** Extend FreshConnect for a Danish wholesale launch (`swedencentral` primary, `germanywestcentral` secondary, RTO `<= 1 hour`, RPO `<= 15 minutes`, total budget ceiling `~€700/month`, GDPR EU residency).
-- **Bonus Track (+5 pts) — AI Order-Triage Gateway Extension:** Add an enterprise AI order-triage capability using `apex-azure-aigateway` / `apex-microsoft-foundry` patterns (`swedencentral`, managed identity, token/rate governance, GDPR EU data boundary, budget ceiling `~€700/month`).
+- **Default Track — EMEA Multi-Region Active-Passive DR Add-on:** Extend Acme's core web/data blueprint for cross-region EU resilience (`swedencentral` primary, `germanywestcentral` secondary, RTO `<= 1 hour`, RPO `<= 15 minutes`, total budget ceiling `~€700/month`, GDPR EU residency).
+- **Bonus Track (+5 pts) — AI Order-Triage Gateway Offering:** Add an enterprise AI order-triage capability using `apex-azure-aigateway` / `apex-microsoft-foundry` patterns (`swedencentral`, managed identity, token/rate governance, GDPR EU data boundary, budget ceiling `~€700/month`).
 
 ## Your Tasks
 
