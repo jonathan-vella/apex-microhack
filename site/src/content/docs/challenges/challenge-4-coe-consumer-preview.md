@@ -33,7 +33,7 @@ Do **not** run `azd provision`, `az deployment sub create`, or `apex:deploy`. Pr
 
 ## The Business Challenge
 
-Your business unit needs to stand up a FreshConnect consumer environment quickly by reusing the Platform CoE's pre-reviewed `university` archetype from `jonathan-vella/apex-factory-coe`. However, your consumer subscription enforces the `microhack-*` Azure Policies (including a mandatory `Project` tag absent from the CoE master) and does **not** have the CoE's pre-vended `rg-spoke` hub-and-spoke landing zone.
+**MedFresh Logistics** (Madrid & Lisbon, Southern Europe) hired **Acme** to stand up their **FreshConnect** ordering platform quickly under EU GDPR guardrails. Rather than rebuilding infrastructure from scratch, your delivery pod reuses Acme's pre-reviewed CoE Master Archetype (`university` in `jonathan-vella/apex-factory-coe`). However, MedFresh's Azure subscription enforces `microhack-*` Azure Policies (including a mandatory `Project` tag absent from the CoE master) and does **not** have a pre-vended `rg-spoke` hub-and-spoke landing zone.
 
 ## Your Tasks
 

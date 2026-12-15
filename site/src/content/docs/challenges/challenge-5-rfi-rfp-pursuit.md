@@ -29,7 +29,7 @@ next:
 
 ## The Business Challenge
 
-**SkandiaMart**, a major Nordic supermarket chain, sent a 12-clause cloud & GDPR RFI (`SM-RFI-2026-042`) alongside an inherited partner draft workbook (`skandiamart-draft-boq.xlsx`). Submitting the draft as-is would disqualify the bid: it contains retiring SKUs, a `DevTestConsumption` rate, `$0.00`-masked partner services, unrequested active-active multi-region bloat, missing Excel formula `<v>` caches, and an Office-repair-triggering `>255`-character footer.
+**SkandiaMart**, a pan-EMEA retail group operating across **Copenhagen, Frankfurt, and Dubai**, issued an urgent 12-clause cloud & GDPR RFI (`SM-RFI-2026-042`) alongside an inherited partner draft workbook (`skandiamart-draft-boq.xlsx`). As **Acme's Bid Desk / Pre-Sales pod** (`partner_prime_bidder`), submitting the draft as-is would disqualify the bid: it contains retiring SKUs, a `DevTestConsumption` rate, `$0.00`-masked partner services, unrequested active-active multi-region bloat, missing Excel formula `<v>` caches, and an Office-repair-triggering `>255`-character footer.
 
 ## Your Tasks
 

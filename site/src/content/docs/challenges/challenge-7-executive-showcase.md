@@ -26,12 +26,13 @@ prev:
 
 ## The Business Challenge
 
-The Nordic Fresh Foods executive committee (CEO, CTO, CFO, and Operations Lead) wants to know:
+You are presenting as an **Acme Cloud Practice** pod to Acme's Practice Lead and Client Stakeholders across all three EMEA engagements:
 
-1. **Acquired estate (C2):** How risky is FjordDirect, and what are our top 3 Week-1 quick wins?
-2. **CoE roadmap (C3):** What does our v2 capability extension look like, what does it cost in EUR, and what alternatives did we reject?
-3. **CoE scale & governance (C4 + C6):** How safely did we adapt the pinned CoE archetype into a consumer repo, what subscription policies did we catch, what did `what-if` show, and how ready is Operations?
-4. **Commercial growth (C5):** What defects did we catch in the SkandiaMart bid workbook, and why is our compliance matrix procurement-ready?
+1. **FjordDirect (Stockholm — C2):** How risky is their legacy estate, and what are the top 3 Week-1 quick wins?
+2. **Acme EMEA CoE v2 IP (C3):** What does Acme's reusable v2 offering look like, what does it cost in EUR, and what alternatives were rejected in the ADR?
+3. **MedFresh Logistics / FreshConnect (Madrid & Lisbon — C4 + C6):** How fast and safely did Acme adapt the pinned CoE archetype into a client repo, what policies were caught, what did `what-if` show, and how ready are the handover runbooks?
+4. **SkandiaMart (Copenhagen, Frankfurt & Dubai — C5):** What defects did Acme's Bid Desk catch in the draft BoQ, and why is our compliance matrix procurement-ready?
+5. **Practice Impact:** Where did GitHub Copilot + APEX save the most time on documentation, diagrams, pricing, and repeatable quality?
 
 ## Time Allocation (15 Minutes per Team)
 

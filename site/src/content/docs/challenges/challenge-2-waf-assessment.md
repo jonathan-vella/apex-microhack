@@ -22,14 +22,14 @@ next:
 
 - **Do now:** Assess the acquired FjordDirect legacy Bicep workload without deploying anything to Azure.
 - **Input:** `starter-kit/fjorddirect-legacy/main.bicep` copied into your team workspace.
-- **Output:** Terminal assessment bundle under `agent-output/fjorddirect-assess/` including 5-pillar WAF report, deterministic scores, v1.6.0 quick wins, AAC-style 4K diagram, cost report with charts, prioritized `.xlsx` Action Register, and `rubber-duck` review acceptance.
+- **Output:** Terminal assessment bundle under `agent-output/fjorddirect-assess/` including 5-pillar WAF report, deterministic scores, five-pillar quick wins, AAC-style 4K diagram, cost report with charts, prioritized `.xlsx` Action Register, and `rubber-duck` review acceptance.
 - **Required to move on:** Explicit read-only scope authorization (`source: iac`, `action_register: true`, `visual_charts: true`), resolved `rubber-duck` findings, top 3 Week-1 quick wins selected, and final bundle acceptance.
 - **Decisions now:** Which 3 remediation quick wins deliver the highest risk reduction in Week 1, and which gaps require broader platform migration.
 - **Next:** C3 shifts to CoE authoring for a new FreshConnect v2 capability.
 
 ## The Business Challenge
 
-Nordic Fresh Foods just acquired **FjordDirect**, a regional organic distributor running an undocumented Azure estate defined in a single legacy Bicep file. Leadership wants a five-pillar Well-Architected Framework posture review, a visual architecture diagram, a cost-driver view, and a prioritized Excel action register before integrating FjordDirect into FreshConnect.
+**FjordDirect** (Stockholm, Sweden) engaged **Acme** for pre-modernization discovery on an undocumented Azure cold-chain logistics workload defined in a single legacy Bicep file. Instead of spending days writing manual findings and redrawing diagrams, your advisory pod uses `/apex-waf-assess` to produce a five-pillar WAF posture review, AAC architecture diagram, retail cost-driver charts, and a prioritized Excel action register in under an hour.
 
 ## Your Tasks
 
@@ -41,7 +41,7 @@ Nordic Fresh Foods just acquired **FjordDirect**, a regional organic distributor
    - **Explicitly request `action_register: true` and `visual_charts: true`** (the Action Register defaults to `false` for IaC-only runs unless requested).
 3. **Inspect deterministic outputs (~15 min).** Verify the generated bundle under `agent-output/fjorddirect-assess/`:
    - `02-architecture-assessment.md` and deterministic `_meta/waf-scores.json`
-   - v1.6.0 five-pillar quick wins surfaced in the assessment and Action Register
+   - Five-pillar quick wins surfaced in the assessment and Action Register
    - Existing-state Azure Architecture Center (AAC) diagram validated by `validate-assessment-diagram.py`
    - `03-cost-management-report.md` and visual charts (`assets/02-waf-posture.png`, `assets/03-cost-drivers.png`), with every figure explicitly labeled as a **retail estimate or evidence gap** (never observed Azure spend)
    - `04-assessment-action-register.md` and `assets/04-assessment-action-register.xlsx`
@@ -69,7 +69,7 @@ Nordic Fresh Foods just acquired **FjordDirect**, a regional organic distributor
 | Focus | What good looks like | Evidence |
 | --- | --- | --- |
 | Scope & epistemic honesty | IaC intent is separated from live verification; missing data is marked unknown | Assessment scope receipt + explicit evidence gaps |
-| Five-pillar coverage | All five WAF pillars and v1.6.0 quick wins are scored deterministically | `_meta/waf-scores.json` + `02-architecture-assessment.md` |
+| Five-pillar coverage | All five WAF pillars and quick wins are scored deterministically | `_meta/waf-scores.json` + `02-architecture-assessment.md` |
 | Visual & executive clarity | AAC diagram and posture/cost charts render cleanly | Validated diagram + PNG/SVG charts |
 | Actionability | Prioritized Excel action register identifies top 3 Week-1 quick wins | `04-assessment-action-register.xlsx` + accepted bundle |
 

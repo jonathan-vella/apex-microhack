@@ -7,16 +7,17 @@
 | Aspect | Details |
 | --- | --- |
 | Duration | 1 day (09:00–17:00) · **355 min** across 7 challenges |
-| Team Size | Up to 5 members per team |
-| Format | Preview-only (**zero live Azure deployments**), Bicep-only, APEX v1.6.0+ (`apex@apex-plugins`) |
+| Team Size | Up to 5 members per partner pod (**Acme Cloud Practice**) |
+| Format | Microsoft Partner-centric (EMEA multi-client day), preview-only (**zero live Azure deployments**), Bicep-only, `apex@apex-plugins` |
 | CoE Master Repo | `jonathan-vella/apex-factory-coe` pinned at commit `c603ba22ad674485b7279a1d369386d1f056ea38` |
 | Scoring | 105 base + 20 bonus = 125 max (see [scoring-rubric.md](scoring-rubric.md)) |
+| North-Star Outcome | Attendees leave convinced GitHub Copilot + APEX dramatically improves time to market, delivery speed, quality, and repeatability while cutting manual time on docs, diagrams, pricing, and RFP/RFI audits |
 
 ---
 
 ## Pre-Event Readiness Checklist (T-1 to T-2 Days)
 
-- [ ] **Plugin & runtime verified**: `apex@apex-plugins` (`>=1.6.0`), Node 26 LTS, Python 3.15 + SQLite FTS5 + `openpyxl`, Azure CLI (`az`), and Bicep CLI (`bicep`) pass `/apex-health`.
+- [ ] **Plugin & runtime verified**: `apex@apex-plugins`, Node 26 LTS, Python 3.15 + SQLite FTS5 + `openpyxl`, Azure CLI (`az`), and Bicep CLI (`bicep`) pass `/apex-health`.
 - [ ] **Dev Container smoke-tested**: `.devcontainer/` builds cleanly and `python3 -c "import openpyxl, sqlite3"` succeeds.
 - [ ] **Starter assets verified**: `npm test` passes (invariants, internal links, CoE importer, starter Bicep build, two-step Excel AST & SKU/bundle fixture audits).
 - [ ] **Policies deployed**: Run `.\scripts\Setup-GovernancePolicies.ps1 -Subscription "<sub-id>"` at least 30 minutes before C4 and verify active state with `Get-GovernanceStatus.ps1 -MicrohackOnly`.

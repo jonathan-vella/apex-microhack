@@ -1,6 +1,6 @@
 # FjordDirect Legacy Workload (Challenge 2 Starter)
 
-This folder contains the intentionally flawed legacy Bicep template for **FjordDirect**, the regional distributor acquired by Nordic Fresh Foods.
+This folder contains the intentionally flawed legacy Bicep template for **FjordDirect** (Stockholm, Sweden), a cold-chain logistics client engaging **Acme Cloud Practice** for pre-modernization discovery.
 
 ## Purpose
 
