@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import starlight from "@astrojs/starlight";
 import rehypeMermaid from "rehype-mermaid-lite";
+import starlightThemeNova from "starlight-theme-nova";
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,6 +25,10 @@ export default defineConfig({
     },
   },
   markdown: {
+    syntaxHighlight: {
+      type: "shiki",
+      excludeLangs: ["mermaid", "math"],
+    },
     processor: unified({
       rehypePlugins: [rehypeMermaid],
     }),
@@ -33,6 +38,17 @@ export default defineConfig({
       title: "APEX MicroHack",
       description:
         "1-day hands-on hackathon: Master IaC-driven Azure infrastructure delivery using platform engineering practices — accelerated by GitHub Copilot.",
+      plugins: [
+        starlightThemeNova({
+          nav: [
+            { label: "Getting Started", href: "/getting-started/" },
+            { label: "Challenges", href: "/challenges/" },
+            { label: "Guides", href: "/guides/" },
+            { label: "Reference", href: "/reference/" },
+            { label: "About", href: "/about/" },
+          ],
+        }),
+      ],
       disable404Route: true,
       favicon: "/images/favicon.svg",
       logo: {
@@ -49,9 +65,6 @@ export default defineConfig({
           href: "https://github.com/jonathan-vella/apex-microhack",
         },
       ],
-      expressiveCode: {
-        styleOverrides: { borderRadius: "0.5rem" },
-      },
       sidebar: [
         {
           label: "Getting Started",

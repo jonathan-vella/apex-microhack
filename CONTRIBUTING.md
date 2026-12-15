@@ -9,7 +9,7 @@ Participant workflows run through the [APEX plugin](https://github.com/jonathan-
 
 ## Local development
 
-Use Node 24 (see `.nvmrc` / `.node-version`).
+Use Node 26 (see `.nvmrc` / `.node-version`).
 
 ```bash
 npm install

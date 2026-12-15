@@ -1,4 +1,4 @@
-/* APEX MicroHack — Custom Theme */
+/* APEX MicroHack — Custom Theme (Starlight Nova + Azure Accent) */
 
 :root {
   --font-display: "Space Grotesk", system-ui, sans-serif;
@@ -6,33 +6,17 @@
   --font-mono: "IBM Plex Mono", "Consolas", monospace;
   --landing-content-width: 58rem;
   --sl-font: var(--font-body);
+  --sl-font-mono: var(--font-mono);
   --sl-color-accent-low: #002b4d;
   --sl-color-accent: #0078d4;
   --sl-color-accent-high: #6cb8f7;
   --sl-hue-accent: 207;
-  --sl-color-white: #f0f6fc;
-  --sl-color-gray-1: #d0d7de;
-  --sl-color-gray-2: #8b949e;
-  --sl-color-gray-3: #6e7681;
-  --sl-color-gray-4: #484f58;
-  --sl-color-gray-5: #30363d;
-  --sl-color-gray-6: #21262d;
-  --sl-color-black: #0d1117;
-  --sl-color-bg-inline-code: var(--sl-color-gray-6);
 }
 
 :root[data-theme="light"] {
   --sl-color-accent-low: #dbeafe;
   --sl-color-accent: #0078d4;
   --sl-color-accent-high: #004578;
-  --sl-color-white: #1b1b1f;
-  --sl-color-gray-1: #30363d;
-  --sl-color-gray-2: #484f58;
-  --sl-color-gray-3: #6e7681;
-  --sl-color-gray-4: #8b949e;
-  --sl-color-gray-5: #d0d7de;
-  --sl-color-gray-6: #eaeef2;
-  --sl-color-black: #ffffff;
 }
 
 footer .meta.sl-flex,
@@ -139,7 +123,8 @@ body:has(.landing-hero) header div {
   color: #dfe8f6;
 }
 
-body:has(.landing-hero) starlight-theme-select {
+body:has(.landing-hero) starlight-theme-select,
+body:has(.landing-hero) div:has(> astro-theme-toggle) {
   display: none;
 }
 

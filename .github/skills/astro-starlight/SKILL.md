@@ -19,6 +19,7 @@ Guide changes to the Astro Starlight documentation site in `site/`.
 ## Key References
 
 - Use the **Astro Docs MCP server** (configured in `.vscode/mcp.json`) to verify current APIs
+- Theme is powered by `starlight-theme-nova` configured in `site/astro.config.mjs`
 - Starlight sidebar uses `autogenerate` — page order is controlled via frontmatter `sidebar.order`
 - Content lives in `site/src/content/docs/` as `.md` or `.mdx` files
 - Files using Starlight components (`<Card>`, `<CardGrid>`, `<LinkCard>`) must have `.mdx` extension
