@@ -75,9 +75,9 @@ Instead of a single contrived app build, you run a realistic **multi-client prac
 
 ---
 
-### 🚗 Delivery Lead (Driver)
+### 🛠️ Platform Engineer
 
-**Primary Responsibility**: Hands on the keyboard
+**Primary Responsibility**: Hands-on IaC, APEX execution, and repo hygiene
 
 - Runs `/apex-*` commands, Bicep lint/build, CoE importer, and `what-if` previews once the pod agrees.
 - Keeps repository hygiene intact (never commits `agent-output/**/tmp/` or mutates imported `university/` hashes).
@@ -85,9 +85,9 @@ Instead of a single contrived app build, you run a realistic **multi-client prac
 
 ---
 
-### 🧭 Engagement Lead (Navigator)
+### 📋 Engagement Manager
 
-**Primary Responsibility**: Strategy, client constraints, and pacing
+**Primary Responsibility**: Delivery strategy, client constraints, and pacing
 
 - Reads challenge requirements aloud and tracks time across all 7 blocks.
 - Verifies every client constraint (GDPR EU residency, `€700/month` ceiling, preview-only boundary, `action_register: true` in C2).
@@ -95,7 +95,7 @@ Instead of a single contrived app build, you run a realistic **multi-client prac
 
 ---
 
-### 🏗️ Principal Architect (Architect)
+### 🏗️ Cloud Solution Architect
 
 **Primary Responsibility**: Technical quality, WAF rigor, and governance
 
@@ -105,9 +105,9 @@ Instead of a single contrived app build, you run a realistic **multi-client prac
 
 ---
 
-### 📝 Pre-Sales & Handover Lead (Documenter)
+### 📄 Pre-Sales & Operations Lead
 
-**Primary Responsibility**: Compliance, handover clarity, and showcase defense
+**Primary Responsibility**: Bid compliance, handover clarity, and executive defense
 
 - Leads C5 SkandiaMart RFI/RFP compliance matrix and Keep-vs-Discard reconciliation bridge.
 - Leads C6 planned-state `as-built` handover drafts (verifying honest planned-vs-unobserved disclaimers).
@@ -119,7 +119,7 @@ Instead of a single contrived app build, you run a realistic **multi-client prac
 
 For **7 challenges**, rotate every 2 challenges (or split into Dual-Track Pods for C2–C6):
 
-| Challenges | Delivery Lead | Engagement Lead | Principal Architect | Pre-Sales & Handover |
+| Challenges | Platform Engineer | Engagement Manager | Cloud Solution Architect | Pre-Sales & Ops Lead |
 | --- | --- | --- | --- | --- |
 | 1-2 | A | B | C | D |
 | 3-4 | B | C | D | A |
@@ -134,15 +134,15 @@ Before starting, agree on:
 
 - [ ] Who plays which role initially
 - [ ] Linear track vs. Dual-Track Pod Split (Pod A: C3+C4+C6; Pod B: C2+C5)
-- [ ] How we resolve architectural disagreements (discuss / Principal Architect decides)
+- [ ] How we resolve architectural disagreements (discuss / Cloud Solution Architect decides)
 - [ ] Break strategy (Lunch 12:00-12:45, Break 13:45-14:00)
 
 **Acme Pod Name**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
 | Role | Name |
 | --- | --- |
-| 🚗 Delivery Lead (Driver) | |
-| 🧭 Engagement Lead (Navigator) | |
-| 🏗️ Principal Architect | |
-| 📝 Pre-Sales & Handover Lead | |
-| 🔄 Floater (optional) | |
+| 🛠️ Platform Engineer | |
+| 📋 Engagement Manager | |
+| 🏗️ Cloud Solution Architect | |
+| 📄 Pre-Sales & Operations Lead | |
+| 🛡️ Security & FinOps Specialist (optional) | |
