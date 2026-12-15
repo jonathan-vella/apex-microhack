@@ -91,6 +91,7 @@ preinstalled
 pwsh
 PyPI
 redrawing
+questionnaire_matrix
 reopen
 repo
 Repo
@@ -131,6 +132,7 @@ unpriced
 unpushed
 unrequested
 unreviewed
+unscored
 untracked
 unverified
 unversioned
