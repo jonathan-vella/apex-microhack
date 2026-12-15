@@ -100,6 +100,10 @@ export async function runChecks(root = defaultRoot) {
       pattern: /\bChallenge 8\b|\bDR Curveball\b|105 base \+ 25 bonus|\/130\b/gi,
       message: "retired 8-challenge or legacy scoring reference",
     },
+    {
+      pattern: /\bImport-CoeArchetype\.ps1\b|\bimport-coe-archetype\.sh\b|\bLoad Testing\b|\bk6\b/gi,
+      message: "retired importer or load-testing reference",
+    },
   ];
   const failures = [];
 

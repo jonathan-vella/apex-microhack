@@ -8,8 +8,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const psScript = join(repoRoot, "scripts", "Import-CoeArchetype.ps1");
-const shScript = join(repoRoot, "scripts", "import-coe-archetype.sh");
+const importerScript = join(repoRoot, "scripts", "import-coe-archetype.mjs");
 
 function sha256(buf) {
   return createHash("sha256").update(buf).digest("hex");
@@ -49,30 +48,12 @@ async function createMockCoeRepo(dir) {
 }
 
 function runImporter({ target, repoUrl, commitSha, force = false }) {
-  if (process.platform === "win32") {
-    const args = [
-      "-NoProfile",
-      "-ExecutionPolicy",
-      "Bypass",
-      "-File",
-      psScript,
-      "-TargetRepo",
-      target,
-      "-RepoUrl",
-      repoUrl,
-      "-CommitSha",
-      commitSha,
-    ];
-    if (force) args.push("-Force");
-    return execFileSync("powershell", args, { stdio: "pipe" }).toString("utf8");
-  }
-
-  const args = [shScript, "--target", target, "--repo-url", repoUrl, "--commit", commitSha];
+  const args = [importerScript, "--target", target, "--repo-url", repoUrl, "--commit", commitSha];
   if (force) args.push("--force");
-  return execFileSync("bash", args, { stdio: "pipe" }).toString("utf8");
+  return execFileSync(process.execPath, args, { stdio: "pipe" }).toString("utf8");
 }
 
-test("CoE importer copies pinned commit with SHA-256 parity, enforces overwrite guard, and updates .gitignore", async () => {
+test("CoE importer copies pinned commit with SHA-256 parity, enforces overwrite guard, removes stale files on --force, and keeps trees intact on failure", async () => {
   const work = await mkdtemp(join(tmpdir(), "apex-coe-importer-test-"));
   const mockCoe = join(work, "mock-coe");
   const consumer = join(work, "consumer");
@@ -93,16 +74,23 @@ test("CoE importer copies pinned commit with SHA-256 parity, enforces overwrite 
     const gitignore = await readFile(join(consumer, ".gitignore"), "utf8");
     assert.match(gitignore, /^agent-output\/\*\*\/tmp\/$/m);
 
-    // Refuses accidental overwrite without force
+    // Refuses accidental overwrite without --force
     assert.throws(
       () => runImporter({ target: consumer, repoUrl: mockCoe, commitSha, force: false }),
       /Refusing to overwrite/i,
     );
 
-    // Succeeds with force
+    // Plant a stale file and verify --force replaces the tree cleanly (removing stale residue)
+    const staleFile = join(consumer, "agent-output/university/stale.txt");
+    await writeFile(staleFile, "stale\n");
     runImporter({ target: consumer, repoUrl: mockCoe, commitSha, force: true });
+    await assert.rejects(() => readFile(staleFile));
 
-    // Fails cleanly on nonexistent commit SHA
+    // Verify .gitignore rule is not duplicated after repeated runs
+    const gitignoreAfter = await readFile(join(consumer, ".gitignore"), "utf8");
+    assert.equal(gitignoreAfter.match(/agent-output\/\*\*\/tmp\//g)?.length, 1);
+
+    // Failed checkout with --force must leave existing consumer tree completely intact
     assert.throws(() =>
       runImporter({
         target: consumer,
@@ -111,6 +99,10 @@ test("CoE importer copies pinned commit with SHA-256 parity, enforces overwrite 
         force: true,
       }),
     );
+    const preservedHandoff = await readFile(
+      join(consumer, "agent-output/university/05-iac-handoff.json"),
+    );
+    assert.equal(sha256(preservedHandoff), sha256(srcHandoff));
   } finally {
     await rm(work, { recursive: true, force: true });
   }

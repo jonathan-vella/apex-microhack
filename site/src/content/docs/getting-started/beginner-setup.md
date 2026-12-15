@@ -19,7 +19,7 @@ This page walks you through setting up a Windows 11 laptop from scratch for APEX
 
 ## Step 1: Choose local host or minimal Dev Container
 
-- **Local host (recommended when you can install tools):** Install Node.js 26, Python 3.15, Azure CLI, Bicep, Terraform, Git, and GitHub Copilot CLI directly on Windows (or inside WSL2).
+- **Local host (recommended when you can install tools):** Install Node.js 26, Python 3.15 + `openpyxl`, Azure CLI, Bicep, Git, and GitHub Copilot CLI directly on Windows (or inside WSL2).
 - **Minimal Dev Container (for locked-down laptops):** Install Docker Desktop and VS Code with the Dev Containers extension, then copy `.devcontainer/` from `jonathan-vella/apex-microhack` into your workshop repository.
 
 Pick one host OS per workspace. Windows and WSL2 keep separate `~/.copilot/installed-plugins/` directories and Azure CLI logins.

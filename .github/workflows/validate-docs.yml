@@ -9,6 +9,7 @@ on:
       - "scripts/**"
       - "test/**"
       - ".devcontainer/**"
+      - ".markdownlint-cli2.mjs"
       - "lefthook.yml"
       - "package.json"
       - "README.md"
@@ -69,8 +70,7 @@ jobs:
         run: node scripts/check-internal-links.mjs
 
       - name: Lint Markdown
-        run: npx markdownlint-cli2
-        working-directory: site
+        run: npx --prefix site markdownlint-cli2
 
       - name: Install Vale
         uses: errata-ai/vale-action@v3

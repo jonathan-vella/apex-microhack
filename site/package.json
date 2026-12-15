@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "lint:code": "eslint \"**/*.{js,mjs,ts,astro}\"",
-    "lint:md": "markdownlint-cli2",
+    "lint:md": "markdownlint-cli2 --config ../.markdownlint-cli2.mjs \"src/content/docs/**/*.md\"",
     "lint:prose": "vale --minAlertLevel=error src/content ../facilitator ../README.md ../AGENTS.md",
     "astro": "astro"
   },
