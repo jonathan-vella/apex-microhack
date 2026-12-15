@@ -113,7 +113,7 @@ bicep --version
 python3 -c "import openpyxl; print(openpyxl.__version__)"
 
 # Challenge 4: Import pinned CoE Master Archetype from your cloned apex-microhack repo
-bash "<path-to-apex-microhack>/scripts/import-coe-archetype.sh" --target .
+node "<path-to-apex-microhack>/scripts/import-coe-archetype.mjs" --target .
 
 # Validate adapted consumer Bicep
 bicep lint infra/bicep/freshconnect-consumer/main.bicep

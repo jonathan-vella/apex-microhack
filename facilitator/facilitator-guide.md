@@ -55,7 +55,7 @@ For 4–5 person teams or slower model tiers, split each team into two pods betw
 
 ### C4: CoE Consumer Adapt & Preview (12:45–13:45 · 60 min)
 
-- Verify teams import `apex-factory-coe` using `scripts/Import-CoeArchetype.ps1` / `.sh` and leave `agent-output/university/` and `infra/bicep/university/` **completely untouched**.
+- Verify teams import `apex-factory-coe` using `scripts/import-coe-archetype.mjs` and leave `agent-output/university/` and `infra/bicep/university/` **completely untouched**.
 - Key teaching moment: live policy discovery into `agent-output/university/tmp/` catches `microhack-require-project-tag` (missing from `university/main.bicep`). Explain why `/apex-adapt-archetype` and `policy-precheck-subagent` intentionally stop on drift and missing `rg-spoke`.
 - Teams adapt in a **separately named consumer copy** (`infra/bicep/freshconnect-consumer/`), run `bicep lint`/`build` + `az deployment sub what-if` (capturing exit status + diagnostics), and label it **new, unreviewed consumer evidence**. Never allow `azd provision` or `az deployment sub create`.
 

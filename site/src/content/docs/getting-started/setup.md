@@ -153,7 +153,6 @@ Confirm your network allows outbound HTTPS to:
 | Azure | `*.azure.com`, `*.microsoft.com`, `login.microsoftonline.com` |
 | Microsoft Learn and APEX docs | `learn.microsoft.com`, `apexops.pro` |
 | `npm` and PyPI (plugin/runtime install) | `registry.npmjs.org`, `pypi.org` |
-| Terraform registry | `registry.terraform.io` |
 | Container registries (Dev Container track) | `mcr.microsoft.com`, `ghcr.io` |
 
 ---
@@ -169,12 +168,10 @@ Run this gate before the event starts. Every item below is a true blocker.
 | # | Check | How to verify | Why it blocks |
 |---|---|---|---|
 | 1 | **Plugin installed** | `copilot plugin list` shows `apex@apex-plugins` | Required for `APEX`, hidden specialists, skills, and MCP servers |
-| 2 | **Runtime health passes** | `/apex-health` passes for Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp` | Broken runtimes or MCP servers stop workflow stages |
+| 2 | **Runtime health passes** | `/apex-health` passes for Node 26, Python 3.15 FTS5 + `openpyxl`, `apex-mcp`, and `apex-azure-mcp` | Broken runtimes, missing `openpyxl`, or MCP errors stop workflow stages |
 | 3 | **`APEX` agent and model access** | `APEX` appears in the agent picker and your organization permits the selected model and subagent tools | A blocked agent or model stops delegation and reviews |
-| 4 | **Clean workshop repository** | Team has a clean private repository (with optional `/apex-onboard` modules) | All workshop artifacts and IaC live in your team repository |
-| 5 | **Azure subscription with required access** | `az login && az account show` succeeds and target permissions are confirmed | You cannot discover live policies, preview, or deploy without it |
-| 6 | **One subscription per team** | Confirm with your facilitator or team lead | Shared subscriptions are not supported |
-| 7 | **Quota in `swedencentral`** | `az vm list-usage -l swedencentral -o table` | Insufficient quota blocks deployment |
+| 4 | **Clean workshop repository** | Team has a clean private repository (onboarded with `/apex-onboard` in C1) | All workshop artifacts and IaC live in your team repository |
+| 5 | **Azure sign-in (C4 preview)** | `az login && az account show` succeeds (or confirm offline compile-only fallback) | Required for live policy discovery and `az deployment sub what-if` in C4 |
 
 :::caution
 
@@ -346,106 +343,9 @@ Confirm every item before event day:
 - [ ] My team has a clean private workshop repository (not a clone of `apex-microhack`).
 - [ ] Either local host prerequisites or the minimal runtime-only `.devcontainer/` track is working.
 - [ ] `apex@apex-plugins` is installed via Copilot CLI (no duplicate VS Code install).
-- [ ] `/apex-health` passes for Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp`.
-- [ ] `/apex-onboard` has been run if our team wants optional onboarding modules.
+- [ ] `/apex-health` passes for Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp`, and `python3 -c "import openpyxl"` succeeds.
 - [ ] `APEX` appears in the Copilot agent picker and our organization permits the selected model and subagents.
-- [ ] `az account show` returns our dedicated team subscription.
-- [ ] My team has verified quota in `swedencentral` and named a cleanup owner.
-
----
-
-## Quota and Estimated Costs
-
-:::caution
-
-Verify subscription quota before the microhack. Quota issues are one of the most common reasons teams lose time.
-
-:::
-
-<details>
-<summary>Per-team resource profile</summary>
-
-| Resource type | Quantity | SKU or tier | Region |
-|---|---|---|---|
-| Resource groups | 1-2 | N/A | Sweden Central |
-| App Service plan | 1 | P1v3 or P1v4 (P1v3+), or S1 | Sweden Central |
-| App Services | 1-2 | N/A | Sweden Central |
-| Azure SQL server | 1 | N/A | Sweden Central |
-| Azure SQL database | 1 | S0 or Basic | Sweden Central |
-| Storage accounts | 1-2 | Standard_LRS | Sweden Central |
-| Key Vault | 1 | Standard | Sweden Central |
-| Application Insights | 1 | N/A | Sweden Central |
-| Log Analytics workspace | 1 | Per-GB | Sweden Central |
-
-</details>
-
-<details>
-<summary>Optional Challenge 4 disaster recovery resources</summary>
-
-| Resource type | Quantity | SKU or tier | Region |
-|---|---|---|---|
-| Resource groups | 1 | N/A | Germany West Central |
-| App Service plan | 1 | P1v3 or P1v4 (P1v3+), or S1 | Germany West Central |
-| App Services | 1 | N/A | Germany West Central |
-| Azure SQL database replica | 1 | S0 or Basic | Germany West Central |
-| Storage account | 1 | Standard_GRS | Sweden Central |
-
-Optional advanced services such as Front Door, Application Gateway, WAF, or Traffic Manager may increase quota and spend if your team chooses them.
-
-</details>
-
-<details>
-<summary>Check quota and request increases</summary>
-
-Use the Azure portal search for **Quotas**, filter by region, and review the resource families your team expects to deploy.
-
-Useful CLI checks:
-
-```bash
-az vm list-usage --location swedencentral --output table
-az storage account list --query "length(@)"
-```
-
-Common issues:
-
-| Issue | Response |
-|---|---|
-| "Subscription not registered" | `az provider register --namespace Microsoft.Web` |
-| "Quota exceeded" | Request an increase in Azure portal → Quotas |
-| "Region not available" | Confirm with your facilitator before changing regions |
-| "SKU not available in region" | Pick an approved alternative SKU |
-
-:::caution
-
-Request quota increases at least one week before the event when possible.
-
-:::
-
-</details>
-
-<details>
-<summary>Estimated event cost</summary>
-
-| Configuration | Estimated cost for ~8 hours |
-|---|---|
-| Single team, core path | €5-10 |
-| Single team with Challenge 4 DR work | €10-20 |
-
-Delete all event resources immediately after the workshop to avoid unnecessary spend.
-
-</details>
-
-<details>
-<summary>Optional pre-event quota smoke test</summary>
-
-```powershell
-az login
-az account set --subscription "<your-subscription-id>"
-az group create --name rg-quota-test --location swedencentral
-az group delete --name rg-quota-test --yes --no-wait
-```
-
-</details>
+- [ ] `az account show` returns our workshop subscription (or we have confirmed C4's offline compile-only fallback).
 
 ---
 

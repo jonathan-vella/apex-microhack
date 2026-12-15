@@ -21,7 +21,7 @@ export const challengeSummaryRows = [
   ["1", "Repo Onboarding &amp; CoE Blueprint", "35 min", "10", "<code>/apex-health</code>, <code>/apex-onboard</code>, pinned <code>apex-factory-coe</code>"],
   ["2", "Standalone WAF Assessment", "50 min", "20", "<code>APEX</code> (<code>/apex-waf-assess</code>, <code>source=iac</code>, <code>action_register: true</code>, <code>rubber-duck</code>)"],
   ["3", "CoE Authoring (Steps 1–3)", "50 min", "20", "<code>APEX</code> (<code>requirements</code>, <code>architect</code>, <code>cost-estimate-subagent</code>, <code>design</code>, <code>rubber-duck</code>)"],
-  ["4", "CoE Consumer Adapt &amp; Preview", "60 min", "25", "<code>Import-CoeArchetype</code>, <code>apex-azure-governance-discovery</code>, <code>bicep</code>, <code>az deployment sub what-if</code> (preview-only)"],
+  ["4", "CoE Consumer Adapt &amp; Preview", "60 min", "25", "<code>import-coe-archetype.mjs</code>, <code>apex-azure-governance-discovery</code>, <code>bicep</code>, <code>az deployment sub what-if</code> (preview-only)"],
   ["5", "RFI/RFP Audit &amp; Compliance Response", "60 min", "15", "<code>/apex-rfi-rfp</code> (<code>draft_audit_remediation</code> + <code>questionnaire_matrix</code>, <code>apex_cost</code>)"],
   ["6", "Planned-State As-Built Drafts &amp; Prep", "30 min", "5", "<code>APEX</code> (<code>as-built</code> planned-state draft/gap mode from adapted C4 IaC)"],
   ["7", "Executive Stakeholder Showcase 🎤", "70 min", "10", "(live presentation — 4 teams × 15 min)"],
@@ -127,7 +127,7 @@ required. **Zero live Azure deployments** occur during the event.
 
 | Time | Activity |
 | --- | --- |
-| 12:45 | Run `Import-CoeArchetype.ps1` / `.sh` (pinned `apex-factory-coe` SHA); keep `university/` immutable |
+| 12:45 | Run `node <path>/scripts/import-coe-archetype.mjs --target .` (pinned `apex-factory-coe` SHA); keep `university/` immutable |
 | 12:55 | Run `apex-azure-governance-discovery` into gitignored `tmp/`; catch `Project` tag + Deny delta |
 | 13:10 | Create standalone `infra/bicep/freshconnect-consumer/` copy with required tags/controls |
 | 13:25 | Run `bicep lint`/`build` and `az deployment sub what-if` (or offline compile fallback); record `06-preview-summary.md` |

@@ -21,7 +21,7 @@ next:
 ## Objective
 
 - **Do now:** Consume a pre-validated CoE Master Archetype into your team's consumer repository, catch subscription policy drift, adapt a separate standalone consumer Bicep copy, and validate via preview—**without deploying to Azure**.
-- **Input:** Pinned CoE Master Repo (`jonathan-vella/apex-factory-coe` commit `c603ba22ad674485b7279a1d369386d1f056ea38`), `scripts/Import-CoeArchetype.ps1` (or `.sh`), `starter-kit/freshconnect-consumer-template/`, and a policy-seeded Azure subscription.
+- **Input:** Pinned CoE Master Repo (`jonathan-vella/apex-factory-coe` commit `c603ba22ad674485b7279a1d369386d1f056ea38`), `scripts/import-coe-archetype.mjs`, `starter-kit/freshconnect-consumer-template/`, and a policy-seeded Azure subscription.
 - **Output:** Untouched imported CoE tree (`agent-output/university/`, `infra/bicep/university/`), documented governance delta from gitignored `agent-output/university/tmp/`, compiled consumer copy at `infra/bicep/freshconnect-consumer/`, and `agent-output/freshconnect-consumer/06-preview-summary.md`.
 - **Required to move on:** CoE hashes preserved, live governance delta documented (including the missing `Project` tag catch), consumer copy compiles and lints clean, and `az deployment sub what-if` diagnostics (or explicitly labeled offline compile fallback) recorded.
 - **Decisions now:** Which CoE patterns to keep, how to satisfy consumer-specific Azure Policies, and how to separate unreviewed consumer evidence from CoE-approved provenance.
@@ -37,16 +37,10 @@ Do **not** run `azd provision`, `az deployment sub create`, or `apex:deploy`. Pr
 
 ## Your Tasks
 
-1. **Import the pinned CoE Master Archetype (~8 min).** From your team consumer repo root, run the pinned importer script located in your cloned `apex-microhack` repository:
-
-   ```powershell
-   # PowerShell (Windows / pwsh)
-   & "<path-to-apex-microhack>/scripts/Import-CoeArchetype.ps1" -TargetRepo .
-   ```
+1. **Import the pinned CoE Master Archetype (~8 min).** From your team consumer repo root, run the cross-platform Node importer located in your cloned `apex-microhack` repository:
 
    ```bash
-   # Bash (macOS / Linux / Dev Container)
-   bash "<path-to-apex-microhack>/scripts/import-coe-archetype.sh" --target .
+   node "<path-to-apex-microhack>/scripts/import-coe-archetype.mjs" --target .
    ```
 
    Confirm `agent-output/university/` and `infra/bicep/university/` are copied with SHA-256 parity and `.gitignore` contains `agent-output/**/tmp/`. **Leave both imported folders completely untouched**—never edit `challenge-findings-*.json`, `04-governance-*`, or `05-iac-handoff.json`.

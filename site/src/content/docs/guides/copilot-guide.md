@@ -29,7 +29,7 @@ Passing validation or preview does not authorize deployment. `pretool-guard.mjs`
 | Feature | Shortcut | Use during the workshop |
 |---|---|---|
 | Command Palette | `Ctrl+Shift+P` | Run VS Code and Dev Container commands |
-| Integrated Terminal | `` Ctrl+` `` | Run validation, Azure CLI, Bicep, Terraform, k6, and Git commands |
+| Integrated Terminal | `` Ctrl+` `` | Run validation, Azure CLI, Bicep, Python (`openpyxl`), and Git commands |
 | Explorer | `Ctrl+Shift+E` | Inspect `agent-output/`, `infra/`, and configuration |
 | Search | `Ctrl+Shift+F` | Find artifacts, identifiers, and old assumptions |
 | Copilot Chat | `Ctrl+Alt+I` | Select `APEX`, invoke slash commands, and review results |
@@ -150,7 +150,7 @@ Run `/apex-health` to confirm both servers start cleanly. Do not add a legacy `.
 | 1. Onboarding & CoE Blueprint | `/apex-health`, `/apex-onboard`, pinned `apex-factory-coe` inspection |
 | 2. Standalone WAF Assessment | `/apex-waf-assess` (`workflow_mode=assessment`, `source=iac`, `action_register=true`, `visual_charts=true`, five-pillar quick wins, AAC diagram, `rubber-duck`) |
 | 3. CoE Authoring (Steps 1–3) | `/apex-start`: Step 1 (`requirements`), Step 2 (`architect`, `cost-estimate-subagent`), Step 3 (`design` 4K `dlib.py` diagram + ADR), `rubber-duck` reviews — stop after Step 3 |
-| 4. CoE Consumer Adapt & Preview | `Import-CoeArchetype` (pinned `apex-factory-coe`), `apex-azure-governance-discovery` into gitignored `tmp/`, standalone `infra/bicep/freshconnect-consumer/` copy, `bicep lint`/`build`, `az deployment sub what-if` (or offline compile fallback) — zero live deployment |
+| 4. CoE Consumer Adapt & Preview | `import-coe-archetype.mjs` (pinned `apex-factory-coe`), `apex-azure-governance-discovery` into gitignored `tmp/`, standalone `infra/bicep/freshconnect-consumer/` copy, `bicep lint`/`build`, `az deployment sub what-if` (or offline compile fallback) — zero live deployment |
 | 5. RFI/RFP Audit & Response | `/apex-rfi-rfp` (`draft_audit_remediation` + `questionnaire_matrix`, `extract_pursuit_sources.py`, `audit_pursuit_skus_and_rates.py`, two-step `xlsx_ast_cache.py --verify`, `apex_cost`, `verify_pursuit_package.py`) |
 | 6. Planned-State As-Built Drafts | `APEX` (`as-built` explicitly requested planned-state draft/gap scope from adapted C4 consumer Bicep + preview summary — not Step 7 completion) |
 | 7. Executive Stakeholder Showcase | Live defense of WAF, CoE design, consumer governance delta/preview/drafts, and RFP audit |
