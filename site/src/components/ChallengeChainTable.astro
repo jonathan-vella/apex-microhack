@@ -5,7 +5,6 @@ interface ChallengeRow {
   challengeHref: string;
   challengeLabel: string;
   duration: string;
-  points: string;
   input: string | string[];
   output: string | string[];
   nextStep: string;
@@ -36,19 +35,9 @@ const formatCell = (parts: string | string[]) => {
 
 const challengeRows: ChallengeRow[] = [
   {
-    challengeHref: "challenge-1-onboarding-coe/",
-    challengeLabel: "C1 Onboarding & CoE",
-    duration: "35 min",
-    points: "10",
-    input: "Clean team repo + workshop brief",
-    output: [".apex/defaults.json", "lefthook.yml", "coe-onboarding-notes.md"],
-    nextStep: "Establishes repo guardrails, private tmp/ ignore rule, and CoE vs. consumer boundaries",
-  },
-  {
-    challengeHref: "challenge-2-waf-assessment/",
-    challengeLabel: "C2 WAF Assessment",
-    duration: "50 min",
-    points: "20",
+    challengeHref: "challenge-1-assess/",
+    challengeLabel: "C1: Assess",
+    duration: "60 min",
     input: ["starter-kit/fjorddirect-legacy/main.bicep"],
     output: [
       "02-architecture-assessment.md",
@@ -56,13 +45,12 @@ const challengeRows: ChallengeRow[] = [
       "AAC diagram",
       "04-assessment-action-register.xlsx",
     ],
-    nextStep: "Delivers top 3 Week-1 quick wins and posture charts for C7 Executive Showcase",
+    nextStep: "Delivers FjordDirect top 3 Week-1 quick wins and posture charts for C5 Showcase",
   },
   {
-    challengeHref: "challenge-3-coe-authoring/",
-    challengeLabel: "C3 CoE Authoring",
-    duration: "50 min",
-    points: "20",
+    challengeHref: "challenge-2-design/",
+    challengeLabel: "C2: Design",
+    duration: "60 min",
     input: "Acme EMEA v2 offering brief",
     output: [
       "01-requirements.md",
@@ -71,68 +59,55 @@ const challengeRows: ChallengeRow[] = [
       "03-des-diagram.{png,svg}",
       "03-des-adr-0001-*.md",
     ],
-    nextStep: "Produces an approved Steps 1-3 CoE design package without over-cooking IaC",
+    nextStep: "Produces an approved Steps 1-3 Acme CoE design package without over-cooking IaC",
   },
   {
-    challengeHref: "challenge-4-coe-consumer-preview/",
-    challengeLabel: "C4 CoE Consumer Preview",
-    duration: "60 min",
-    points: "25",
-    input: "Pinned apex-factory-coe + consumer starter + policy-seeded sub",
+    challengeHref: "challenge-3-deliver/",
+    challengeLabel: "C3: Deliver",
+    duration: "90 min",
+    input: "Pinned apex-factory-coe + MedFresh starter + policy-seeded sub",
     output: [
       "untouched university/ provenance",
-      "tmp/ governance delta",
-      "infra/bicep/freshconnect-consumer/",
+      "tmp/ policy delta",
+      "infra/bicep/medfresh-consumer/",
       "06-preview-summary.md",
+      "07-operations-runbook.md",
     ],
-    nextStep: "C6 uses the adapted consumer Bicep and what-if diagnostics for planned-state drafts",
+    nextStep: "Completes MedFresh consumer adaptation, what-if preview, and planned-state handover drafts",
   },
   {
-    challengeHref: "challenge-5-rfi-rfp-pursuit/",
-    challengeLabel: "C5 RFI/RFP Pursuit",
+    challengeHref: "challenge-4-win/",
+    challengeLabel: "C4: Win",
     duration: "60 min",
-    points: "15",
     input: ["starter-kit/skandiamart-rfp/"],
     output: [
       "source-manifest.json",
       "pursuit-changelog-bridge.md",
       "pursuit-compliance-matrix.md",
     ],
-    nextStep: "Provides verified commercial catches and GDPR compliance matrix for C7 Showcase",
+    nextStep: "Delivers SkandiaMart forensic bid catches and cited GDPR compliance matrix",
   },
   {
-    challengeHref: "challenge-6-as-built-docs/",
-    challengeLabel: "C6 As-Built Drafts",
-    duration: "30 min",
-    points: "5",
-    input: ["infra/bicep/freshconnect-consumer/", "06-preview-summary.md"],
-    output: ["07-operations-runbook.md", "plus 1 stakeholder 07-*.md draft"],
-    nextStep: "C7 presents planned-state operational readiness alongside C2-C5 evidence",
-  },
-  {
-    challengeHref: "challenge-7-executive-showcase/",
-    challengeLabel: "C7 Executive Showcase",
-    duration: "70 min",
-    points: "10",
-    input: "All artifacts from C1-C6",
+    challengeHref: "challenge-5-showcase/",
+    challengeLabel: "C5: Showcase",
+    duration: "60 min",
+    input: "All artifacts from C1-C4",
     output: ["Live presentation and Q&A"],
-    nextStep: "Workshop wrap-up, leaderboard, and facilitator policy cleanup",
+    nextStep: "Retrospective, practice takeaways, and facilitator policy cleanup",
   },
 ];
 
 const headers = [
   "Challenge",
   "Duration",
-  "Points",
   "Input",
   "Output",
-  "What the next step consumes",
+  "Outcome",
 ];
 
 const rows = challengeRows.map((row) => [
   `<a href="${escapeHtml(row.challengeHref)}">${escapeHtml(row.challengeLabel)}</a>`,
   escapeHtml(row.duration),
-  escapeHtml(row.points),
   formatCell(row.input),
   formatCell(row.output),
   escapeHtml(row.nextStep),
@@ -144,7 +119,7 @@ const rows = challengeRows.map((row) => [
   eyebrow="Challenge Chain"
   headers={headers}
   rows={rows}
-  columnWidths={["18%", "8%", "6%", "18%", "22%", "28%"]}
-  minWidth="78rem"
-  expandedMinWidth="88rem"
+  columnWidths={["16%", "10%", "20%", "24%", "30%"]}
+  minWidth="74rem"
+  expandedMinWidth="84rem"
 />

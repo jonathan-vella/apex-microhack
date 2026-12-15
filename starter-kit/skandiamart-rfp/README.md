@@ -1,6 +1,6 @@
-# SkandiaMart RFI/RFP Pursuit Packet (Challenge 5 Starter)
+# SkandiaMart RFI/RFP Pursuit Packet (Challenge 4 Starter)
 
-Read-only solicitation inputs for **Challenge 5** (`/apex-rfi-rfp` in `draft_audit_remediation` + `questionnaire_matrix` modes).
+Read-only solicitation inputs for **Challenge 4 (Win)** (`/apex-rfi-rfp` in `draft_audit_remediation` + `questionnaire_matrix` modes).
 
 ## Files
 

@@ -224,7 +224,7 @@ param location string = resourceGroup().location
 
 1. Break large requests into smaller steps.
 2. Provide explicit file paths when referencing artifacts.
-3. Run `/apex-resume freshconnect` to continue from the persisted `_meta/00-session-state.json` state.
+3. Run `/apex-resume MedFresh` to continue from the persisted `_meta/00-session-state.json` state.
 4. Review the resulting artifacts and recorded findings; an incomplete response is not a completed review or stage approval.
 
 ### Native task or independent review fails
@@ -270,10 +270,10 @@ APEX reference: [MCP servers](https://apexops.pro/docs/architecture/mcp-servers/
 In Copilot Chat, Copilot CLI, or Copilot App, run:
 
 ```text
-/apex-resume freshconnect
+/apex-resume MedFresh
 ```
 
-`APEX` reads persisted state from `agent-output/freshconnect/_meta/00-session-state.json`. Preserve existing findings, attempts, and approvals. Do not hand-edit `00-session-state.json`, reinitialize the project, or reset review history to force progress.
+`APEX` reads persisted state from `agent-output/MedFresh/_meta/00-session-state.json`. Preserve existing findings, attempts, and approvals. Do not hand-edit `00-session-state.json`, reinitialize the project, or reset review history to force progress.
 
 ## Validation and Linting
 

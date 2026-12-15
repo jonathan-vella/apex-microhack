@@ -23,8 +23,8 @@ npm run lint:prose  # Vale (requires `vale` on PATH; run `vale sync` once)
 
 ## Content review workflow
 
-1. Verify product claims against the reviewed APEX, APEX Docs, and Accelerator sources.
-2. Preserve the workshop scenario, challenge timings, points, scoring, and participant/facilitator boundaries.
+1. Verify product claims against the reviewed APEX and APEX Docs sources.
+2. Preserve the workshop scenario, challenge timings, evidence checklists, and participant/facilitator boundaries (no scoring or points).
 3. If the user explicitly requests prose review or cleanup, manually invoke `.github/skills/microhack-unslop/SKILL.md` after technical review.
 4. Run the relevant documentation, link, and build checks after content changes and any authorized editorial pass.
 
@@ -35,7 +35,7 @@ npm run lint:prose  # Vale (requires `vale` on PATH; run `vale sync` once)
 - `npm run lint:prose` reports zero **error**-level issues
 - Internal links resolve against the built site (no 404s)
 - Challenge guides that you add or edit follow [.github/skills/challenge-guide-styler/SKILL.md](.github/skills/challenge-guide-styler/SKILL.md)
-- Facilitator materials (`facilitator/`) stay consistent with the challenge points and timings published on the docs site
+- Facilitator materials (`facilitator/`) stay consistent with the challenge timings and evidence checklists published on the docs site
 
 ## Commit messages
 

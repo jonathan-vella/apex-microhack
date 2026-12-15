@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministically generate Challenge 5 (SkandiaMart RFI/RFP) pursuit fixtures.
+"""Deterministically generate Challenge 4 (SkandiaMart RFI/RFP) pursuit fixtures.
 
 Produces:
   1. skandiamart-draft-boq.xlsx — intentionally flawed inherited partner BoQ with:

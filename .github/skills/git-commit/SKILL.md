@@ -49,6 +49,6 @@ Support conventional commit message formatting.
 
 ### Examples
 
-- `feat(challenges): add challenge 4 DR curveball guide`
+- `feat(challenges): add C3 MedFresh consumer delivery guide`
 - `fix(site): correct broken link in setup page`
 - `chore(ci): update Astro build workflow`

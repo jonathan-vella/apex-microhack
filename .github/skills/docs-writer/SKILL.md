@@ -21,13 +21,13 @@ Keep workshop documentation consistent, accurate, and current.
 - Challenge files must include frontmatter with `title`, `description`, `sidebar.order`, and `sidebar.badge`
 - Collapsible sections use `<details><summary>Title</summary>` HTML syntax
 - Keep language concise and scannable — workshop participants are under time pressure
-- Preserve scoring consistency with `facilitator/scoring-rubric.md`
+- Preserve duration and evidence-checklist consistency with `site/src/content/docs/about/agenda.mdx`
 - Verify APEX facts, commands, agent names, artifacts, and links before editorial cleanup
 - If the user explicitly requests prose review or cleanup, invoke `microhack-unslop` after technical review when the skill is available
 
 ## Constraints
 
-- Do not reveal facilitator-only content (solutions, scoring details) in participant-facing docs
-- Do not change challenge timings or points without updating all canonical references
+- Do not reveal facilitator-only content (solutions) in participant-facing docs
+- Do not change challenge timings without updating all canonical references
 - Use relative links without `.md` extension for internal navigation
-- Do not use `microhack-unslop` to change facts, workshop timings, points, required structure, or facilitator boundaries
+- Do not use `microhack-unslop` to change facts, workshop timings, required structure, or facilitator boundaries

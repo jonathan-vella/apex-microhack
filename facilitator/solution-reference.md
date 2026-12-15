@@ -2,14 +2,13 @@
 
 > **For MicroHack coaches and facilitators only.**
 
-## C1: Repo Onboarding & CoE Blueprint
+## Kickoff & Onboarding
 
-Expected files in each team's consumer repository:
+Expected files in each pod's consumer repository:
 
-- `.apex/defaults.json`, `lefthook.yml`, `.github/hooks/apex-repo-hooks.json`, PR CI workflow, `.gitignore` containing `agent-output/**/tmp/`.
-- `agent-output/coe-onboarding-notes.md` distinguishing immutable CoE provenance (`challenge-findings-*.json`, `04-governance-*`, `05-iac-handoff.json`, `02-cost-estimate.json`) from consumer-owned artifacts.
+- `.apex/defaults.json`, `lefthook.yml`, `.github/hooks/apex-repo-hooks.json`, PR CI workflow, and `.gitignore` containing `agent-output/**/tmp/`.
 
-## C2: Standalone WAF Assessment (`starter-kit/fjorddirect-legacy/main.bicep`)
+## C1: Assess — FjordDirect WAF Discovery (`starter-kit/fjorddirect-legacy/main.bicep`)
 
 Expected planted findings and Week-1 quick wins:
 
@@ -19,21 +18,22 @@ Expected planted findings and Week-1 quick wins:
 - **Operational Excellence**: Raw ARM resources instead of AVM, missing `Environment`/`Project` tags, missing Log Analytics/App Insights diagnostics.
 - **Performance Efficiency**: `alwaysOn: false`, no autoscale rules, no caching layer.
 
-## C3: CoE Authoring (Steps 1–3)
+## C2: Design — Acme EMEA CoE Offering
 
-Expected package under `agent-output/freshconnect-v2/`:
+Expected package under `agent-output/acme-emea-v2/`:
 
 - Approved `01-requirements.md`, `sku-manifest.{json,md}`, and resolved `challenge-findings-requirements.json`.
 - Approved `02-architecture-assessment.md`, registered `COMPLETE` `apex_cost` JSON + `03-des-cost-estimate.md` with explicit USD-to-EUR conversion, and resolved separate architecture + cost `rubber-duck` reviews.
 - Validated 4K AAC diagram (`03-des-diagram.{py,png,svg}`) and `03-des-adr-0001-*.md`. Stops cleanly after Step 3.
 
-## C4: CoE Consumer Adapt & Preview
+## C3: Deliver — MedFresh Consumer Adapt, Preview & Handover
 
 - Pinned import (`c603ba22ad674485b7279a1d369386d1f056ea38`) leaves `agent-output/university/` and `infra/bicep/university/` byte-for-byte untouched.
-- Governance delta in gitignored `agent-output/university/tmp/` flags `microhack-require-project-tag` (absent in `university/main.bicep`) and confirms `rg-spoke` is absent.
-- Consumer adaptation in `infra/bicep/freshconnect-consumer/` (`starter-kit/freshconnect-consumer-template/`) passes `bicep lint` + `bicep build` and runs `az deployment sub what-if` (or labeled offline compile fallback) with `06-preview-summary.md` explicitly marked as **new, unreviewed consumer evidence**.
+- Policy delta (live in gitignored `agent-output/university/tmp/` or offline static comparison against `Setup-GovernancePolicies.ps1`) flags `microhack-require-project-tag` (absent in `university/main.bicep`) and confirms `rg-spoke` is absent.
+- Consumer adaptation in `infra/bicep/medfresh-consumer/` (`starter-kit/medfresh-consumer-template/`) passes `bicep lint` + `bicep build` and runs `az deployment sub what-if` (or labeled offline fallback) with `06-preview-summary.md` explicitly marked as **new, unreviewed consumer evidence**.
+- Planned-state handover drafts (`07-operations-runbook.md` + 1 additional `07-*.md`) grounded in `infra/bicep/medfresh-consumer/` and `06-preview-summary.md`, explicitly labeled **planned / preview-verified (not live-deployed)** with a post-deploy verification gap list.
 
-## C5: SkandiaMart RFI/RFP Answer Key (`starter-kit/skandiamart-rfp/`)
+## C4: Win — SkandiaMart RFI/RFP Answer Key (`starter-kit/skandiamart-rfp/`)
 
 | Check | Tool / Method | Expected Catch |
 | --- | --- | --- |
@@ -43,7 +43,3 @@ Expected package under `agent-output/freshconnect-v2/`:
 | Excel Footer >255 chars | `xlsx_ast_cache.py --workbook skandiamart-draft-boq.xlsx --verify --json` | `HeaderFooterLimitError` (320 chars > 255); original SHA-256 unchanged |
 | Missing `<v>` Formula Caches | `xlsx_ast_cache.py --verify` on footer-fixed working copy | Fails on uncached formula cells (`I2:I9`) |
 | Scope Bloat & `$0.00` Masking | Commercial Keep-vs-Discard review (`pursuit-changelog-bridge.md`) | Remove unrequested `L02` `germanywestcentral` active-active stamp (violates `SM-03`); replace `L07` `$0.00` with `"PARTNER QUOTE REQUIRED"` (violates `SM-12`) |
-
-## C6: Planned-State As-Built Drafts
-
-- `agent-output/freshconnect-consumer/07-operations-runbook.md` + 1 additional `07-*.md` draft (`07-design-document.md` or `07-backup-dr-plan.md`), grounded in `infra/bicep/freshconnect-consumer/` and `06-preview-summary.md`, explicitly labeled **planned / preview-verified (not live-deployed)** with a post-deploy verification gap list.

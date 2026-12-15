@@ -44,7 +44,7 @@ test("starter-kit Bicep templates compile and lint cleanly when bicep CLI is ins
 
   for (const rel of [
     "starter-kit/fjorddirect-legacy/main.bicep",
-    "starter-kit/freshconnect-consumer-template/main.bicep",
+    "starter-kit/medfresh-consumer-template/main.bicep",
   ]) {
     const full = join(repoRoot, rel);
     const res = spawnSync("bicep", ["build", full, "--stdout"], { stdio: "pipe" });
@@ -52,10 +52,10 @@ test("starter-kit Bicep templates compile and lint cleanly when bicep CLI is ins
   }
 
   // Consumer template must also pass bicep lint and bicep build-params
-  const consumerMain = join(repoRoot, "starter-kit/freshconnect-consumer-template/main.bicep");
+  const consumerMain = join(repoRoot, "starter-kit/medfresh-consumer-template/main.bicep");
   const consumerParam = join(
     repoRoot,
-    "starter-kit/freshconnect-consumer-template/main.bicepparam",
+    "starter-kit/medfresh-consumer-template/main.bicepparam",
   );
   const lintRes = spawnSync("bicep", ["lint", consumerMain], { stdio: "pipe" });
   assert.equal(lintRes.status, 0, `bicep lint failed: ${lintRes.stderr.toString("utf8")}`);
