@@ -14,6 +14,9 @@
       "version": "latest",
       "installBicep": true
     },
+    "ghcr.io/devcontainers/features/powershell:1": {
+      "version": "latest"
+    },
     "ghcr.io/devcontainers/features/terraform:1": {
       "version": "latest"
     }

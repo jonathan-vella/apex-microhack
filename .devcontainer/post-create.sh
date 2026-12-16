@@ -13,3 +13,8 @@ npm install -g @github/copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
 
+# Ensure sibling ../apex-microhack clone exists inside the container so C1-C4 paths work verbatim
+if [ ! -d ../apex-microhack ]; then
+  git clone --depth 1 https://github.com/jonathan-vella/apex-microhack.git ../apex-microhack
+fi
+

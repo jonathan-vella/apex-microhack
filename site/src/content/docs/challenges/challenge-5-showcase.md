@@ -1,6 +1,6 @@
 ---
-title: "C5: Showcase — Executive & Practice Review"
-description: Present your Acme Cloud Practice pod's Assess, Design, Deliver, and Win evidence to the Practice Lead and Client Stakeholders.
+title: "C5: Showcase — Practice Readout & Debrief"
+description: Compile your 1-page Acme Cloud Practice readout comparing manual effort vs. APEX velocity, and join the cohort lightning readouts and debrief.
 sidebar:
   order: 5
   badge:
@@ -12,41 +12,44 @@ prev:
 ---
 
 :::note[Challenge Info]
-⏱️ **60 min** · 🤖 none required · 📄 Live presentation using C1–C4 artifacts
+⏱️ **60 min** · 🤖 optional: Copilot Chat · 📄 `agent-output/acme-practice-readout.md` + volunteer lightning readouts & cohort debrief
 :::
 
 ## Objective
 
-- **Do now:** Deliver a concise, evidence-backed executive walkthrough covering all four Acme partner motions (**Assess → Design → Deliver → Win**).
-- **Input:** Artifacts from C1–C4 (`fjorddirect-assess`, `acme-emea-v2`, `university` + `medfresh-consumer`, `skandiamart-rfp`).
-- **Output:** Live pod pitch + stakeholder Q&A + peer discussion on where GitHub Copilot and APEX saved the most time.
-- **Next:** Retrospective, key takeaways, and facilitator policy cleanup (`Remove-GovernancePolicies.ps1`).
+- **Do now:** Synthesize a concise, 1-page executive readout across all four Acme partner motions (**Assess → Design → Deliver → Win**) and quantify the manual effort eliminated against your Kickoff baseline.
+- **Input:** Your artifacts from C1–C4 (`fjorddirect-assess`, `acme-emea-v2`, `university` + `medfresh-consumer`, `skandiamart-rfp`) and your Kickoff manual-effort baseline note.
+- **Output:** `agent-output/acme-practice-readout.md` + participation in volunteer lightning readouts and cohort debrief (or self-guided verification).
+- **Next:** Retrospective and dedicated sandbox subscription policy cleanup (`Remove-GovernancePolicies.ps1`).
 
 ## The Business Challenge
 
-You are presenting as an **Acme Cloud Practice** pod to Acme's Practice Lead and Client Stakeholders across all three EMEA engagements:
+Acme's Practice Lead wants a crisp, honest readout answering five questions across your EMEA client day:
 
 1. **Assess — FjordDirect (Stockholm, C1):** How risky is their legacy estate, and what are the top 3 Week-1 quick wins?
-2. **Design — Acme EMEA CoE IP (C2):** What does Acme's reusable v2 offering look like, what does it cost in EUR, and what alternatives were rejected in the ADR?
-3. **Deliver — MedFresh (Madrid & Lisbon, C3):** How fast and safely did Acme adapt the pinned CoE archetype into a client repo, what policies were caught, what did `what-if` show, and how ready are the planned-state handover runbooks?
-4. **Win — SkandiaMart (Copenhagen, Frankfurt & Dubai, C4):** What defects did Acme's Bid Desk catch in the draft BoQ, and why is our compliance matrix procurement-ready?
-5. **Practice Impact:** Where did GitHub Copilot + APEX deliver the biggest gains in time to market, quality, repeatability, and reduced manual effort on docs, diagrams, pricing, and bid audits?
+2. **Design — Acme EMEA CoE IP (C2):** What does Acme's reusable v2 offering look like, what does it cost in EUR against the `~€700/month` ceiling, and what alternatives were rejected in the ADR?
+3. **Deliver — MedFresh (Madrid & Lisbon, C3):** How fast and safely did you adapt the pinned CoE archetype into a consumer repo, what policies were caught, what did `what-if` (or offline compilation) prove, and what handover gaps remain?
+4. **Win — SkandiaMart (Copenhagen, Frankfurt & Dubai, C4):** What defects did you catch in the draft BoQ, and why is your compliance package **ready for internal bid review, with submission blockers disclosed**?
+5. **Practice Velocity & Quality Impact:** Comparing your **estimated manual baseline hours** (recorded at Kickoff) against your **measured workshop time**, where did GitHub Copilot + APEX eliminate the most toil across documentation, 4K diagrams, deterministic pricing, and RFP audits?
 
-## Time Allocation (Flexible Cohort Sizing)
+## Your Tasks
 
-- **Default (up to 4 pods — 15 min per pod):** 7 min pitch + 5 min stakeholder Q&A + 3 min transition.
-- **Larger cohorts (>4 pods):** Use 10-minute slots (6 min pitch + 4 min Q&A) or split into two parallel breakout rooms so every pod presents within the 60-minute block.
+1. **Write your 1-page Practice Readout (~15–20 min, starting during 15:15 Prep).** Save `agent-output/acme-practice-readout.md` linking your 4 standout artifacts and including a simple effort table (Estimated Manual Hours vs. Measured Workshop Minutes + Human Review Effort) across C1–C4.
+2. **Stage your 4 key visuals (~5 min).** Open in tabs: (a) FjordDirect WAF posture chart + Action Register, (b) Acme EMEA 4K AAC diagram + ADR, (c) MedFresh `06-preview-summary.md` + `07-operations-runbook.md`, and (d) SkandiaMart `pursuit-changelog-bridge.md` + `pursuit-compliance-matrix.md`.
+3. **Lightning Readouts & Cohort Debrief (~35–40 min):**
+   - **Instructor-led cohort:** Facilitators invite **4–6 volunteers** (5 minutes each) to screen-share one standout artifact, policy/RFP catch, or effort comparison, followed by an open cohort discussion on bringing APEX CoE, WAF, and RFP workflows into real partner engagements.
+   - **Self-guided learner:** Walk through your `agent-output/acme-practice-readout.md` against the Evidence Checklist below so you leave with a ready-to-share practice brief for your leadership.
 
 ## Evidence Checklist
 
 | Focus | What good looks like | Evidence |
 | --- | --- | --- |
-| Clarity across all 4 motions | Stakeholders follow Assess → Design → Deliver → Win without reading raw logs | 4 staged visuals (WAF posture chart, 4K AAC diagram, preview/runbook summary, RFP bridge) |
-| Epistemic honesty | Planned/previewed state and offline fallbacks are clearly separated from live deployment | Real outputs (`waf-scores.json`, `apex_cost`, `what-if`, `verify_pursuit_package.py`) |
-| Practice takeaway | Pod quantifies concrete manual effort eliminated on docs, diagrams, pricing, and audits | Direct stakeholder Q&A responses |
+| Clarity across all 4 motions | Connects Assess → Design → Deliver → Win without raw log dumps | `agent-output/acme-practice-readout.md` + 4 staged artifacts |
+| Epistemic honesty | Planned/previewed state, offline fallbacks, and internal-bid-review blockers are disclosed transparently | Accurate labels (`what-if analyzed` vs. `compile-validated only`, `"PARTNER QUOTE REQUIRED"`) |
+| Grounded impact | Separates measured workshop time from estimated manual baseline savings | Effort comparison table in `acme-practice-readout.md` |
 
 ## Watch Out
 
-- Do not narrate every file you generated—focus on the 4 highest-signal decisions.
 - Do not claim resources were deployed live to Azure or present `what-if` previews as runtime proof.
-- Do not hide unresolved gaps or offline fallbacks; explain them transparently.
+- Do not call the C4 package ready for external customer release without sensitivity-owner clearance and partner quote sign-off.
+- Remember to remove the 8 `microhack-*` policy assignments from your dedicated sandbox subscription during Wrap-up (`Remove-GovernancePolicies.ps1`).

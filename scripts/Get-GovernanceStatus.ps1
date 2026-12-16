@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 <#
 .SYNOPSIS
     Checks Azure Policy assignments and compliance status.
@@ -67,25 +68,36 @@ process {
         )
     }
 
-    $assignments = $assignmentsJson | ConvertFrom-Json
+    $assignments = @($assignmentsJson | ConvertFrom-Json)
     if ($assignments.Count -eq 0) {
         $label = if ($MicrohackOnly) { 'microhack' } else { '' }
         Write-Warning "No $label policy assignments found on subscription $SubscriptionId."
         return
     }
 
-    # Retrieve compliance summary
+    # Retrieve compliance summary (subscription-scoped via --subscription; empty sandboxes may report 0 evaluated resources)
     Write-Verbose 'Fetching compliance states'
-    $complianceJson = az policy state summarize --subscription $SubscriptionId --scope $Scope -o json 2>&1
+    $complianceJson = az policy state summarize --subscription $SubscriptionId -o json 2>&1
     $complianceLookup = @{}
     if ($LASTEXITCODE -eq 0) {
         $summary = $complianceJson | ConvertFrom-Json
-        foreach ($result in $summary.policyAssignments) {
+        $summaryAssignments = if ($null -ne $summary -and $null -ne $summary.PSObject.Properties['policyAssignments']) {
+            @($summary.policyAssignments)
+        } else {
+            @()
+        }
+        foreach ($result in $summaryAssignments) {
+            if ($null -eq $result) { continue }
             $id = $result.policyAssignmentId
-            $compliant = $result.results.resourceDetails |
+            $details = if ($null -ne $result.PSObject.Properties['results'] -and $null -ne $result.results.PSObject.Properties['resourceDetails']) {
+                @($result.results.resourceDetails)
+            } else {
+                @()
+            }
+            $compliant = $details |
                 Where-Object { $_.complianceState -eq 'compliant' } |
                 Select-Object -ExpandProperty count -ErrorAction SilentlyContinue
-            $nonCompliant = $result.results.resourceDetails |
+            $nonCompliant = $details |
                 Where-Object { $_.complianceState -eq 'noncompliant' } |
                 Select-Object -ExpandProperty count -ErrorAction SilentlyContinue
             $complianceLookup[$id] = @{
@@ -94,13 +106,13 @@ process {
             }
         }
     } else {
-        Write-Warning 'Could not retrieve compliance data. Showing assignments only.'
+        Write-Warning 'Could not retrieve compliance summary. Showing assignment states.'
     }
 
     foreach ($assignment in $assignments) {
         $compliance = $complianceLookup[$assignment.id]
         $state = if ($null -eq $compliance) {
-            'Unknown'
+            'Assigned'
         } elseif ($compliance.NonCompliant -gt 0) {
             'NonCompliant'
         } else {

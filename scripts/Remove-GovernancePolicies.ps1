@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 <#
 .SYNOPSIS
     Removes microhack Azure Policy assignments.
@@ -55,7 +56,7 @@ process {
         )
     }
 
-    $assignments = $assignmentsJson | ConvertFrom-Json
+    $assignments = @($assignmentsJson | ConvertFrom-Json)
     if ($assignments.Count -eq 0) {
         Write-Verbose 'No microhack policy assignments found.'
         [PSCustomObject]@{

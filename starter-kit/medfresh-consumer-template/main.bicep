@@ -8,7 +8,7 @@
 
 targetScope = 'subscription'
 
-@description('Team-chosen uniqueness suffix (4-6 lowercase letters or digits).')
+@description('Participant-chosen uniqueness suffix (4-6 lowercase letters or digits).')
 @minLength(4)
 @maxLength(6)
 param suffix string

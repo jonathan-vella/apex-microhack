@@ -3,4 +3,5 @@ site/dist/
 site/node_modules/
 site/.astro/
 agent-output/**/tmp/
+.ci-apex-plugins/
 

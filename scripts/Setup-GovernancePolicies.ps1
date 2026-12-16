@@ -1,11 +1,12 @@
+#Requires -Version 7.0
 <#
 .SYNOPSIS
     Deploys Azure Policies for microhack governance constraints.
 .DESCRIPTION
     Creates policy assignments at the subscription level that enforce security
-    and compliance requirements teams must handle during the microhack.
+    and compliance requirements participants handle during Challenge 3.
     Policies include location restrictions, tag requirements, and security
-    baselines (TLS, HTTPS, Azure AD auth).
+    baselines (TLS, HTTPS, Microsoft Entra ID auth).
 
     All assignments use the 'microhack-' prefix for easy identification
     and cleanup via Remove-GovernancePolicies.ps1.
@@ -25,6 +26,8 @@ param(
 begin {
     $ErrorActionPreference = 'Stop'
     Set-StrictMode -Version Latest
+    # Preserve inner JSON quotes when invoking az.cmd on Windows under PowerShell 7+
+    $PSNativeCommandArgumentPassing = 'Standard'
 
     # Built-in Azure Policy definitions used by the microhack.
     # Each entry maps to a well-known definition ID; the script validates
@@ -177,5 +180,16 @@ process {
 
     if ($created -gt 0) {
         Write-Warning 'Policies take 5-15 minutes to become effective after deployment.'
+    }
+
+    if ($failed -gt 0) {
+        $PSCmdlet.ThrowTerminatingError(
+            [System.Management.Automation.ErrorRecord]::new(
+                [System.Exception]::new("$failed policy assignment(s) failed to create."),
+                'PolicySetupFailed',
+                [System.Management.Automation.ErrorCategory]::WriteError,
+                $Scope
+            )
+        )
     }
 }

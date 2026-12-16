@@ -30,7 +30,7 @@ Key terms and definitions for APEX.
 | APEX plugin | **APEX plugin** (`apex@apex-plugins`) | retired `apex-accelerator` template repo |
 | Working repository | **Workshop repository** (clean private repo) | starter repo, template clone |
 | This documentation repo | **Docs repo** (`apex-microhack`) | main repo, source repo |
-| Team subscription model | **One subscription per team** | shared subscription (prohibited) |
+| Subscription model | **One dedicated sandbox subscription per participant** | shared subscription (prohibited) |
 | MCP server access | **Bundled plugin MCP servers** (`apex-mcp`, `apex-azure-mcp`) | workspace `.mcp.json` or `.vscode/mcp.json` for APEX |
 | Post-event resource deletion | **Cleanup** | teardown, decommission |
 
@@ -67,7 +67,7 @@ design decision, its context, and consequences. Generated with the `apex-azure-a
 
 **Agent** — A specialized role packaged inside `apex@apex-plugins`. `APEX` is the single visible orchestrator; it dispatches 12 hidden specialist agents (`requirements`, `architect`, `design`, `governance`, `iac-planner`, `codegen`, `deploy`, `as-built`, `cost-estimate-subagent`, `iac-validate-subagent`, `iac-preview-subagent`, `policy-precheck-subagent`).
 
-**Approval Gate** — A human decision after reviewing current artifacts, findings, and proposed next scope. The team can approve and continue or approve and pause; deployment needs separate approval of its current preview and exact scope.
+**Approval Gate** — A human decision after reviewing current artifacts, findings, and proposed next scope. You can approve and continue or approve and pause; deployment needs separate approval of its current preview and exact scope.
 
 **AVM** — Azure Verified Modules. Microsoft's official library of pre-tested
 Bicep modules published to `mcr.microsoft.com/bicep`.
@@ -96,7 +96,7 @@ for automated versioning. Enforced by commitlint and lefthook.
 ## F
 
 **Facilitator** — The event organizer who runs the microhack: manages the schedule,
-coaches partner pods, and runs pre-event/post-event Azure Policy scripts.
+coaches participants, and verifies dedicated sandbox Azure Policy setup and cleanup.
 
 ## G
 
@@ -131,7 +131,7 @@ provides file-type-specific coding standards to Copilot.
 
 **Platform Engineering** — The discipline of designing and building
 standardized, self-service toolchains and workflows that enable infrastructure
-delivery at scale. In this MicroHack, partner pods apply platform engineering
+delivery at scale. In this MicroHack, participants apply platform engineering
 practices — CoE archetypes, governance policies, Well-Architected assessments,
 and RFI/RFP audits — accelerated by GitHub Copilot.
 
