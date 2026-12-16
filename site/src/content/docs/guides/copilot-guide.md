@@ -11,7 +11,7 @@ GitHub Copilot (VS Code, Copilot CLI, or Copilot App) is the interface. The `ape
 
 Select `APEX` in the agent picker and run `/apex-start` (or prompt `APEX` directly). `APEX` dispatches the hidden specialists for bounded tasks, runs adversarial `rubber-duck` reviews, records state through `apex_session` and `apex_review`, and pauses at every human approval gate.
 
-The team remains in control:
+You remain in control:
 
 1. Provide the project name, current evidence, and authorized scope.
 2. Inspect the generated artifacts and recorded `rubber-duck` review findings.
@@ -81,7 +81,7 @@ Resolve blocking findings before approving a gate. Missing, failed, or stale fin
 
 ## Approval gates during the workshop
 
-Pause for team approval after:
+Pause for your approval after:
 
 - Requirements and recorded `rubber-duck` findings.
 - Architecture, deterministic `apex_cost` evidence, and architecture/cost reviews.

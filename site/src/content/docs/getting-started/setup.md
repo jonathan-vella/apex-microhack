@@ -1,43 +1,51 @@
 ---
 title: Setup Guide
-description: Pre-event readiness guide for APEX vNext plugin setup, local and dev container tracks, quota, costs, and cleanup
+description: Pre-event readiness guide for individual students — APEX plugin setup, local and dev container tracks, dedicated sandbox Azure Policy setup, and cleanup
 sidebar:
   order: 2
 ---
 
 <!-- markdownlint-disable MD033 -->
 
-> Canonical pre-event readiness page for APEX MicroHack participants.
+> Canonical pre-event readiness page for individual APEX MicroHack participants.
 
 ---
 
 ## Who This Is For
 
-- **Participants**: Complete this page before event day so your team can start on time.
-- **Team leads**: Confirm your team's subscription, quota, and cleanup ownership.
-- **Self-guided learners**: Follow the same steps when running the workshop outside a live event.
+- **Individual participants**: Every student works independently in their own clean private GitHub repository (`acme-workshop`). Complete this page before event day so you start Challenge 1 without delay.
+- **Facilitators**: Confirm every student has a dedicated non-production/sandbox subscription (if running live Challenge 3) or uses Challenge 3's offline static route.
+- **Self-guided learners**: Follow the exact same steps at your own pace.
 
 :::caution
 
-Work in a clean private repository created for your team, not in this documentation repository. Install APEX once as a GitHub Copilot plugin (`apex@apex-plugins`). Do not clone the legacy `apex-accelerator` template.
+Work in your own **clean private repository** (`acme-workshop`), **and** keep a separate sibling clone of [`jonathan-vella/apex-microhack`](https://github.com/jonathan-vella/apex-microhack) (`../apex-microhack` or `C:\repos\apex-microhack`) for starter assets and scripts. Do not work directly inside `apex-microhack` or clone the retired `apex-accelerator` template.
 
 :::
 
 ---
 
-## Critical Blockers at a Glance
+## Participation Gate
 
-If any item below fails, your team is not ready to participate:
+Run this gate before the event starts.
 
-- GitHub Copilot CLI (`>=1.0.115`) cannot install `apex@apex-plugins` or `/apex-health` fails.
-- The `APEX` agent does not appear in your Copilot host (VS Code, Copilot CLI, or Copilot App), or your organization blocks the selected model or subagent tools.
-- The bundled `apex-mcp` or read-only `apex-azure-mcp` server fails to start.
-- No Azure subscription with the required access is assigned.
-- More than one team is trying to share the same subscription.
-- Not enough quota in `swedencentral`.
-- Neither the local host runtime nor the minimal runtime-only Dev Container works on your machine.
+### Universal Requirements (Required for Every Student)
 
-Resolve blockers before event day. Do not leave them for workshop morning.
+| # | Check | How to verify | Why it blocks |
+|---|---|---|---|
+| 1 | **Plugin installed** | `copilot plugin list` shows `apex@apex-plugins` | Required for `APEX`, hidden specialists, skills, and bundled MCP servers |
+| 2 | **Runtime health passes** | `/apex-health` passes for Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp`, plus `openpyxl` installed | Broken runtimes, missing `openpyxl`, or MCP errors stop workflow stages |
+| 3 | **`APEX` agent & model access** | `APEX` appears in the agent picker and your organization permits the selected model and subagent tools | A blocked agent or model stops delegation and `rubber-duck` reviews |
+| 4 | **Two sibling repositories ready** | Clean private `acme-workshop` repo **plus** sibling `apex-microhack` clone (`starter-kit/` and `scripts/import-coe-archetype.mjs` present) | All challenges copy seeded inputs or run the CoE importer from `apex-microhack` |
+
+### Live Challenge 3 Azure Requirements (Optional — Offline Fallback Supported)
+
+If you want to run **live** Azure Policy discovery and `az deployment sub what-if` in Challenge 3 (instead of Challenge 3's fully supported offline static comparison + `bicep lint`/`build` route):
+
+| # | Check | How to verify | Why it matters |
+|---|---|---|---|
+| 5 | **Dedicated individual sandbox subscription** | `az login && az account show` returns **your own** non-production/sandbox subscription (**shared subscriptions are out of scope**) | Prevents cross-student policy interference and protects production workloads |
+| 6 | **Required RBAC & seeded `microhack-*` policies** | PowerShell 7+ (`pwsh --version`), `Owner` or `Contributor` + `Resource Policy Contributor` (to seed/remove policies), and `Get-GovernanceStatus.ps1 -MicrohackOnly` shows 8 `Assigned` policies | Required to seed `microhack-*` policies and run subscription-scope `what-if` |
 
 ---
 
@@ -45,68 +53,25 @@ Resolve blockers before event day. Do not leave them for workshop morning.
 
 ### GitHub Copilot access and model policy
 
-:::caution
-
-APEX requires GitHub Copilot with an organization-permitted model and access to plugin agents and subagents. Copilot plans and organization policies change, so do not assume that only Business or Enterprise plans are compatible. Check the current [GitHub Copilot plan entitlements](https://docs.github.com/en/copilot/get-started/plans) and your organization's model policy.
-
-:::
-
-Before the event:
-
-1. Sign in to GitHub in your chosen host (VS Code, GitHub Copilot CLI, or GitHub Copilot App) with the account you will use during the workshop.
-2. Install `apex@apex-plugins` once through GitHub Copilot CLI (`>=1.0.115`). VS Code and Copilot App read the same `~/.copilot/installed-plugins/` directory automatically.
-3. Do not install a second copy inside VS Code after installing through Copilot CLI. Duplicate installs cause conflicting agent registrations.
-4. Open your clean workshop repository and confirm the `APEX` agent appears in the agent picker.
+1. Sign in to GitHub in your chosen host (VS Code, GitHub Copilot CLI, or GitHub Copilot App).
+2. Install `apex@apex-plugins` once through GitHub Copilot CLI (`>=1.0.115`). VS Code and Copilot App read `~/.copilot/installed-plugins/` automatically — do not install a duplicate copy inside VS Code.
+3. Open your clean `acme-workshop` repository and confirm `APEX` appears in the agent picker. See [GitHub Copilot plan entitlements](https://docs.github.com/en/copilot/get-started/plans) if you need to check model policy.
 
 ### Bundled MCP servers
 
-APEX vNext bundles two stdio MCP servers inside `apex@apex-plugins` (`plugins/apex/mcp.json`). You do not maintain a workspace `.vscode/mcp.json` or `.mcp.json` for APEX.
+`apex@apex-plugins` bundles two stdio MCP servers (`plugins/apex/mcp.json`) automatically — do not add a workspace `.vscode/mcp.json` or `.mcp.json` for APEX:
 
 | MCP server | Purpose |
 |---|---|
-| `apex-mcp` | Local stdio server with 8 tools for workflow state, deterministic retail pricing (`apex_cost`), governance, IaC checks, reviews, and health |
+| `apex-mcp` | Local offline stdio server (8 tools: session recall, `apex_cost`, governance, IaC checks, reviews, catalog, health) |
 | `apex-azure-mcp` | Pinned `@azure/mcp@3.0.0` running read-only across 44 Azure namespaces |
-
-The `astro-docs` server in this documentation repository is only for maintaining the docs site and is not part of the participant toolchain.
-
-Current APEX reference: [MCP servers](https://apexops.pro/docs/architecture/mcp-servers/).
-
-### Azure subscription and access
-
-:::caution
-
-This workshop is **preview-only (zero live Azure deployments)**. Facilitators assign `microhack-*` Azure Policies pre-event using `scripts/Setup-GovernancePolicies.ps1` and remove them at wrap-up using `scripts/Remove-GovernancePolicies.ps1`.
-
-:::
-
-| Subscription type | Compatible |
-|---|---|
-| Azure in CSP | Yes |
-| Enterprise Agreement (EA) | Yes |
-| Pay As You Go | Yes |
-| Visual Studio subscription | Yes |
-| Azure Free Account (with credit card) | Yes |
-| **Azure Pass** | **No** |
-
-- **RBAC for Challenge 3 (`what-if` preview)**: Running `az deployment sub what-if` requires `Microsoft.Resources/deployments/*` plus deployment-equivalent resource permissions (typically **Contributor** on the target subscription), plus Policy Reader access for live Azure Policy discovery. Having RBAC to run `what-if` is **not** human authorization to deploy.
-- **Facilitator policy setup**: Assigning and removing `microhack-*` policies requires **Owner** (or **Contributor** + **Resource Policy Contributor**) on the workshop subscription(s).
-- **Offline fallback**: Pods without live Azure Policy Reader or `what-if` RBAC can still complete C1, C2, C4, and C5 fully, and run C3's explicitly labeled offline static policy comparison + `bicep lint`/`build` fallback.
-
-Verify with:
-
-```bash
-az login
-az account show --output table
-```
 
 ### Choose your environment track
 
-APEX vNext runs on either a local host or a minimal runtime-only Dev Container. Pick one track before event day:
-
 | Track | Best for | What it installs |
 |---|---|---|
-| **Local host** | Machines where you can install Node 26, Python 3.15 + `openpyxl`, and Azure/Bicep CLIs natively (Windows, WSL2, Linux, and macOS on Apple Silicon / M1+ with Homebrew) | Host runtimes + `apex@apex-plugins` in `~/.copilot/installed-plugins/` |
-| **Minimal Dev Container** | Locked-down corporate laptops where local runtime installs are restricted, or Intel Macs (alternatively use GitHub Codespaces or Remote Linux) | Runtime-only container (Node 26, Python 3.15 with FTS5 + `openpyxl`, `az`, `bicep`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`) |
+| **Local host** | Machines where you can install Node 26, Python 3.15 + `openpyxl`, `pwsh` 7+, and Azure/Bicep CLIs natively (Windows, WSL2, Linux, Apple Silicon macOS) | Host runtimes + `apex@apex-plugins` in `~/.copilot/installed-plugins/` |
+| **Minimal Dev Container** | Locked-down corporate laptops or Intel Macs | Runtime-only container (Node 26, Python 3.15 FTS5 + `openpyxl`, `pwsh` 7+, `az`, `bicep`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`) |
 
 <details>
 <summary>Local host runtime prerequisites</summary>
@@ -114,25 +79,21 @@ APEX vNext runs on either a local host or a minimal runtime-only Dev Container. 
 | Tool | Required version | Purpose |
 |---|---|---|
 | GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions |
-| Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, and `pretool-guard.mjs` |
-| Python | `>=3.15.0` with SQLite FTS5 + `openpyxl` | Recall index, 4K diagrams, and `/apex-rfi-rfp` workbook auditors |
-| Azure CLI (`az`) | `>=2.55.0` | Live Azure Policy discovery and `az deployment sub what-if` previews |
-| Bicep CLI (`bicep`) | `>=0.21.0` | Bicep build and lint (Bicep-only track) |
+| Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, `import-coe-archetype.mjs`, and `pretool-guard.mjs` |
+| Python | `>=3.15.0` with SQLite FTS5 + `openpyxl` | Recall index, 4K diagrams, and `/apex-rfi-rfp` workbook auditors (`pip install openpyxl`) |
+| PowerShell (`pwsh`) | `>=7.2` | Runs `scripts/*Governance*.ps1` policy lifecycle scripts (Windows PowerShell 5.1 is not supported) |
+| Azure CLI (`az`) | `>=2.55.0` | Optional live Azure Policy discovery and `az deployment sub what-if` previews |
+| Bicep CLI (`bicep`) | `>=0.21.0` | Bicep build and lint |
 | Git | Current stable | Repository version control and pinned CoE import |
 
-Automated setup scripts are available in [`jonathan-vella/apex-plugins`](https://github.com/jonathan-vella/apex-plugins): `setup-windows.ps1` (pass `-WithAzureTools` on Windows), `setup-macos.sh` on Apple Silicon macOS (Homebrew), and `setup-linux.sh` on Linux/WSL2. See [APEX Host setup](https://apexops.pro/docs/start-here/host-setup/) for platform-specific install commands.
-
-Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories, `PATH` entries, and Azure CLI token caches. Pick one host per workspace and run both Copilot and Azure CLI inside that same host.
+Automated host setup scripts are available in [`jonathan-vella/apex-plugins`](https://github.com/jonathan-vella/apex-plugins) (`setup-windows.ps1 -WithAzureTools`, `setup-macos.sh`, `setup-linux.sh`). Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories and Azure CLI logins — pick one host OS and run all tools inside it.
 
 </details>
 
 <details>
 <summary>Minimal Dev Container prerequisites</summary>
 
-Use a local container runtime and VS Code with the Dev Containers extension:
-
-- **Windows or macOS**: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or [Rancher Desktop](https://rancherdesktop.io/), [Podman Desktop](https://podman-desktop.io/), [Colima](https://github.com/abiosoft/colima))
-- **Linux**: [Docker Engine](https://docs.docker.com/engine/install/)
+- **Container runtime**: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Rancher Desktop / Podman Desktop / Colima on Windows/macOS; Docker Engine on Linux).
 - **VS Code extensions**:
 
 ```bash
@@ -144,66 +105,75 @@ code --install-extension github.copilot-chat
 
 ### Network access
 
-Confirm your network allows outbound HTTPS to:
-
-| Service | Domains |
-|---|---|
-| GitHub | `github.com`, `api.github.com` |
-| GitHub Copilot | `copilot.github.com`, `api.githubcopilot.com`, `*.githubusercontent.com` |
-| Azure | `*.azure.com`, `*.microsoft.com`, `login.microsoftonline.com` |
-| Microsoft Learn and APEX docs | `learn.microsoft.com`, `apexops.pro` |
-| `npm` and PyPI (plugin/runtime install) | `registry.npmjs.org`, `pypi.org` |
-| Container registries (Dev Container track) | `mcr.microsoft.com`, `ghcr.io` |
+Confirm outbound HTTPS to `github.com`, `api.github.com`, `copilot.github.com`, `api.githubcopilot.com`, `*.githubusercontent.com`, `*.azure.com`, `*.microsoft.com`, `login.microsoftonline.com`, `learn.microsoft.com`, `apexops.pro`, `registry.npmjs.org`, `pypi.org`, `mcr.microsoft.com`, and `ghcr.io`.
 
 ---
 
-## Participation Gate
+## Azure Policy Setup
 
-:::tip
-
-Run this gate before the event starts. Every item below is a true blocker.
-
+:::caution[One dedicated sandbox subscription per student — no shared subscriptions]
+Shared subscriptions are **out of scope**. Every student running live Challenge 3 checks must use **their own dedicated non-production / sandbox Azure subscription** (Visual Studio, Pay-As-You-Go, CSP, EA, or partner sandbox — Azure Pass is not compatible, and never use a production subscription). If you do not have a dedicated sandbox subscription, skip this section and use Challenge 3's **Offline Static Comparison** route.
 :::
 
-| # | Check | How to verify | Why it blocks |
-|---|---|---|---|
-| 1 | **Plugin installed** | `copilot plugin list` shows `apex@apex-plugins` | Required for `APEX`, hidden specialists, skills, and MCP servers |
-| 2 | **Runtime health passes** | `/apex-health` passes for Node 26, Python 3.15 FTS5 + `openpyxl`, `apex-mcp`, and `apex-azure-mcp` | Broken runtimes, missing `openpyxl`, or MCP errors stop workflow stages |
-| 3 | **`APEX` agent and model access** | `APEX` appears in the agent picker and your organization permits the selected model and subagent tools | A blocked agent or model stops delegation and reviews |
-| 4 | **Clean workshop repository** | Pod has a clean private repository (onboarded with `/apex-onboard` during Kickoff Onboarding) | All workshop artifacts and IaC live in your pod repository |
-| 5 | **Azure sign-in (C3 preview)** | `az login && az account show` succeeds (or confirm C3's offline static fallback) | Required for live policy discovery and `az deployment sub what-if` in C3 |
+- **Why deploy Azure Policy when zero resources are deployed?** You never create Azure workload resources ($0 compute/storage spend), *but* Challenge 3 (`Deliver — MedFresh`) simulates a client landing zone enforcing 8 `microhack-*` `Deny` policies (including a mandatory `Project` tag missing from the CoE Master). Assigning real Azure Policy definitions (free ARM control-plane metadata) lets you run **live** `APEX` governance discovery against ARM and catch real policy drift.
+- **Where is it deployed?** At the **Subscription scope** (`/subscriptions/<subscription-id>`) of your dedicated sandbox subscription. All 8 assignments use the `microhack-*` prefix so they can be removed cleanly in one command.
+- **Who runs it and when?**
+  - **BYO sandbox subscription:** **You** run `Setup-GovernancePolicies.ps1` during Setup or Kickoff (**at least 30 minutes before Challenge 3**, as ARM policy propagation takes 5–15 minutes; requires `Owner` or `Resource Policy Contributor`), and run `Remove-GovernancePolicies.ps1` at Wrap-up.
+  - **Organizer-vended individual subscriptions:** Either your facilitator pre-runs `Setup-GovernancePolicies.ps1` on each student's dedicated subscription 30+ minutes before Challenge 3 (and removes them at Wrap-up), or you run it yourself if granted `Owner` / `Resource Policy Contributor`.
+- **How to run it safely (outside your APEX workspace):** Run the PowerShell 7 (`pwsh`) scripts **manually in a terminal `cd`'d into your sibling `apex-microhack/scripts` clone** (never inside `acme-workshop`, and never open APEX Step 6 just to seed policies — `pretool-guard.mjs` is an advisory agent-tool guard that blocks direct mutating `az`/`azd`/`terraform` command strings in active APEX sessions, not an Azure RBAC firewall):
 
-:::caution
+**macOS / Linux / Dev Container (Bash + `pwsh`):**
 
-If any gate item fails, resolve it before the event or contact your facilitator immediately.
+```bash
+az login
+cd ../apex-microhack/scripts
+pwsh -File ./Setup-GovernancePolicies.ps1 -Subscription "<your-subscription-id>" '-Confirm:$false'
+pwsh -File ./Get-GovernanceStatus.ps1 -Subscription "<your-subscription-id>" -MicrohackOnly
+```
 
-:::
+**Windows (`pwsh` 7+):**
+
+```powershell
+az login
+Set-Location C:\repos\apex-microhack\scripts
+pwsh -File .\Setup-GovernancePolicies.ps1 -Subscription "<your-subscription-id>" -Confirm:$false
+pwsh -File .\Get-GovernanceStatus.ps1 -Subscription "<your-subscription-id>" -MicrohackOnly
+```
+
+Confirm `Get-GovernanceStatus.ps1 -MicrohackOnly` lists all **8** `microhack-*` assignments with `EnforcementMode: Default` (`State: Assigned` is expected on an empty sandbox subscription with zero resources; wait 5–15 minutes after creation for ARM policy enforcement to propagate). See [Governance Scripts](../../reference/governance-scripts/) for full details.
 
 ---
 
 ## Setup Steps
 
-:::tip
-
-Complete all steps below before event day so your team starts Challenge 1 without delay.
-
-:::
-
 <details>
-<summary>1. Create a clean workshop repository</summary>
+<summary>1. Clone apex-microhack AND create your clean private workshop repository</summary>
 
-:::tip
+Keep `apex-microhack` (read-only starter kits and scripts) and `acme-workshop` (your private working repo) side by side in the same parent folder:
 
-**New to GitHub or Windows setup?** Follow [Beginner Setup (Windows)](../beginner-setup/) for a step-by-step walkthrough.
-
-:::
-
-1. Create a new **Private** repository on GitHub for your team (for example `MedFresh-workshop`), initialized with a `README.md`.
-2. Clone it locally:
+**macOS / Linux:**
 
 ```bash
-git clone https://github.com/YOUR-OWNER/MedFresh-workshop.git
-cd MedFresh-workshop
+mkdir -p ~/repos && cd ~/repos
+git clone https://github.com/jonathan-vella/apex-microhack.git
+
+# Create a new Private repo named acme-workshop on GitHub (initialized with README.md), then clone it alongside apex-microhack:
+git clone https://github.com/YOUR-OWNER/acme-workshop.git
+cd acme-workshop
+test -f ../apex-microhack/scripts/import-coe-archetype.mjs && echo "Sibling apex-microhack verified"
+```
+
+**Windows (`pwsh` 7+):**
+
+```powershell
+New-Item -ItemType Directory -Force C:\repos | Out-Null
+Set-Location C:\repos
+git clone https://github.com/jonathan-vella/apex-microhack.git
+
+# Create a new Private repo named acme-workshop on GitHub (initialized with README.md), then clone it alongside apex-microhack:
+git clone https://github.com/YOUR-OWNER/acme-workshop.git
+Set-Location C:\repos\acme-workshop
+Test-Path C:\repos\apex-microhack\scripts\import-coe-archetype.mjs
 ```
 
 </details>
@@ -211,23 +181,25 @@ cd MedFresh-workshop
 <details>
 <summary>2. Install APEX (Local Host track)</summary>
 
-Skip this step if you are using the [Dev Container track](#dev-container-track).
+Skip if using the [Dev Container track](#dev-container-track). Run in a terminal with Copilot CLI `>=1.0.115` and Python 3.15+:
 
-Run these two commands in a terminal with GitHub Copilot CLI `>=1.0.115`:
+**macOS / Linux:**
 
 ```bash
+python3 -m pip install openpyxl
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
 ```
 
-If your organization mirrors `github/awesome-copilot`, install from that catalog instead:
+**Windows (`pwsh` 7+):**
 
-```bash
-copilot plugin marketplace add github/awesome-copilot
-copilot plugin install apex@awesome-copilot
+```powershell
+python -m pip install openpyxl
+copilot plugin marketplace add jonathan-vella/apex-plugins
+copilot plugin install apex@apex-plugins
 ```
 
-Reload VS Code or Copilot App after installing so the host picks up `~/.copilot/installed-plugins/`. On Windows, close VS Code and Copilot App before updating or uninstalling the plugin so running MCP server processes do not lock plugin files.
+Reload VS Code or Copilot App after installing so `~/.copilot/installed-plugins/` is loaded.
 
 </details>
 
@@ -236,156 +208,65 @@ Reload VS Code or Copilot App after installing so the host picks up `~/.copilot/
 <details>
 <summary>2b. Open the minimal runtime-only Dev Container (alternative to local host)</summary>
 
-Use this track if corporate laptop policies block local installation of Node 26, Python 3.15, Azure CLI, Bicep, or Terraform.
-
-The `.devcontainer/` folder in [`jonathan-vella/apex-microhack`](https://github.com/jonathan-vella/apex-microhack/tree/main/.devcontainer) is a minimal runtime-only container with zero synced agents, zero copied skills, and zero workspace MCP files. It installs only:
-
-- Node.js 26
-- Python 3.15 with SQLite FTS5
-- Azure CLI (`az`) and Bicep (`bicep`)
-- Terraform (`terraform`)
-- `@github/copilot` CLI
-- `postCreateCommand` running `copilot plugin marketplace add jonathan-vella/apex-plugins` and `copilot plugin install apex@apex-plugins`
-
-Steps:
-
-1. Copy the `.devcontainer/` directory from `jonathan-vella/apex-microhack` into the root of your clean workshop repository.
-2. Open your workshop repository in VS Code.
-3. Press `F1` and run **Dev Containers: Reopen in Container**.
-4. Wait for the build and `postCreateCommand` to finish.
-5. Verify the runtimes in the container terminal:
+1. Copy `.devcontainer/` from your sibling `apex-microhack` clone into `acme-workshop`.
+2. Open `acme-workshop` in VS Code, press `F1`, and run **Dev Containers: Reopen in Container**.
+3. Wait for `postCreateCommand` (`openpyxl`, `@github/copilot`, and `apex@apex-plugins`) to complete, then verify:
 
 ```bash
-node --version
-python3 --version
-az version
-bicep --version
-terraform version
-copilot --version
+node --version && python3 -c "import openpyxl, sqlite3; print('OK')" && pwsh --version && az version && bicep --version && copilot --version
+test -f ../apex-microhack/scripts/import-coe-archetype.mjs && echo "Sibling apex-microhack ready"
 ```
+
+*(Note: `.devcontainer/post-create.sh` automatically clones a read-only sibling `../apex-microhack` inside the container filesystem so every `../apex-microhack/...` command in Challenges 1–4 works out of the box.)*
 
 </details>
-
-<details>
-<summary>3. Run /apex-health and /apex-onboard</summary>
-
-Open your workshop repository in VS Code Copilot Chat, Copilot CLI (`copilot`), or Copilot App.
-
-1. Run `/apex-health` to verify:
-   - Plugin manifest and version (`apex@apex-plugins`)
-   - Node.js `26 LTS` (`>=26.13.1`)
-   - Python `3.15+` with SQLite FTS5
-   - `apex-mcp` stdio startup (8 tools)
-   - `apex-azure-mcp` (`@azure/mcp@3.0.0`) read-only launch (44 namespaces)
-2. Run `/apex-onboard` to configure optional repository modules (governance baseline, git hooks, repo hygiene, or CI IaC validation) as needed by your team.
-3. Commit any onboarding files added to your workshop repository:
-
-```bash
-git --no-pager status
-git add -A && git commit -m "chore: onboard repository with apex"
-git push
-```
-
-See [APEX Repo onboarding](https://apexops.pro/docs/start-here/repo-onboarding/) for module details.
-
-</details>
-
-<details>
-<summary>4. Sign in to Azure</summary>
-
-```bash
-az login
-az account set --subscription "<your-subscription-id>"
-az account show --query "{Name:name, SubscriptionId:id, TenantId:tenantId}" -o table
-```
-
-</details>
-
-<details>
-<summary>5. Verify the APEX agent and start the workflow</summary>
-
-Open Copilot Chat (`Ctrl+Alt+I`), Copilot CLI, or Copilot App, select the `APEX` agent, and run `/apex-start` (or prompt `APEX` directly):
-
-```text
-/apex-start
-Start a new project named acme-emea-v2 using the Acme EMEA CoE offering brief.
-Region: swedencentral. IaC tool: bicep.
-Capture requirements and ask us for any missing decisions. Do not deploy.
-```
-
-`APEX` is the single visible orchestrator. It dispatches 12 hidden specialist agents for bounded tasks, runs adversarial `rubber-duck` reviews, tracks state through `apex_session` and `apex_review`, and pauses for your approval at every consequential gate:
-
-1. **Step 1: Requirements** (`requirements`) — writes `01-requirements.md` and structured state in `agent-output/MedFresh/_meta/00-session-state.json`.
-2. **Step 2: Architecture** (`architect`, `cost-estimate-subagent`) — produces the WAF architecture assessment and deterministic retail cost estimate through `apex_cost`, reviewed by `rubber-duck`.
-3. **Step 3: Design (optional)** (`design`) — produces Python architecture diagrams and ADRs when helpful.
-4. **Step 3.5: Governance** (`governance`) — discovers live subscription and inherited Azure Policy assignments into `governance-constraints.json`.
-5. **Step 4: IaC Plan** (`iac-planner`) — produces the implementation plan and `iac-contract.json` using AVM (Bicep) or AVM-TF (Terraform).
-6. **Step 5: CodeGen** (`codegen`, `iac-validate-subagent`) — generates IaC code, validates lint/build/security/governance rules, and emits `05-iac-handoff.json`.
-7. **Step 6: Deploy** (`deploy`, `iac-preview-subagent`, `policy-precheck-subagent`) — runs `what-if` or `terraform plan`, executes live L3 policy prechecks (`PROCEED` or `BLOCK`), and waits for explicit human approval before any cloud write. `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands until Step 6 is `in_progress` and approval is recorded.
-8. **Step 7: As-Built** (`as-built`) — queries deployed Azure state read-only and writes evidence-backed documentation without modifying infrastructure.
-
-To resume after a pause or in a new chat session, run:
-
-```text
-/apex-resume MedFresh
-```
-
-The MicroHack organizes this work into 5 unscored partner blocks (**Assess → Design → Deliver → Win → Showcase**) with zero live Azure deployments.
-
-</details>
-
----
-
-## Ready-to-Start Check
-
-Confirm every item before event day:
-
-- [ ] My pod has a clean private workshop repository (not a clone of `apex-microhack`).
-- [ ] Either local host prerequisites or the minimal runtime-only `.devcontainer/` track is working.
-- [ ] `apex@apex-plugins` is installed via Copilot CLI (no duplicate VS Code install).
-- [ ] `/apex-health` passes for Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp`, and `python3 -c "import openpyxl"` succeeds.
-- [ ] `APEX` appears in the Copilot agent picker and our organization permits the selected model and subagents.
-- [ ] `az account show` returns our workshop subscription (or we have confirmed C3's offline static fallback).
 
 ---
 
 ## Kickoff Onboarding
 
-Complete this 15-minute procedure pre-event (recommended) or during the **09:00–09:45 Kickoff**:
+Complete this 15-minute procedure pre-event (recommended) or during the **09:00–09:45 Kickoff** inside `acme-workshop` (**do not run `/apex-start` yet** — you start projects inside Challenges 1–4):
 
-1. **Verify runtime health:** Run `/apex-health` in your clean pod repository and confirm Node 26, Python 3.15 FTS5, `openpyxl`, `apex-mcp`, and `apex-azure-mcp` are green.
-2. **Onboard your repository:** Run `/apex-onboard`, select `repo-hygiene`, `git-hooks`, `copilot-hooks`, and `ci-iac-validation` (inspect—do not run—the optional `governance-baseline` Entra OIDC bootstrap script), review `--dry-run`, and confirm apply.
-3. **Isolate private policy scratch:** Confirm `.gitignore` includes `agent-output/**/tmp/` so C3 live subscription policy discovery never leaks into Git.
-4. **Know the CoE provenance boundary:** In C3 you import pinned [jonathan-vella/apex-factory-coe](https://github.com/jonathan-vella/apex-factory-coe) (`c603ba22ad674485b7279a1d369386d1f056ea38`). Imported CoE files (`agent-output/university/`, `infra/bicep/university/`) stay **immutable**; all client adaptations live in your separate consumer folder (`infra/bicep/medfresh-consumer/`).
+1. **Verify runtime health:** Open `acme-workshop`, select `APEX`, and run `/apex-health` to confirm Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp` are green.
+2. **Onboard your repository:** Run `/apex-onboard`, select `repo-hygiene`, `git-hooks`, `copilot-hooks`, and `ci-iac-validation` (inspect—do not execute—the optional `governance-baseline` Entra OIDC bootstrap script), review `--dry-run`, confirm apply, and commit the onboarding files.
+3. **Isolate private policy scratch:** Confirm `.gitignore` includes `agent-output/**/tmp/` so Challenge 3 live subscription policy discovery never leaks into Git.
+4. **Record your manual-effort baseline:** Jot down 4 quick numbers in a scratch note — how many hours it normally takes you manually to deliver (a) a 5-pillar WAF review + `.xlsx` register, (b) a priced multi-region architecture + 4K diagram + ADR, (c) an adapted Bicep landing-zone preview + operations runbook, and (d) a forensic RFP workbook audit + 12-clause compliance matrix. You will compare these against your actual workshop times in **Challenge 5**.
+
+---
+
+## Ready-to-Start Check
+
+- [ ] Clean private `acme-workshop` repository cloned alongside `apex-microhack` (`starter-kit/` and `scripts/import-coe-archetype.mjs` verified).
+- [ ] Local host runtimes (`node`, `python`/`python3` + `openpyxl`, `pwsh` 7+, `az`, `bicep`) or `.devcontainer/` working.
+- [ ] `apex@apex-plugins` installed once via Copilot CLI; `/apex-health` passes; `APEX` agent visible in picker.
+- [ ] Completed [Kickoff Onboarding](#kickoff-onboarding) (`/apex-onboard` applied; `agent-output/**/tmp/` in `.gitignore`).
+- [ ] Dedicated individual sandbox subscription signed in with 8 `microhack-*` policies `Assigned` (**or** confirmed using Challenge 3's offline static route).
 
 ---
 
 ## Cleanup
 
-:::note
+Because this workshop is **preview-only (zero live Azure deployments)**, no Azure resource groups or billable runtime resources are created. At wrap-up:
 
-Because this workshop is **preview-only (zero live Azure deployments)**, pods do not create Azure resource groups or incur cloud runtime charges.
+1. Remove the 8 `microhack-*` policy assignments from your dedicated sandbox subscription (run by you on BYO subscriptions, or by your facilitator on organizer-vended individual subscriptions) from your sibling `apex-microhack/scripts` folder:
 
-:::
+   ```powershell
+   pwsh -File .\Remove-GovernancePolicies.ps1 -Subscription "<your-subscription-id>" -Confirm:$false
+   ```
 
-Cleanup steps at wrap-up:
-
-1. Facilitators remove the `microhack-*` governance policies from each workshop subscription using `scripts/Remove-GovernancePolicies.ps1` (see [Governance Scripts](../../reference/governance-scripts/)).
-2. Confirm no accidental resource groups were created:
+2. Confirm zero `rg-medfresh*` resource groups exist:
 
    ```bash
    az group list --query "[?starts_with(name, 'rg-medfresh')]" -o table
-   # Expected: empty result
    ```
 
-3. Verify `agent-output/**/tmp/` remains untracked and unpushed in your team repository.
+3. Verify `agent-output/**/tmp/` remains untracked and unpushed in `acme-workshop`.
 
 ---
 
 ## Need Help?
 
-- Ask your facilitator if you are blocked on subscription access, policy permissions, or quota approval.
 - Use the [Copilot Guide](../../guides/copilot-guide/) for `APEX` usage, slash commands, and prompting tips.
+- Use [Governance Scripts](../../reference/governance-scripts/) for Azure Policy setup, verification, and removal details.
 - Use [Troubleshooting](../../reference/troubleshooting/) if `/apex-health`, Azure auth, or container startup fails.
-- Review [APEX Quickstart](https://apexops.pro/docs/start-here/quickstart/) for plugin installation details.
-- Review [Workshop Prep](../workshop-prep/) after setup if you still need the scenario and team-role context.
+- Read [Workshop Prep](../workshop-prep/) next for the Acme Cloud Practice EMEA scenario.

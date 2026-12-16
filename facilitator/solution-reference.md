@@ -4,7 +4,7 @@
 
 ## Kickoff & Onboarding
 
-Expected files in each pod's consumer repository:
+Expected files in each student's consumer repository:
 
 - `.apex/defaults.json`, `lefthook.yml`, `.github/hooks/apex-repo-hooks.json`, PR CI workflow, and `.gitignore` containing `agent-output/**/tmp/`.
 

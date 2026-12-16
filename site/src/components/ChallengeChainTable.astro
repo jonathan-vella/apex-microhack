@@ -26,9 +26,7 @@ const formatCell = (parts: string | string[]) => {
   return list
     .map((part) => {
       const escaped = escapeHtml(part);
-      return Array.isArray(parts) && isArtifactToken(part)
-        ? `<code>${escaped}</code>`
-        : escaped;
+      return Array.isArray(parts) && isArtifactToken(part) ? `<code>${escaped}</code>` : escaped;
     })
     .join(", ");
 };
@@ -73,18 +71,15 @@ const challengeRows: ChallengeRow[] = [
       "06-preview-summary.md",
       "07-operations-runbook.md",
     ],
-    nextStep: "Completes MedFresh consumer adaptation, what-if preview, and planned-state handover drafts",
+    nextStep:
+      "Completes MedFresh consumer adaptation, what-if preview, and planned-state handover drafts",
   },
   {
     challengeHref: "challenge-4-win/",
     challengeLabel: "C4: Win",
     duration: "60 min",
     input: ["starter-kit/skandiamart-rfp/"],
-    output: [
-      "source-manifest.json",
-      "pursuit-changelog-bridge.md",
-      "pursuit-compliance-matrix.md",
-    ],
+    output: ["source-manifest.json", "pursuit-changelog-bridge.md", "pursuit-compliance-matrix.md"],
     nextStep: "Delivers SkandiaMart forensic bid catches and cited GDPR compliance matrix",
   },
   {
@@ -92,18 +87,12 @@ const challengeRows: ChallengeRow[] = [
     challengeLabel: "C5: Showcase",
     duration: "60 min",
     input: "All artifacts from C1-C4",
-    output: ["Live presentation and Q&A"],
-    nextStep: "Retrospective, practice takeaways, and facilitator policy cleanup",
+    output: ["acme-practice-readout.md", "lightning readout / debrief"],
+    nextStep: "Retrospective, practice takeaways, and dedicated sandbox policy cleanup",
   },
 ];
 
-const headers = [
-  "Challenge",
-  "Duration",
-  "Input",
-  "Output",
-  "Outcome",
-];
+const headers = ["Challenge", "Duration", "Input", "Output", "Outcome"];
 
 const rows = challengeRows.map((row) => [
   `<a href="${escapeHtml(row.challengeHref)}">${escapeHtml(row.challengeLabel)}</a>`,

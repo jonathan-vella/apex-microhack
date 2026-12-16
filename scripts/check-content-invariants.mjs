@@ -3,7 +3,7 @@ import { extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const defaultRoot = fileURLToPath(new URL("..", import.meta.url));
-const textExtensions = new Set([".astro", ".md", ".mdx", ".yml", ".yaml"]);
+const textExtensions = new Set([".astro", ".bicep", ".md", ".mdx", ".ps1", ".yml", ".yaml"]);
 const challengeContract = [
   ["challenge-1-assess.md", 60],
   ["challenge-2-design.md", 60],
@@ -37,10 +37,12 @@ async function collectFiles(path) {
 
 export async function runChecks(root = defaultRoot) {
   const includedRoots = [
+    ".devcontainer",
     ".github/ISSUE_TEMPLATE",
     ".github/agents",
     ".github/skills",
     "facilitator",
+    "scripts",
     "starter-kit",
     "site/src/content/docs",
     "site/src/components",
@@ -121,6 +123,11 @@ export async function runChecks(root = defaultRoot) {
       pattern: /\bfreshconnect\b|\bNordic Fresh Foods\b/gi,
       message: "retired FreshConnect / Nordic Fresh Foods brand reference (use Acme / MedFresh)",
     },
+    {
+      pattern:
+        /\bpods?\b|\bpod's\b|\byour team\b|\beach team\b|\bper team\b|\bteam lead\b|\bteam approvals?\b|\bteam repository\b|\bTeam Size\b|\bTeam Structure\b|\bTeam Name\b|\bTeam Roles\b|\bDual-Track\b|\bone subscription per team\b/gi,
+      message: "retired team/pod setup reference (workshop is individual-student only)",
+    },
   ];
   const failures = [];
 
@@ -131,6 +138,21 @@ export async function runChecks(root = defaultRoot) {
       for (const match of text.matchAll(pattern)) {
         const line = text.slice(0, match.index).split(/\r?\n/).length;
         failures.push(`${displayPath}:${line}: ${message}`);
+      }
+    }
+
+    if (displayPath.endsWith(".md") || displayPath.endsWith(".mdx")) {
+      const fenceRegex = /^([ \t]*)```[^\r\n]*\r?\n([\s\S]*?)^\1```/gm;
+      for (const match of text.matchAll(fenceRegex)) {
+        const body = match[2];
+        const hasPs = /\b(New-Item|Copy-Item|Set-Location|Test-Path|Out-Null)\b/.test(body);
+        const hasBash = /\b(mkdir\s+-p|cp\s+-r)\b|\/dev\/null/.test(body);
+        if (hasPs && hasBash) {
+          const line = text.slice(0, match.index).split(/\r?\n/).length;
+          failures.push(
+            `${displayPath}:${line}: mixed Bash and PowerShell commands in a single code fence`,
+          );
+        }
       }
     }
   }

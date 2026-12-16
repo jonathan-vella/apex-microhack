@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { copyFile, mkdtemp, readFile, rm } from "node:fs/promises";
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -21,6 +21,14 @@ function sha256File(buf) {
 }
 
 function resolveApexPluginScripts() {
+  if (process.env.APEX_PLUGIN_ROOT) {
+    const envPath = join(process.env.APEX_PLUGIN_ROOT, "skills", "apex-rfi-rfp", "scripts");
+    assert.ok(
+      existsSync(join(envPath, "xlsx_ast_cache.py")),
+      `APEX_PLUGIN_ROOT set (${process.env.APEX_PLUGIN_ROOT}) but xlsx_ast_cache.py is missing at ${envPath}`,
+    );
+    return envPath;
+  }
   const candidates = [
     join(
       homedir(),
@@ -33,7 +41,11 @@ function resolveApexPluginScripts() {
       "scripts",
     ),
   ];
-  return candidates.find((p) => existsSync(join(p, "xlsx_ast_cache.py"))) ?? null;
+  const found = candidates.find((p) => existsSync(join(p, "xlsx_ast_cache.py"))) ?? null;
+  if (process.env.CI === "true") {
+    assert.ok(found, "Expected APEX plugin scripts in CI (set APEX_PLUGIN_ROOT)");
+  }
+  return found;
 }
 
 test("starter-kit Bicep templates compile and lint cleanly when bicep CLI is installed", (t) => {
@@ -77,11 +89,17 @@ test("SkandiaMart RFP fixtures contain required planted defects and preserve ori
     return;
   }
 
-  const xlsxPath = join(repoRoot, "starter-kit/skandiamart-rfp/skandiamart-draft-boq.xlsx");
-  const skusPath = join(repoRoot, "starter-kit/skandiamart-rfp/skandiamart-draft-skus.json");
+  const xlsxPath = join(
+    repoRoot,
+    "starter-kit/skandiamart-rfp/source/skandiamart-draft-boq.xlsx",
+  );
+  const skusPath = join(
+    repoRoot,
+    "starter-kit/skandiamart-rfp/fixtures/skandiamart-draft-skus.json",
+  );
   const bundlePath = join(
     repoRoot,
-    "starter-kit/skandiamart-rfp/skandiamart-draft-pricing-bundle.json",
+    "starter-kit/skandiamart-rfp/fixtures/skandiamart-draft-pricing-bundle.json",
   );
 
   const origHash = sha256File(await readFile(xlsxPath));
@@ -202,4 +220,95 @@ print(json.dumps({'footer_len': len(ws.oddFooter.center.text or ''), 'rows': ws.
     bundleJson.errors.some((e) => /DevTestConsumption/i.test(e)),
     "Expected DevTestConsumption error in bundle validation",
   );
+
+  // C4 end-to-end structural smoke test: agent-output/skandiamart-rfp/source/ + --root + verify_pursuit_package.py
+  const extractScript = join(pluginScripts, "extract_pursuit_sources.py");
+  const verifyScript = join(pluginScripts, "verify_pursuit_package.py");
+  const c4Work = await mkdtemp(join(tmpdir(), "apex-c4-package-test-"));
+  try {
+    const pkgDir = join(c4Work, "agent-output", "skandiamart-rfp");
+    const srcDir = join(pkgDir, "source");
+    const metaDir = join(pkgDir, "_meta");
+    await mkdir(metaDir, { recursive: true });
+    await cp(join(repoRoot, "starter-kit/skandiamart-rfp/source"), srcDir, { recursive: true });
+
+    const extRes = spawnSync(
+      pythonCmd,
+      [
+        extractScript,
+        "--source-dir",
+        srcDir,
+        "--root",
+        pkgDir,
+        "--manifest-out",
+        join(metaDir, "source-manifest.json"),
+        "--markdown-out",
+        join(metaDir, "extracted-sources.md"),
+      ],
+      { stdio: "pipe" },
+    );
+    assert.equal(
+      extRes.status,
+      0,
+      `extract_pursuit_sources.py failed: ${extRes.stderr.toString("utf8")}`,
+    );
+    const manifest = JSON.parse(await readFile(join(metaDir, "source-manifest.json"), "utf8"));
+    assert.equal(manifest.files.length, 2);
+
+    const validReadme = [
+      "# SkandiaMart RFI/RFP Pursuit Package",
+      "",
+      "## 📋 Project Summary",
+      "",
+      "Forensic audit and RFI response package; no numbered delivery step completion is asserted.",
+      "",
+      "## ✅ Workflow Progress",
+      "",
+      "Completed read-only intake and forensic audits.",
+      "",
+      "## 🏛️ Architecture",
+      "",
+      "Single-region multi-AZ `swedencentral` baseline.",
+      "",
+      "## 📄 Generated Artifacts",
+      "",
+      "- [Source Manifest](_meta/source-manifest.json)",
+      "",
+      "## 🔗 Related Resources",
+      "",
+      "- [RFI Clauses](source/skandiamart-rfi-clauses.md)",
+      "",
+    ].join("\n");
+    await writeFile(join(pkgDir, "README.md"), validReadme, "utf8");
+
+    const verPass = spawnSync(pythonCmd, [verifyScript, "--project-dir", pkgDir], {
+      stdio: "pipe",
+    });
+    assert.equal(
+      verPass.status,
+      0,
+      `Expected C4 package layout to pass verify_pursuit_package.py: ${verPass.stdout.toString("utf8")} ${verPass.stderr.toString("utf8")}`,
+    );
+
+    // Negative check 1: wrong README H2 heading must fail verification
+    await writeFile(
+      join(pkgDir, "README.md"),
+      validReadme.replace("## 📋 Project Summary", "## Wrong Heading"),
+      "utf8",
+    );
+    const verBadH2 = spawnSync(pythonCmd, [verifyScript, "--project-dir", pkgDir], {
+      stdio: "pipe",
+    });
+    assert.notEqual(verBadH2.status, 0, "Expected invalid README H2s to fail verifier");
+
+    // Restore valid README, then mutate a hashed source file -> must fail SHA-256 check
+    await writeFile(join(pkgDir, "README.md"), validReadme, "utf8");
+    await writeFile(join(srcDir, "skandiamart-rfi-clauses.md"), "mutated\n", "utf8");
+    const verTampered = spawnSync(pythonCmd, [verifyScript, "--project-dir", pkgDir], {
+      stdio: "pipe",
+    });
+    assert.notEqual(verTampered.status, 0, "Expected mutated source file to fail verifier");
+  } finally {
+    await rm(c4Work, { recursive: true, force: true });
+  }
 });

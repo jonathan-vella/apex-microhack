@@ -1,6 +1,6 @@
 # MedFresh Consumer Adaptation Starter (Challenge 3)
 
-A self-contained, subscription-scope Bicep consumer starter adapted from `jonathan-vella/apex-factory-coe` (`university` archetype) so pods can run `bicep lint`, `bicep build`, and `az deployment sub what-if` on a plain workshop subscription without a pre-vended `rg-spoke` or hub landing zone.
+A self-contained, subscription-scope Bicep consumer starter adapted from `jonathan-vella/apex-factory-coe` (`university` archetype) so participants can run `bicep lint`, `bicep build`, and `az deployment sub what-if` on a dedicated sandbox subscription without a pre-vended `rg-spoke` or hub landing zone.
 
 ## Key Adaptations vs. `apex-factory-coe`
 

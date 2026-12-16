@@ -21,8 +21,7 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 | --------- | ----------------------------------------- |
 | Date      |                                           |
 | Location  |                                           |
-| Team Name |                                           |
-| Your Role | ☐ Developer ☐ Architect ☐ IT Pro ☐ Other: |
+| Your Role | ☐ Developer ☐ Architect ☐ Pre-Sales ☐ Other: |
 
 ---
 
@@ -61,7 +60,7 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 | C2: Design — CoE Reusable Offering (Acme EMEA) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
 | C3: Deliver — CoE Consumer Adapt, Preview & Handover (MedFresh) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
 | C4: Win — RFI/RFP Audit & Compliance Response (SkandiaMart) | ☐1 ☐2 ☐3 ☐4 ☐5 | |
-| C5: Showcase — Executive & Practice Review | ☐1 ☐2 ☐3 ☐4 ☐5 | |
+| C5: Showcase — Practice Readout & Debrief | ☐1 ☐2 ☐3 ☐4 ☐5 | |
 
 ### 5. What did you learn? (Select all that apply)
 

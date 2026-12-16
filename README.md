@@ -12,13 +12,13 @@
 | **[APEX Plugin](https://github.com/jonathan-vella/apex-plugins)** (`apex@apex-plugins`) | Agent Plugins 1.0.0 package with the `APEX` orchestrator, 12 hidden specialists, 41 skills (`/apex-onboard`, `/apex-waf-assess`, `/apex-start`, `/apex-rfi-rfp`), hooks, and bundled MCP servers | Participants (install once via Copilot CLI into any clean workshop repository) |
 | **[APEX Factory CoE](https://github.com/jonathan-vella/apex-factory-coe)** (pinned commit `c603ba22`) | Public CoE Master Repository containing the pre-validated `university` archetype (`agent-output/university/` + `infra/bicep/university/`) | Participants importing immutable CoE provenance in Challenge 3 |
 
-APEX stands for **Agentic Platform Engineering eXperience for Azure**. Built for **Microsoft Partner** delivery, advisory, and pre-sales teams (role-playing **Acme Cloud Practice** across EMEA client engagements), this 1-day **preview-only** MicroHack demonstrates how GitHub Copilot and APEX accelerate time to market, delivery speed, quality, and repeatability while dramatically cutting manual time spent on documentation, diagrams, pricing, and RFP/RFI audits.
+APEX stands for **Agentic Platform Engineering eXperience for Azure**. Built for **individual Microsoft Partner** consultants and architects (role-playing **Acme Cloud Practice** across EMEA client engagements), this 1-day **preview-only** MicroHack demonstrates how GitHub Copilot and APEX accelerate time to market, delivery speed, quality, and repeatability while dramatically cutting manual time spent on documentation, diagrams, pricing, and RFP/RFI audits.
 
 Participants create a clean workshop repository, install `apex@apex-plugins` (locally or via the minimal runtime-only dev container), and run `/apex-onboard`. Participant guidance is published at [microhack.apexops.pro](https://microhack.apexops.pro/). APEX vNext documentation lives at [apexops.pro](https://apexops.pro/).
 
 ## Participant Path
 
-1. Create a clean private repository for your team.
+1. Clone `jonathan-vella/apex-microhack`, then create and clone your own clean private repository (`acme-workshop`) alongside it.
 2. Install the APEX plugin with GitHub Copilot CLI (or use the minimal runtime-only `.devcontainer/`):
 
    ```bash
@@ -26,9 +26,9 @@ Participants create a clean workshop repository, install `apex@apex-plugins` (lo
    copilot plugin install apex@apex-plugins
    ```
 
-3. Run `/apex-health` to verify Node 26, Python 3.15 with FTS5, `apex-mcp`, and `apex-azure-mcp`, then run `/apex-onboard` if your team wants optional governance baselines, git hooks, or CI validation.
+3. Run `/apex-health` to verify Node 26, Python 3.15 with FTS5 + `openpyxl`, `apex-mcp`, and `apex-azure-mcp`, then run `/apex-onboard` during Kickoff Onboarding.
 4. Read [Getting Started](https://microhack.apexops.pro/getting-started/) and complete the [Setup Guide](https://microhack.apexops.pro/getting-started/setup/) before the event.
-5. Read [Workshop Prep](https://microhack.apexops.pro/getting-started/workshop-prep/) for the scenario and team roles.
+5. Read [Workshop Prep](https://microhack.apexops.pro/getting-started/workshop-prep/) for the Acme EMEA multi-client scenario.
 
 ## Maintainer Commands
 
@@ -56,7 +56,7 @@ test/                   # Automated invariant, link, CoE importer, and starter-k
 | [Workshop Docs](https://microhack.apexops.pro/) | Published participant guidance |
 | [Getting Started](https://microhack.apexops.pro/getting-started/) | Orientation page for participants |
 | [Setup Guide](https://microhack.apexops.pro/getting-started/setup/) | Pre-event setup, local and dev container tracks, quota, and cleanup |
-| [Workshop Prep](https://microhack.apexops.pro/getting-started/workshop-prep/) | Scenario, mission, and pod roles |
+| [Workshop Prep](https://microhack.apexops.pro/getting-started/workshop-prep/) | Acme EMEA scenario and guardrails |
 | [Copilot Guide](https://microhack.apexops.pro/guides/copilot-guide/) | `APEX` orchestrator, hidden specialists, slash commands, and MCP servers |
 | [Quick Reference Card](https://microhack.apexops.pro/guides/quick-reference-card/) | Printable one-page cheat sheet |
 | [Troubleshooting](https://microhack.apexops.pro/reference/troubleshooting/) | Common issues and fixes |

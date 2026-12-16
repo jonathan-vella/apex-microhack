@@ -5,29 +5,29 @@ sidebar:
   order: 1
 ---
 
-APEX MicroHack is a one-day **Microsoft Partner** exercise where your **Acme Cloud Practice** pod uses GitHub Copilot and `apex@apex-plugins` to improve time to market, delivery speed, quality, and repeatability — while cutting manual effort on documentation, architecture diagrams, pricing, and RFP/RFI audits.
+APEX MicroHack is a one-day **individual** exercise for **Microsoft Partner** consultants and architects. Working in your own clean private repository as an **Acme Cloud Practice** consultant, you use GitHub Copilot and `apex@apex-plugins` to improve time to market, delivery speed, quality, and repeatability — while cutting manual effort on documentation, architecture diagrams, pricing, and RFP/RFI audits.
 
-Start here if you are preparing for the event or running the workshop on your own. Your hands-on work happens in a clean workshop repository with the [APEX plugin](https://github.com/jonathan-vella/apex-plugins) (`apex@apex-plugins`) installed. This docs repo is the guide for setup, starter assets (`starter-kit/`), scenario context, and challenge navigation.
+Start here if you are preparing for the event or running the workshop on your own. Your hands-on work happens in a clean private repository (`acme-workshop`) alongside a sibling clone of `jonathan-vella/apex-microhack` for starter assets and scripts.
 
 ## What You Will Do
 
-- Install `apex@apex-plugins` locally or open the minimal runtime-only dev container and complete [Kickoff & Onboarding](setup/#kickoff-onboarding) (`/apex-health` + `/apex-onboard`).
+- Clone `jonathan-vella/apex-microhack`, create your clean private `acme-workshop` repository alongside it, install `apex@apex-plugins` (locally or via `.devcontainer/`), and complete [Kickoff Onboarding](setup/#kickoff-onboarding) (`/apex-health` + `/apex-onboard`).
 - Read the **Acme Cloud Practice** EMEA multi-client scenario (**FjordDirect** in Stockholm, **MedFresh** in Madrid & Lisbon, and **SkandiaMart** across Copenhagen, Frankfurt & Dubai).
-- Work through the 5 blocks (**Assess → Design → Deliver → Win → Showcase**) using `APEX` — with **zero live Azure deployments** and **no scoring**.
+- Work individually through the 5 blocks (**Assess → Design → Deliver → Win → Showcase**) using `APEX` — with **zero live Azure deployments** and **no scoring**.
 
 ## What You Need
 
 - GitHub Copilot CLI (`>=1.0.115`) and a Copilot host (VS Code, Copilot CLI, or Copilot App) with an organization-permitted model.
 - The `apex@apex-plugins` plugin installed from `jonathan-vella/apex-plugins`, which bundles `apex-mcp` and read-only `apex-azure-mcp` automatically.
-- Local runtime prerequisites (Node 26, Python 3.15 with SQLite FTS5 and `openpyxl`, Azure CLI, and Bicep) **or** the minimal runtime-only `.devcontainer/` track.
-- Access to a policy-seeded Azure subscription for C3 live governance discovery and `az deployment sub what-if` (or use C3's explicitly labeled offline static + compile-only fallback).
-- A clean private workshop repository for your team.
+- Local runtime prerequisites (Node 26, Python 3.15 with SQLite FTS5 and `openpyxl`, PowerShell 7+ `pwsh`, Azure CLI, and Bicep) **or** the minimal runtime-only `.devcontainer/` track.
+- One **dedicated non-production / sandbox Azure subscription per student** (shared subscriptions are out of scope) for Challenge 3 live governance discovery and `az deployment sub what-if` — **or** use Challenge 3's fully supported offline static + compile-only fallback.
+- A clean private workshop repository (`acme-workshop`) plus a sibling clone of `jonathan-vella/apex-microhack`.
 
 ## Start Here
 
-1. [Setup Guide](setup/) for the pre-event checklist, local and dev container tracks, plugin install, `openpyxl`, and preview RBAC.
-2. [Workshop Prep](workshop-prep/) for the scenario brief, mission, and team roles.
-3. *(Windows beginners, optional)* [Beginner Setup (Windows)](beginner-setup/) for a walkthrough of installing prerequisites, setting up your clean repository, and installing `apex@apex-plugins`.
+1. [Setup Guide](setup/) for the pre-event checklist, sibling repo clone, plugin install, `openpyxl`, and [Azure Policy setup](setup/#azure-policy-setup).
+2. [Workshop Prep](workshop-prep/) for the Acme EMEA multi-client scenario and guardrails.
+3. *(Windows beginners, optional)* [Beginner Setup (Windows)](beginner-setup/) for a walkthrough of installing prerequisites on Windows 11.
 
 :::note
 
@@ -69,5 +69,5 @@ Self-guided learners follow the same flow. Complete [Kickoff & Onboarding](setup
 
 | Task | Where |
 |---|---|
-| Facilitator policy cleanup | [Cleanup](setup/#cleanup) |
+| Remove `microhack-*` Azure Policies | [Cleanup](setup/#cleanup) |
 | Share feedback | [Feedback](../about/feedback/) |

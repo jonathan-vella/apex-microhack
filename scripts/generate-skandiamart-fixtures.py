@@ -21,7 +21,7 @@ from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-OUT_DIR = Path(__file__).resolve().parent
+OUT_DIR = Path(__file__).resolve().parent.parent / "starter-kit" / "skandiamart-rfp"
 
 LONG_FOOTER = (
     "CONFIDENTIAL — SKANDIAMART NORDIC RETAIL AB COMMERCIAL SCHEDULE DRAFT v0.9 — "
@@ -253,9 +253,13 @@ def build_companion_pricing_bundle(target: Path) -> None:
 
 
 def main() -> None:
-    build_draft_workbook(OUT_DIR / "skandiamart-draft-boq.xlsx", include_long_footer=True)
-    build_companion_skus(OUT_DIR / "skandiamart-draft-skus.json")
-    build_companion_pricing_bundle(OUT_DIR / "skandiamart-draft-pricing-bundle.json")
+    source_dir = OUT_DIR / "source"
+    fixtures_dir = OUT_DIR / "fixtures"
+    source_dir.mkdir(parents=True, exist_ok=True)
+    fixtures_dir.mkdir(parents=True, exist_ok=True)
+    build_draft_workbook(source_dir / "skandiamart-draft-boq.xlsx", include_long_footer=True)
+    build_companion_skus(fixtures_dir / "skandiamart-draft-skus.json")
+    build_companion_pricing_bundle(fixtures_dir / "skandiamart-draft-pricing-bundle.json")
     print("Generated SkandiaMart pursuit fixtures in", OUT_DIR)
 
 

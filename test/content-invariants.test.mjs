@@ -54,18 +54,31 @@ test("obsolete manual-only workflow claims are blocked but valid delegation is a
   }
 });
 
-test("zero-scoring and retired FreshConnect guards catch violations", async () => {
+test("zero-scoring, retired brand, individual-student, and mixed-shell fence guards catch violations", async () => {
   const root = await mkdtemp(join(tmpdir(), "apex-microhack-scoring-"));
   try {
     await mkdir(join(root, "site/src/content/docs"), { recursive: true });
     await writeFile(
       join(root, "site/src/content/docs/sample.md"),
-      "See scoring-rubric.md for 20 pts on the leaderboard for FreshConnect.\n",
+      [
+        "See scoring-rubric.md for 20 pts on the leaderboard for FreshConnect.",
+        "Assign roles in your pod and confirm one subscription per team.",
+        "Client operations teams remain supported.",
+        "   ```bash",
+        "   mkdir -p imported",
+        "   Copy-Item -Recurse foo bar",
+        "   ```",
+        "",
+      ].join("\n"),
     );
     const result = await runChecks(root);
     const joined = result.failures.join("\n");
     assert.match(joined, /retired scoring, points, or leaderboard reference/);
     assert.match(joined, /retired FreshConnect \/ Nordic Fresh Foods brand reference/);
+    assert.match(joined, /retired team\/pod setup reference/);
+    assert.match(joined, /mixed Bash and PowerShell commands in a single code fence/);
+    // Ensure "operations teams" on line 3 did NOT trigger the attendee-team guard
+    assert.doesNotMatch(joined, /sample\.md:3:/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -97,13 +110,30 @@ test("C3 Deliver enforces pinned CoE SHA, preview-only, offline fallback, and pl
   assert.match(text, /Do not claim Step 6/i);
 });
 
-test("C4 Win covers companion JSON/bundle audits and two-step xlsx_ast_cache verification", async () => {
+test("C4 Win covers source/ containment layout, PLUGIN_ROOT init, 5 README H2s, and two-step xlsx_ast_cache verification", async () => {
   const text = await readFile(
     new URL("../site/src/content/docs/challenges/challenge-4-win.md", import.meta.url),
     "utf8",
   );
+  assert.match(text, /PLUGIN_ROOT/);
+  assert.match(text, /agent-output\/skandiamart-rfp\/source/);
+  assert.match(text, /--root agent-output\/skandiamart-rfp/);
   assert.match(text, /skandiamart-draft-skus\.json/);
   assert.match(text, /skandiamart-draft-pricing-bundle\.json/);
   assert.match(text, /HeaderFooterLimitError/);
+  assert.match(text, /## 📋 Project Summary/);
+  assert.match(text, /## ✅ Workflow Progress/);
+  assert.match(text, /## 🏛️ Architecture/);
+  assert.match(text, /## 📄 Generated Artifacts/);
+  assert.match(text, /## 🔗 Related Resources/);
   assert.match(text, /verify_pursuit_package\.py/);
+});
+
+test("C5 Showcase uses individual Practice Readout and internal bid review framing", async () => {
+  const text = await readFile(
+    new URL("../site/src/content/docs/challenges/challenge-5-showcase.md", import.meta.url),
+    "utf8",
+  );
+  assert.match(text, /agent-output\/acme-practice-readout\.md/);
+  assert.match(text, /ready for internal bid review, with submission blockers disclosed/);
 });

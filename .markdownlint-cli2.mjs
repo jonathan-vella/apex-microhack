@@ -1,5 +1,5 @@
 export default {
-  globs: ["**/*.md", "#node_modules", "#site/node_modules", "#site/dist"],
+  globs: ["**/*.md", "!.ci-apex-plugins/**", "!node_modules/**", "!site/node_modules/**", "!site/dist/**"],
   gitignore: true,
   config: {
     default: true,

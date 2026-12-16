@@ -47,7 +47,7 @@ defense in Challenge 5:
 
 ## Diagram Choices
 
-- For the Challenge 2-3 workflow, use Mermaid to show bounded owner delegation, independent review, team approvals, and return paths. A workflow arrow does not authorize deployment.
+- For the Challenge 2-3 workflow, use Mermaid to show bounded owner delegation, independent review, human stage approvals, and return paths. A workflow arrow does not authorize deployment.
 - For an optional rendered Azure architecture diagram, `apex-python-diagrams` uses `scripts/dlib.py` and produces a Python source, editable SVG, and PNG. WAF and cost charts use the skill's `scripts/diagram_io.py` helper. These rendered diagrams are distinct from the Mermaid workflow.
 
 ## Understanding Agent Output Templates
@@ -350,7 +350,7 @@ var kvName = 'kv-${take(projectName, 8)}-${environment}-${take(uniqueSuffix, 6)}
 
 **Required Tags:**
 
-`Environment` and `Project` are required in this workshop because `Setup-GovernancePolicies.ps1` deploys live `Deny` policies (`microhack-require-environment-tag` and `microhack-require-project-tag`) on the team subscription. In APEX, live Azure Policy discovered by `governance` (`governance-constraints.json`) always defines the required tag contract; the APEX lowercase 9-tag set is the greenfield fallback when no tag policy applies at any inherited scope.
+`Environment` and `Project` are required in this workshop because `Setup-GovernancePolicies.ps1` deploys live `Deny` policies (`microhack-require-environment-tag` and `microhack-require-project-tag`) on your dedicated sandbox subscription. In APEX, live Azure Policy discovered by `governance` (`governance-constraints.json`) always defines the required tag contract; the APEX lowercase 9-tag set is the greenfield fallback when no tag policy applies at any inherited scope.
 
 ```bicep
 var tags = {
@@ -390,16 +390,16 @@ When designing the Challenge 2 EMEA Multi-Region Active-Passive DR offering (`RT
 4. **Architecture Documentation**: How do you communicate the change?
    - What format best shows before/after architecture?
    - Should you document this as an ADR (Architecture Decision Record)?
-   - What context does your team need to understand _why_ you chose this approach?
+   - What context do client stakeholders and maintainers need to understand _why_ you chose this approach?
 
 **Prompt Engineering for DR:**
 
 ```
-"Update MedFresh architecture for disaster recovery:
+"Design Acme's EMEA multi-region disaster recovery offering:
 - Primary: swedencentral
 - Secondary: germanywestcentral
-- RTO: 4 hours, RPO: 1 hour
-- Budget increased to €700/month
+- RTO: <= 1 hour, RPO: <= 15 minutes
+- Total two-region budget ceiling: ~€700/month
 Recommend services and configuration changes.
 Create ADR documenting decision."
 ```
@@ -416,7 +416,7 @@ it's about identifying what _must_ survive and what recovery time the business c
 
 **The Documentation Question:**
 
-Whether the infrastructure is deployed or remains a plan, will your team understand it tomorrow?
+Whether the infrastructure is deployed or remains a plan, will the client's engineers understand it tomorrow?
 
 **Discovery Questions:**
 
