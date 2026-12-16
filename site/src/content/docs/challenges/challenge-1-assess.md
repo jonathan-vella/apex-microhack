@@ -102,6 +102,6 @@ next:
 ## Watch Out
 
 - Do not forget `action_register: true` in your IaC-only scope request—otherwise the `.xlsx` register is skipped by default.
-- Do not edit `imported/fjorddirect-legacy/main.bicep`; remediations belong in the Action Register, not the read-only assessment input.
+- Do not edit `imported/fjorddirect-legacy/main.bicep`; remediation steps belong in the Action Register, not the read-only assessment input.
 - Never report IaC retail estimates as observed Azure billed spend; missing cost evidence is unknown, not `$0.00`.
 - Standalone assessment is **terminal**—do not advance `fjorddirect-assess` into Governance, IaC planning, CodeGen, or deployment.
