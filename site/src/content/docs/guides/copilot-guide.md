@@ -1,13 +1,13 @@
 ---
 title: Copilot and APEX workflow guide
-description: Use the APEX plugin, slash commands, hidden specialists, rubber-duck reviews, and bundled MCP servers during the workshop
+description: Use the APEX package set, slash commands, hidden specialists, rubber-duck reviews, and plugin-provided MCP capabilities during the workshop
 sidebar:
   order: 1
 ---
 
 ## What APEX adds to Copilot
 
-GitHub Copilot (VS Code, Copilot CLI, or Copilot App) is the interface. The `apex@apex-plugins` plugin adds one visible `APEX` orchestrator, 12 hidden specialist agents, 41 skills, a safety hook (`pretool-guard.mjs`), and two bundled stdio MCP servers (`apex-mcp` and read-only `apex-azure-mcp`).
+GitHub Copilot (VS Code, Copilot CLI, or Copilot App) is the interface. The four APEX `v1.8.0` packages provide 18 original skills total. Core `apex` adds one visible `APEX` orchestrator, 12 hidden specialists (13 agents total), 14 skills, the `pretool-guard.mjs` hook, and local `apex-mcp` with 8 tools. The `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` companions add diagram, pursuit, and operational capabilities.
 
 Select `APEX` in the agent picker and run `/apex-start` (or prompt `APEX` directly). `APEX` dispatches the hidden specialists for bounded tasks, runs adversarial `rubber-duck` reviews, records state through `apex_session` and `apex_review`, and pauses at every human approval gate.
 
@@ -20,7 +20,9 @@ You remain in control:
 
 :::caution
 
-Passing validation or preview does not authorize deployment. `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands in APEX workspaces until Step 6 is `in_progress` and explicit human approval is recorded.
+Passing validation or preview does not authorize deployment. `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands in active APEX workspaces until Step 6 is `in_progress` and explicit human approval is recorded. It is an advisory fence, not an Azure RBAC boundary.
+
+APEX also fences `azd` and upstream generic Azure workflows: use only co-located `infra/{bicep|terraform}/{project}/azure.yaml` with `infra.path: .`; never create repo-root `azure.yaml`, `.azure/plan.md`, or invoke generic `azure-prepare`, `azure-validate`, or `azure-deploy`. Read-only `azd provision --preview` remains allowed before Step 6 for the co-located project.
 
 :::
 
@@ -41,7 +43,7 @@ Work in your clean private workshop repository, either on your local host or ins
 
 | Command | Purpose |
 |---|---|
-| `/apex-health` | Verify plugin manifest, Node 26 LTS, Python 3.15 with FTS5, `apex-mcp`, and `apex-azure-mcp` |
+| `/apex-health` | Verify plugin manifests, Node 26 LTS, Python 3.15 with FTS5, local `apex-mcp`, and mandatory prerequisite plugins |
 | `/apex-onboard` | Add optional governance baselines, git hooks, repo hygiene, or CI IaC validation |
 | `/apex-start` | Start a new APEX delivery workflow (for example `acme-emea-v2`) |
 | `/apex-resume` | Resume a paused or interrupted workflow from persisted session state |
@@ -125,16 +127,17 @@ MedFresh in subscription <subscription-id>, resource group rg-medfresh-dev-swc.
 We approve Step 6 deployment for this exact scope.
 ```
 
-## Bundled MCP servers
+## Plugin and MCP model
 
-`apex@apex-plugins` bundles two stdio MCP servers (`plugins/apex/mcp.json`) that start automatically in your Copilot host:
+Core `apex@apex-plugins` starts one offline stdio MCP server (`plugins/apex/mcp.json`). The two mandatory `awesome-copilot` plugins provide official Microsoft and Azure capabilities:
 
-| Server | Workshop use |
+| Capability | Workshop use |
 |---|---|
 | `apex-mcp` | 8 local tools: `apex_session`, `apex_requirements`, `apex_cost`, `apex_governance`, `apex_iac`, `apex_review`, `apex_catalog`, `apex_health` |
-| `apex-azure-mcp` | Pinned `@azure/mcp@3.0.0` running read-only across 44 Azure namespaces |
+| `microsoft-docs@awesome-copilot` | Official Microsoft Learn search and retrieval for source verification |
+| `azure@awesome-copilot` | Official Azure MCP and service skills for authorized read-only discovery, pricing fallback, and diagnostics |
 
-Run `/apex-health` to confirm both servers start cleanly. Do not add a legacy `.vscode/mcp.json` for APEX in your workshop repository.
+Run `/apex-health` to confirm local `apex-mcp` and both prerequisite plugins are available. Do not add a legacy workspace `.vscode/mcp.json` or `.mcp.json`. `apex-diagrams@apex-plugins` enables 4K Python diagram rendering; if that optional companion is unavailable, core APEX falls back to editable Mermaid.
 
 ## Secrets and sensitive output
 
@@ -159,7 +162,7 @@ Challenge 5 is a workshop presentation stage rather than a numbered APEX workflo
 ## Recovery and blockers
 
 1. Preserve the exact error and current artifacts.
-2. Run `/apex-health` to verify plugin status, Node 26, Python 3.15 FTS5, and both MCP servers.
+2. Run `/apex-health` to verify plugin status, Node 26, Python 3.15 FTS5, local `apex-mcp`, and both mandatory prerequisite capabilities.
 3. Resume the workflow rather than reinitializing or hand-editing `_meta/00-session-state.json`:
 
    ```text
@@ -172,7 +175,7 @@ Challenge 5 is a workshop presentation stage rather than a numbered APEX workflo
 
 | Item | Location |
 |---|---|
-| Installed plugin | `~/.copilot/installed-plugins/` (`apex@apex-plugins`) |
+| Installed plugins | `~/.copilot/installed-plugins/` (two prerequisites plus `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops`) |
 | Workflow artifacts | `agent-output/{project}/` |
 | Session state | `agent-output/{project}/_meta/00-session-state.json` |
 | Bicep projects | `infra/bicep/{project}/` |

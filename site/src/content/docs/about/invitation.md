@@ -24,7 +24,7 @@ the Acme Cloud Practice EMEA partner scenario (**FjordDirect**, **MedFresh**, an
 ## What to Bring
 
 - A laptop running local prerequisites (Node 26, Python 3.15 with FTS5 + `openpyxl`, PowerShell 7+ `pwsh`, Azure CLI, Bicep, GitHub Copilot CLI) **or** VS Code + Docker for the minimal runtime-only Dev Container track.
-- GitHub Copilot access with the [APEX plugin](https://github.com/jonathan-vella/apex-plugins) (`apex@apex-plugins`) installed via Copilot CLI and verified with `/apex-health`.
+- GitHub Copilot access with `microsoft-docs@awesome-copilot`, `azure@awesome-copilot`, and all four [APEX `v1.8.0` packages](https://github.com/jonathan-vella/apex-plugins) installed via Copilot CLI and verified with `/apex-health`.
 - One **dedicated non-production / sandbox Azure subscription** per participant (shared subscriptions are not supported; an offline static fallback is available for Challenge 3).
 - Your own clean private workshop repository (`acme-workshop`) alongside a clone of `jonathan-vella/apex-microhack`.
 

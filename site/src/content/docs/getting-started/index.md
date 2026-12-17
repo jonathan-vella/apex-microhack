@@ -5,20 +5,20 @@ sidebar:
   order: 1
 ---
 
-APEX MicroHack is a one-day **individual** exercise for **Microsoft Partner** consultants and architects. Working in your own clean private repository as an **Acme Cloud Practice** consultant, you use GitHub Copilot and `apex@apex-plugins` to improve time to market, delivery speed, quality, and repeatability — while cutting manual effort on documentation, architecture diagrams, pricing, and RFP/RFI audits.
+APEX MicroHack is a one-day **individual** exercise for **Microsoft Partner** consultants and architects. Working in your own clean private repository as an **Acme Cloud Practice** consultant, you use GitHub Copilot and the APEX package set to improve time to market, delivery speed, quality, and repeatability — while cutting manual effort on documentation, architecture diagrams, pricing, and RFP/RFI audits.
 
 Start here if you are preparing for the event or running the workshop on your own. Your hands-on work happens in a clean private repository (`acme-workshop`) alongside a sibling clone of `jonathan-vella/apex-microhack` for starter assets and scripts.
 
 ## What You Will Do
 
-- Clone `jonathan-vella/apex-microhack`, create your clean private `acme-workshop` repository alongside it, install `apex@apex-plugins` (locally or via `.devcontainer/`), and complete [Kickoff Onboarding](setup/#kickoff-onboarding) (`/apex-health` + `/apex-onboard`).
+- Clone `jonathan-vella/apex-microhack`, create your clean private `acme-workshop` repository alongside it, install the two mandatory prerequisites and all four APEX packages (locally or via `.devcontainer/`), and complete [Kickoff Onboarding](setup/#kickoff-onboarding) (`/apex-health` + `/apex-onboard`).
 - Read the **Acme Cloud Practice** EMEA multi-client scenario (**FjordDirect** in Stockholm, **MedFresh** in Madrid & Lisbon, and **SkandiaMart** across Copenhagen, Frankfurt & Dubai).
 - Work individually through the 5 blocks (**Assess → Design → Deliver → Win → Showcase**) using `APEX` — with **zero live Azure deployments** and **no scoring**.
 
 ## What You Need
 
 - GitHub Copilot CLI (`>=1.0.115`) and a Copilot host (VS Code, Copilot CLI, or Copilot App) with an organization-permitted model.
-- The `apex@apex-plugins` plugin installed from `jonathan-vella/apex-plugins`, which bundles `apex-mcp` and read-only `apex-azure-mcp` automatically.
+- `microsoft-docs@awesome-copilot` and `azure@awesome-copilot`, plus `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` from `jonathan-vella/apex-plugins`. Core `apex` bundles local `apex-mcp`; the official prerequisite plugins provide Microsoft Learn and live Azure capabilities.
 - Local runtime prerequisites (Node 26, Python 3.15 with SQLite FTS5 and `openpyxl`, PowerShell 7+ `pwsh`, Azure CLI, and Bicep) **or** the minimal runtime-only `.devcontainer/` track.
 - One **dedicated non-production / sandbox Azure subscription per student** (shared subscriptions are out of scope) for Challenge 3 live governance discovery and `az deployment sub what-if` — **or** use Challenge 3's fully supported offline static + compile-only fallback.
 - A clean private workshop repository (`acme-workshop`) plus a sibling clone of `jonathan-vella/apex-microhack`.

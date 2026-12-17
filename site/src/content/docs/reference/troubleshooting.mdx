@@ -116,7 +116,7 @@ Use this page to diagnose setup, plugin health, Azure deployment, validation, an
 
 1. Confirm Docker Desktop is running with at least 4 GB of RAM allocated and outbound access to `mcr.microsoft.com`, `ghcr.io`, `github.com`, `registry.npmjs.org`, and `pypi.org`.
 2. Verify `.devcontainer/devcontainer.json`, `.devcontainer/Dockerfile`, and `.devcontainer/post-create.sh` match the minimal runtime-only track from `jonathan-vella/apex-microhack`. See [Setup Guide: Dev Container Track](../../getting-started/setup/#dev-container-track).
-3. Run `Dev Containers: Rebuild Container` and inspect `postCreateCommand` output to confirm `@github/copilot` and `apex@apex-plugins` installed cleanly.
+3. Run `Dev Containers: Rebuild Container` and inspect `postCreateCommand` output to confirm `@github/copilot`, both mandatory prerequisites, and all four APEX packages installed cleanly.
 4. If corporate proxies block container builds, switch to the local host track or ask your facilitator. Do not disable TLS checks.
 
 ### Extensions not loading
@@ -198,7 +198,7 @@ param location string = resourceGroup().location
 
 **Fixes**:
 
-1. Confirm `apex@apex-plugins` is installed via Copilot CLI:
+1. Confirm the required plugin set is installed via Copilot CLI:
 
    ```bash
    copilot plugin list
@@ -207,8 +207,13 @@ param location string = resourceGroup().location
 2. If missing, install it:
 
    ```bash
+   copilot plugin install microsoft-docs@awesome-copilot
+   copilot plugin install azure@awesome-copilot
    copilot plugin marketplace add jonathan-vella/apex-plugins
    copilot plugin install apex@apex-plugins
+   copilot plugin install apex-diagrams@apex-plugins
+   copilot plugin install apex-rfi-rfp@apex-plugins
+   copilot plugin install apex-ops@apex-plugins
    ```
 
 3. Do not install a second copy inside VS Code; duplicate installs cause conflicting agent registrations.
@@ -233,20 +238,20 @@ param location string = resourceGroup().location
 
 **Fixes**:
 
-1. Run `/apex-health` to verify Node 26, Python 3.15 with FTS5, `apex-mcp`, and `apex-azure-mcp`.
+1. Run `/apex-health` to verify Node 26, Python 3.15 with FTS5, local `apex-mcp`, and both mandatory prerequisite plugins.
 2. Confirm your organization permits the selected model and subagent tools in your Copilot host. See [Setup Steps](../../getting-started/setup/#setup-steps).
 3. If a review fails or returns a recording error, preserve the exact error and retry within the workflow. Do not fabricate findings, self-review, or hand-edit `_meta/00-session-state.json`.
 4. If the host or model policy blocks subagents, escalate to the facilitator.
 
-### MCP servers not working
+### MCP capabilities not working
 
-**Symptoms**: `apex-mcp` or `apex-azure-mcp` fails to start or returns errors.
+**Symptoms**: `apex-mcp`, Microsoft Learn, or Azure capabilities are unavailable or return errors.
 
 **Fixes**:
 
 1. Run `/apex-health` and read the exact runtime or MCP error.
 2. Confirm Node.js is `26 LTS` (`>=26.13.1`) and Python is `>=3.15` with SQLite FTS5 (`python3 -c "import sqlite3; c = sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE t USING fts5(x)')"`).
-3. For `apex-azure-mcp`, confirm Azure CLI sign-in (`az account show`) and subscription context when running live Azure checks.
+3. Confirm `microsoft-docs@awesome-copilot` and `azure@awesome-copilot` are installed and enabled. For live Azure checks, also confirm Azure CLI sign-in (`az account show`) and subscription context.
 4. Confirm you do not have conflicting legacy APEX entries in `.vscode/mcp.json` or `.mcp.json`.
 5. Reload VS Code (`Developer: Reload Window`) or restart Copilot CLI.
 

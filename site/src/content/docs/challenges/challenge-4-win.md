@@ -37,7 +37,7 @@ next:
    **macOS / Linux / Dev Container (Bash):**
 
    ```bash
-   PLUGIN_ROOT="${PLUGIN_ROOT:-$HOME/.copilot/installed-plugins/apex-plugins/apex}"
+   PLUGIN_ROOT="${PLUGIN_ROOT:-$HOME/.copilot/installed-plugins/apex-plugins/apex-rfi-rfp}"
    test -f "$PLUGIN_ROOT/skills/apex-rfi-rfp/scripts/verify_pursuit_package.py" && echo "Plugin scripts verified"
 
    mkdir -p agent-output/skandiamart-rfp/_meta
@@ -54,7 +54,7 @@ next:
    **Windows (`pwsh` 7+ — uses `python`, not the `python3` Store alias):**
 
    ```powershell
-   $PLUGIN_ROOT = Join-Path $HOME ".copilot\installed-plugins\apex-plugins\apex"
+   $PLUGIN_ROOT = Join-Path $HOME ".copilot\installed-plugins\apex-plugins\apex-rfi-rfp"
    Test-Path "$PLUGIN_ROOT\skills\apex-rfi-rfp\scripts\verify_pursuit_package.py"
 
    New-Item -ItemType Directory -Force agent-output\skandiamart-rfp\_meta | Out-Null

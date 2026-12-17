@@ -9,7 +9,7 @@
 | Duration | 1 day (09:00–17:00) · **330 min** across 5 blocks (Assess → Design → Deliver → Win → Showcase) |
 | Participant Model | **Individual students** (each in their own clean private repo `acme-workshop` + sibling `apex-microhack` clone; no teams) |
 | Subscription Rule | **One dedicated non-production / sandbox Azure subscription per student** (shared subscriptions out of scope; offline static fallback available in C3) |
-| Format | Microsoft Partner-centric (EMEA multi-client day), preview-only (**zero live Azure deployments**), Bicep-only, **no scoring**, `apex@apex-plugins` |
+| Format | Microsoft Partner-centric (EMEA multi-client day), preview-only (**zero live Azure deployments**), Bicep-only, **no scoring**, two mandatory official prerequisites + four APEX `v1.8.0` packages |
 | CoE Master Repo | `jonathan-vella/apex-factory-coe` pinned at commit `c603ba22ad674485b7279a1d369386d1f056ea38` |
 | North-Star Outcome | Attendees leave convinced GitHub Copilot + APEX dramatically improves time to market, delivery speed, quality, and repeatability while cutting manual time on docs, diagrams, pricing, and RFP/RFI audits |
 
@@ -17,7 +17,7 @@
 
 ## Pre-Event Readiness Checklist (T-1 to T-2 Days)
 
-- [ ] **Plugin & runtime verified**: `apex@apex-plugins`, Node 26 LTS, Python 3.15 + SQLite FTS5 + `openpyxl`, PowerShell 7+ (`pwsh`), Azure CLI (`az`), and Bicep CLI (`bicep`) pass `/apex-health`.
+- [ ] **Plugins & runtime verified**: `microsoft-docs@awesome-copilot`, `azure@awesome-copilot`, `apex@apex-plugins`, `apex-diagrams@apex-plugins`, `apex-rfi-rfp@apex-plugins`, and `apex-ops@apex-plugins`; Node 26 LTS, Python 3.15 + SQLite FTS5 + `openpyxl`, PowerShell 7+ (`pwsh`), Azure CLI (`az`), and Bicep CLI (`bicep`) pass `/apex-health`.
 - [ ] **Dev Container smoke-tested**: `.devcontainer/` builds cleanly and `python3 -c "import openpyxl, sqlite3"` plus `pwsh --version` succeed.
 - [ ] **Starter assets verified**: `npm test` passes (invariants, internal links, CoE importer, governance scripts, starter Bicep build/lint/params, two-step Excel AST & SKU/bundle/verify pursuit audits).
 - [ ] **Dedicated per-student sandbox subscriptions & policies ready**: Confirm shared subscriptions are not used. From `apex-microhack/scripts` (outside student workspaces), ensure `Setup-GovernancePolicies.ps1` has been run at least 30 minutes before C3 on each student's dedicated sandbox subscription (by the facilitator for organizer-vended subscriptions, or by the student for BYO subscriptions) and `Get-GovernanceStatus.ps1 -MicrohackOnly` lists all 8 `Assigned` policies.

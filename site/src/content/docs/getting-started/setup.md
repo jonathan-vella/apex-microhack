@@ -1,6 +1,6 @@
 ---
 title: Setup Guide
-description: Pre-event readiness guide for individual students — APEX plugin setup, local and dev container tracks, dedicated sandbox Azure Policy setup, and cleanup
+description: Pre-event readiness guide for individual students — APEX v1.8.0 package setup, local and dev container tracks, dedicated sandbox Azure Policy setup, and cleanup
 sidebar:
   order: 2
 ---
@@ -33,8 +33,8 @@ Run this gate before the event starts.
 
 | # | Check | How to verify | Why it blocks |
 |---|---|---|---|
-| 1 | **Plugin installed** | `copilot plugin list` shows `apex@apex-plugins` | Required for `APEX`, hidden specialists, skills, and bundled MCP servers |
-| 2 | **Runtime health passes** | `/apex-health` passes for Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp`, plus `openpyxl` installed | Broken runtimes, missing `openpyxl`, or MCP errors stop workflow stages |
+| 1 | **Plugins installed** | `copilot plugin list` shows the two mandatory prerequisites and all four APEX packages | Required for `APEX`, hidden specialists, skills, and MCP capabilities |
+| 2 | **Runtime health passes** | `/apex-health` passes for Node 26, Python 3.15 FTS5, local `apex-mcp`, the prerequisite plugins, and `openpyxl` | Broken runtimes, missing prerequisites, or MCP errors stop workflow stages |
 | 3 | **`APEX` agent & model access** | `APEX` appears in the agent picker and your organization permits the selected model and subagent tools | A blocked agent or model stops delegation and `rubber-duck` reviews |
 | 4 | **Two sibling repositories ready** | Clean private `acme-workshop` repo **plus** sibling `apex-microhack` clone (`starter-kit/` and `scripts/import-coe-archetype.mjs` present) | All challenges copy seeded inputs or run the CoE importer from `apex-microhack` |
 
@@ -54,24 +54,27 @@ If you want to run **live** Azure Policy discovery and `az deployment sub what-i
 ### GitHub Copilot access and model policy
 
 1. Sign in to GitHub in your chosen host (VS Code, GitHub Copilot CLI, or GitHub Copilot App).
-2. Install `apex@apex-plugins` once through GitHub Copilot CLI (`>=1.0.115`). VS Code and Copilot App read `~/.copilot/installed-plugins/` automatically — do not install a duplicate copy inside VS Code.
+2. Install `microsoft-docs@awesome-copilot`, `azure@awesome-copilot`, and all four APEX `v1.8.0` packages once through GitHub Copilot CLI (`>=1.0.115`). VS Code and Copilot App read `~/.copilot/installed-plugins/` automatically — do not install a duplicate copy inside VS Code.
 3. Open your clean `acme-workshop` repository and confirm `APEX` appears in the agent picker. See [GitHub Copilot plan entitlements](https://docs.github.com/en/copilot/get-started/plans) if you need to check model policy.
 
-### Bundled MCP servers
+### MCP capability providers
 
-`apex@apex-plugins` bundles two stdio MCP servers (`plugins/apex/mcp.json`) automatically — do not add a workspace `.vscode/mcp.json` or `.mcp.json` for APEX:
+The core `apex@apex-plugins` package registers one local stdio MCP server. The mandatory official plugins provide Microsoft Learn and live Azure capabilities:
 
-| MCP server | Purpose |
+| Provider | Purpose |
 |---|---|
-| `apex-mcp` | Local offline stdio server (8 tools: session recall, `apex_cost`, governance, IaC checks, reviews, catalog, health) |
-| `apex-azure-mcp` | Pinned `@azure/mcp@3.0.0` running read-only across 44 Azure namespaces |
+| `apex-mcp` | Local offline stdio server with 8 tools: session recall, `apex_cost`, governance, IaC checks, reviews, catalog, and health |
+| `microsoft-docs@awesome-copilot` | Official Microsoft Learn documentation search and retrieval |
+| `azure@awesome-copilot` | Official live Azure MCP capabilities and service skills; APEX keeps them within read-only or explicitly approved workflow boundaries |
+
+Do not add a workspace `.vscode/mcp.json` or `.mcp.json` for these capabilities. `apex-diagrams@apex-plugins` supplies 4K Python rendering; when it is unavailable, core `apex` uses its editable Mermaid fallback.
 
 ### Choose your environment track
 
 | Track | Best for | What it installs |
 |---|---|---|
-| **Local host** | Machines where you can install Node 26, Python 3.15 + `openpyxl`, `pwsh` 7+, and Azure/Bicep CLIs natively (Windows, WSL2, Linux, Apple Silicon macOS) | Host runtimes + `apex@apex-plugins` in `~/.copilot/installed-plugins/` |
-| **Minimal Dev Container** | Locked-down corporate laptops or Intel Macs | Runtime-only container (Node 26, Python 3.15 FTS5 + `openpyxl`, `pwsh` 7+, `az`, `bicep`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`) |
+| **Local host** | Machines where you can install Node 26, Python 3.15 + `openpyxl`, `pwsh` 7+, and Azure/Bicep CLIs natively (Windows, WSL2, Linux, Apple Silicon macOS) | Host runtimes, two mandatory prerequisite plugins, and all four APEX packages in `~/.copilot/installed-plugins/` |
+| **Minimal Dev Container** | Locked-down corporate laptops or Intel Macs | Runtime-only container (Node 26, Python 3.15 FTS5 + `openpyxl`, `pwsh` 7+, `az`, `bicep`, `@github/copilot`, and `postCreateCommand` installing all six plugins) |
 
 <details>
 <summary>Local host runtime prerequisites</summary>
@@ -79,7 +82,7 @@ If you want to run **live** Azure Policy discovery and `az deployment sub what-i
 | Tool | Required version | Purpose |
 |---|---|---|
 | GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions |
-| Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, `apex-azure-mcp`, `import-coe-archetype.mjs`, and `pretool-guard.mjs` |
+| Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, imported scripts, and `pretool-guard.mjs` |
 | Python | `>=3.15.0` with SQLite FTS5 + `openpyxl` | Recall index, 4K diagrams, and `/apex-rfi-rfp` workbook auditors (`pip install openpyxl`) |
 | PowerShell (`pwsh`) | `>=7.2` | Runs `scripts/*Governance*.ps1` policy lifecycle scripts (Windows PowerShell 5.1 is not supported) |
 | Azure CLI (`az`) | `>=2.55.0` | Optional live Azure Policy discovery and `az deployment sub what-if` previews |
@@ -120,7 +123,7 @@ Shared subscriptions are **out of scope**. Every student running live Challenge 
 - **Who runs it and when?**
   - **BYO sandbox subscription:** **You** run `Setup-GovernancePolicies.ps1` during Setup or Kickoff (**at least 30 minutes before Challenge 3**, as ARM policy propagation takes 5–15 minutes; requires `Owner` or `Resource Policy Contributor`), and run `Remove-GovernancePolicies.ps1` at Wrap-up.
   - **Organizer-vended individual subscriptions:** Either your facilitator pre-runs `Setup-GovernancePolicies.ps1` on each student's dedicated subscription 30+ minutes before Challenge 3 (and removes them at Wrap-up), or you run it yourself if granted `Owner` / `Resource Policy Contributor`.
-- **How to run it safely (outside your APEX workspace):** Run the PowerShell 7 (`pwsh`) scripts **manually in a terminal `cd`'d into your sibling `apex-microhack/scripts` clone** (never inside `acme-workshop`, and never open APEX Step 6 just to seed policies — `pretool-guard.mjs` is an advisory agent-tool guard that blocks direct mutating `az`/`azd`/`terraform` command strings in active APEX sessions, not an Azure RBAC firewall):
+- **How to run it safely (outside your APEX workspace):** Run the PowerShell 7 (`pwsh`) scripts **manually in a terminal `cd`'d into your sibling `apex-microhack/scripts` clone** (never inside `acme-workshop`, and never open APEX Step 6 just to seed policies). The APEX pre-tool fence is advisory, not an Azure RBAC firewall: it blocks direct mutating `az`/`azd`/`terraform` calls and repo-root `azure.yaml` or `.azure/plan.md` writes in active APEX sessions, while APEX contracts keep `azd` manifests co-located at `infra/{bicep|terraform}/{project}/azure.yaml` (`infra.path: .`) and allow read-only `azd provision --preview` before Step 6:
 
 **macOS / Linux / Dev Container (Bash + `pwsh`):**
 
@@ -187,19 +190,56 @@ Skip if using the [Dev Container track](#dev-container-track). Run in a terminal
 
 ```bash
 python3 -m pip install openpyxl
+copilot plugin install microsoft-docs@awesome-copilot
+copilot plugin install azure@awesome-copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
+copilot plugin install apex-diagrams@apex-plugins
+copilot plugin install apex-rfi-rfp@apex-plugins
+copilot plugin install apex-ops@apex-plugins
 ```
 
 **Windows (`pwsh` 7+):**
 
 ```powershell
 python -m pip install openpyxl
+copilot plugin install microsoft-docs@awesome-copilot
+copilot plugin install azure@awesome-copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
+copilot plugin install apex-diagrams@apex-plugins
+copilot plugin install apex-rfi-rfp@apex-plugins
+copilot plugin install apex-ops@apex-plugins
 ```
 
 Reload VS Code or Copilot App after installing so `~/.copilot/installed-plugins/` is loaded.
+
+</details>
+
+<details>
+<summary>Optional: pin the APEX v1.8.0 marketplace in `.github/copilot/settings.json`</summary>
+
+For repositories that require immutable plugin resolution, use the peeled `v1.8.0` commit and boolean plugin entries:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "apex-plugins": {
+      "source": "github",
+      "repo": "jonathan-vella/apex-plugins",
+      "ref": "1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3"
+    }
+  },
+  "enabledPlugins": {
+    "microsoft-docs@awesome-copilot": true,
+    "azure@awesome-copilot": true,
+    "apex@apex-plugins": true,
+    "apex-diagrams@apex-plugins": true,
+    "apex-rfi-rfp@apex-plugins": true,
+    "apex-ops@apex-plugins": true
+  }
+}
+```
 
 </details>
 
@@ -210,7 +250,7 @@ Reload VS Code or Copilot App after installing so `~/.copilot/installed-plugins/
 
 1. Copy `.devcontainer/` from your sibling `apex-microhack` clone into `acme-workshop`.
 2. Open `acme-workshop` in VS Code, press `F1`, and run **Dev Containers: Reopen in Container**.
-3. Wait for `postCreateCommand` (`openpyxl`, `@github/copilot`, and `apex@apex-plugins`) to complete, then verify:
+3. Wait for `postCreateCommand` (`openpyxl`, `@github/copilot`, both prerequisite plugins, and all four APEX packages) to complete, then verify:
 
 ```bash
 node --version && python3 -c "import openpyxl, sqlite3; print('OK')" && pwsh --version && az version && bicep --version && copilot --version
@@ -227,7 +267,7 @@ test -f ../apex-microhack/scripts/import-coe-archetype.mjs && echo "Sibling apex
 
 Complete this 15-minute procedure pre-event (recommended) or during the **09:00–09:45 Kickoff** inside `acme-workshop` (**do not run `/apex-start` yet** — you start projects inside Challenges 1–4):
 
-1. **Verify runtime health:** Open `acme-workshop`, select `APEX`, and run `/apex-health` to confirm Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp` are green.
+1. **Verify runtime health:** Open `acme-workshop`, select `APEX`, and run `/apex-health` to confirm Node 26, Python 3.15 FTS5, local `apex-mcp`, and the mandatory `awesome-copilot` prerequisite plugins are green.
 2. **Onboard your repository:** Run `/apex-onboard`, select `repo-hygiene`, `git-hooks`, `copilot-hooks`, and `ci-iac-validation` (inspect—do not execute—the optional `governance-baseline` Entra OIDC bootstrap script), review `--dry-run`, confirm apply, and commit the onboarding files.
 3. **Isolate private policy scratch:** Confirm `.gitignore` includes `agent-output/**/tmp/` so Challenge 3 live subscription policy discovery never leaks into Git.
 4. **Record your manual-effort baseline:** Jot down 4 quick numbers in a scratch note — how many hours it normally takes you manually to deliver (a) a 5-pillar WAF review + `.xlsx` register, (b) a priced multi-region architecture + 4K diagram + ADR, (c) an adapted Bicep landing-zone preview + operations runbook, and (d) a forensic RFP workbook audit + 12-clause compliance matrix. You will compare these against your actual workshop times in **Challenge 5**.
@@ -238,7 +278,7 @@ Complete this 15-minute procedure pre-event (recommended) or during the **09:00�
 
 - [ ] Clean private `acme-workshop` repository cloned alongside `apex-microhack` (`starter-kit/` and `scripts/import-coe-archetype.mjs` verified).
 - [ ] Local host runtimes (`node`, `python`/`python3` + `openpyxl`, `pwsh` 7+, `az`, `bicep`) or `.devcontainer/` working.
-- [ ] `apex@apex-plugins` installed once via Copilot CLI; `/apex-health` passes; `APEX` agent visible in picker.
+- [ ] `microsoft-docs@awesome-copilot`, `azure@awesome-copilot`, and all four APEX packages installed once via Copilot CLI; `/apex-health` passes; `APEX` agent visible in picker.
 - [ ] Completed [Kickoff Onboarding](#kickoff-onboarding) (`/apex-onboard` applied; `agent-output/**/tmp/` in `.gitignore`).
 - [ ] Dedicated individual sandbox subscription signed in with 8 `microhack-*` policies `Assigned` (**or** confirmed using Challenge 3's offline static route).
 

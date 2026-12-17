@@ -39,7 +39,7 @@ sidebar:
 
 | Slash command | Purpose | Block |
 | --- | --- | --- |
-| `/apex-health` | Verify plugin, Node 26, Python 3.15 FTS5, `apex-mcp`, and `apex-azure-mcp` | Kickoff |
+| `/apex-health` | Verify plugins, Node 26, Python 3.15 FTS5, local `apex-mcp`, and prerequisite capabilities | Kickoff |
 | `/apex-onboard` | Configure `.apex/defaults.json`, `lefthook.yml`, advisory hooks, and PR CI validation | Kickoff |
 | `/apex-waf-assess` | Standalone 5-pillar WAF assessment (`source=iac`, `action_register: true`, `visual_charts: true`) | C1 |
 | `/apex-start` / `/apex-resume` | Start or resume gated delivery Steps 1–3 (`requirements`, `architect` + `apex_cost`, `design`) | C2 |
@@ -50,6 +50,18 @@ sidebar:
 ---
 
 ## Essential CLI Commands
+
+Install the two mandatory prerequisites and all four APEX `v1.8.0` packages:
+
+```bash
+copilot plugin install microsoft-docs@awesome-copilot
+copilot plugin install azure@awesome-copilot
+copilot plugin marketplace add jonathan-vella/apex-plugins
+copilot plugin install apex@apex-plugins
+copilot plugin install apex-diagrams@apex-plugins
+copilot plugin install apex-rfi-rfp@apex-plugins
+copilot plugin install apex-ops@apex-plugins
+```
 
 **macOS / Linux / Dev Container (Bash):**
 

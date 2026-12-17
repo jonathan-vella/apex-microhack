@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: jonathan-vella/apex-plugins
-          ref: d041b7d51bc559de7f7820ba483921261a3d6203
+          ref: 1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3
           path: .ci-apex-plugins
 
       - name: Setup Node
@@ -60,7 +60,7 @@ jobs:
 
       - name: Run repository tests
         env:
-          APEX_PLUGIN_ROOT: ${{ github.workspace }}/.ci-apex-plugins/plugins/apex
+          APEX_PLUGIN_ROOT: ${{ github.workspace }}/.ci-apex-plugins/plugins/apex-rfi-rfp
         run: npm test
 
       - name: Clean up temporary plugin checkout
