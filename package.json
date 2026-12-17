@@ -18,6 +18,7 @@
     "prettier-plugin-astro": "^1.1.2"
   },
   "overrides": {
+    "katex": "^0.18.2",
     "smol-toml": "^1.9.1"
   }
 }
