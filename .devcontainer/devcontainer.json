@@ -1,5 +1,5 @@
 {
-  "name": "APEX vNext Runtime",
+  "name": "APEX Runtime",
   "build": {
     "dockerfile": "Dockerfile"
   },

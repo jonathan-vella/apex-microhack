@@ -88,7 +88,7 @@ Checkbox items (☐) are for pen-and-paper or digital-form use.
 | ---------------------------------------------------- | -------------- | ------- |
 | Dev Container                                        | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 | GitHub Copilot                                       | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
-| APEX Plugin (`APEX` + hidden specialists)            | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
+| APEX package set (`APEX` + hidden specialists)       | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 | Deterministic pricing (`apex_cost`)                  | ☐1 ☐2 ☐3 ☐4 ☐5 |         |
 
 ### 8. Did you encounter any technical issues?

@@ -24,5 +24,5 @@ A curated collection of guides to help you prepare for the key tools used in thi
 |---|---|
 | Quickstart for GitHub Copilot | [Read on GitHub Docs](https://docs.github.com/en/copilot/get-started/quickstart) |
 | Tips for building with GitHub Copilot | [View tutorials](https://github.com/features/copilot/tutorials) |
-| APEX vNext Quickstart | [Read on apexops.pro](https://apexops.pro/docs/start-here/quickstart/) |
+| APEX Quickstart | [Read on apexops.pro](https://apexops.pro/docs/start-here/quickstart/) |
 | APEX Seven-Step Delivery Workflow | [Read on apexops.pro](https://apexops.pro/docs/workflows/delivery/) |

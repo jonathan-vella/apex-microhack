@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: APEX Plugin repository
     url: https://github.com/jonathan-vella/apex-plugins/issues
-    about: Issues with APEX agents, skills, hooks, or bundled MCP servers belong in the plugin repo.
+    about: Issues with APEX agents, skills, hooks, or plugin MCP capabilities belong in the plugin repo.

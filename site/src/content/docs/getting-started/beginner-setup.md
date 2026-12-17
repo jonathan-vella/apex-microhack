@@ -1,13 +1,13 @@
 ---
 title: Beginner Setup (Windows)
-description: Step-by-step Windows guide to create a clean workshop repository, install the APEX plugin, and open it in VS Code
+description: Step-by-step Windows guide to create a clean workshop repository, install the APEX package set, and open it in VS Code
 sidebar:
   order: 3
 ---
 
 <!-- markdownlint-disable MD033 -->
 
-This page walks you through setting up a Windows 11 laptop from scratch for APEX vNext. If you already have Git, Node 26, Python 3.15, Azure CLI, and VS Code working, skip straight to the [Setup Guide](../setup/).
+This page walks you through setting up a Windows 11 laptop from scratch for APEX. If you already have Git, Node 26, Python 3.15, Azure CLI, and VS Code working, skip straight to the [Setup Guide](../setup/).
 
 :::note
 
@@ -40,7 +40,7 @@ Or install the tools manually for your chosen track:
 |---|---|---|
 | **Visual Studio Code** | [Download VS Code](https://code.visualstudio.com/) | Install `github.copilot-chat` (and `ms-vscode-remote.remote-containers` for the Dev Container track) |
 | **Git** | [Download Git](https://git-scm.com/) | Or use [GitHub Desktop](https://desktop.github.com/) |
-| **Node.js 26 LTS** | [Download Node.js](https://nodejs.org/) | Requires `>=26.13.1` locally for `apex-mcp` and `apex-azure-mcp` (preinstalled in Dev Container) |
+| **Node.js 26 LTS** | [Download Node.js](https://nodejs.org/) | Requires `>=26.13.1` locally for `apex-mcp` and `pretool-guard.mjs` (preinstalled in Dev Container) |
 | **Python 3.15+ & `openpyxl`** | [Download Python](https://www.python.org/) (`python -m pip install openpyxl`) | Requires `>=3.15.0` with SQLite FTS5 + `openpyxl` (preinstalled in Dev Container) |
 | **PowerShell 7+ (`pwsh`)** | `winget install Microsoft.PowerShell` | Required to run `scripts/*Governance*.ps1` (preinstalled in Dev Container) |
 | **GitHub Copilot CLI** | `winget install GitHub.Copilot` (or `npm install -g @github/copilot`) | Requires `>=1.0.115` (preinstalled in Dev Container) |
@@ -92,16 +92,21 @@ Always work inside your own clean `acme-workshop` repository. Keep `C:\repos\ape
 
 ---
 
-## Step 4: Install the APEX plugin
+## Step 4: Install the required plugins
 
 On the **Local host** track, run:
 
 ```bash
+copilot plugin install microsoft-docs@awesome-copilot
+copilot plugin install azure@awesome-copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
 copilot plugin install apex@apex-plugins
+copilot plugin install apex-diagrams@apex-plugins
+copilot plugin install apex-rfi-rfp@apex-plugins
+copilot plugin install apex-ops@apex-plugins
 ```
 
-On the **Minimal Dev Container** track, copy `.devcontainer/` from `jonathan-vella/apex-microhack` into your cloned repository folder, open the repository in VS Code, and run **Dev Containers: Reopen in Container** (`F1`). Its `postCreateCommand` installs `@github/copilot` and `apex@apex-plugins` automatically.
+On the **Minimal Dev Container** track, copy `.devcontainer/` from `jonathan-vella/apex-microhack` into your cloned repository folder, open the repository in VS Code, and run **Dev Containers: Reopen in Container** (`F1`). Its `postCreateCommand` installs `@github/copilot`, both mandatory prerequisites, and all four APEX packages automatically.
 
 ---
 

@@ -35,7 +35,7 @@ function resolveApexPluginScripts() {
       ".copilot",
       "installed-plugins",
       "apex-plugins",
-      "apex",
+      "apex-rfi-rfp",
       "skills",
       "apex-rfi-rfp",
       "scripts",
@@ -140,10 +140,10 @@ print(json.dumps({'footer_len': len(ws.oddFooter.center.text or ''), 'rows': ws.
   const bundleDoc = JSON.parse(await readFile(bundlePath, "utf8"));
   assert.ok(bundleDoc.items.some((i) => i.type === "DevTestConsumption"));
 
-  // If installed APEX plugin scripts are available, run full two-step xlsx_ast_cache + SKU/bundle audit
+  // Integration assertions run against the installed apex-rfi-rfp package when available.
   const pluginScripts = resolveApexPluginScripts();
   if (!pluginScripts) {
-    return;
+    assert.fail("Expected apex-rfi-rfp plugin scripts for integration tests");
   }
 
   const xlsxAudit = join(pluginScripts, "xlsx_ast_cache.py");

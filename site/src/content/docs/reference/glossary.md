@@ -27,11 +27,11 @@ Key terms and definitions for APEX.
 | Azure IaC language | **Bicep** | ARM templates (unless comparing) |
 | AI assistant | **GitHub Copilot** | Copilot (alone is acceptable), AI, the agent (when referring to the product) |
 | Specific AI persona | **Agent** or **Specialist** (e.g., `APEX`, `requirements`, `architect`) | bot, assistant, legacy numbered names (`01-Orchestrator`, `02-Requirements`) |
-| APEX plugin | **APEX plugin** (`apex@apex-plugins`) | retired `apex-accelerator` template repo |
+| APEX packages | **APEX package set** (`apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` from `apex-plugins`) | one monolithic `apex` package |
 | Working repository | **Workshop repository** (clean private repo) | starter repo, template clone |
 | This documentation repo | **Docs repo** (`apex-microhack`) | main repo, source repo |
 | Subscription model | **One dedicated sandbox subscription per participant** | shared subscription (prohibited) |
-| MCP server access | **Bundled plugin MCP servers** (`apex-mcp`, `apex-azure-mcp`) | workspace `.mcp.json` or `.vscode/mcp.json` for APEX |
+| MCP capability access | **Plugin-provided MCP capabilities** (`apex-mcp`, `microsoft-docs`, and `azure`) | retired Azure launchers or workspace `.mcp.json` / `.vscode/mcp.json` entries |
 | Post-event resource deletion | **Cleanup** | teardown, decommission |
 
 ## Azure Product Names
@@ -65,7 +65,7 @@ This workshop requires working GitHub Copilot Chat access in VS Code. Your accou
 **ADR** — Architecture Decision Record. A structured document capturing a
 design decision, its context, and consequences. Generated with the `apex-azure-adr` skill.
 
-**Agent** — A specialized role packaged inside `apex@apex-plugins`. `APEX` is the single visible orchestrator; it dispatches 12 hidden specialist agents (`requirements`, `architect`, `design`, `governance`, `iac-planner`, `codegen`, `deploy`, `as-built`, `cost-estimate-subagent`, `iac-validate-subagent`, `iac-preview-subagent`, `policy-precheck-subagent`).
+**Agent** — A specialized role packaged inside `apex@apex-plugins`. The core package has 13 agents total: the visible `APEX` orchestrator and 12 hidden specialists (`requirements`, `architect`, `design`, `governance`, `iac-planner`, `codegen`, `deploy`, `as-built`, `cost-estimate-subagent`, `iac-validate-subagent`, `iac-preview-subagent`, `policy-precheck-subagent`).
 
 **Approval Gate** — A human decision after reviewing current artifacts, findings, and proposed next scope. You can approve and continue or approve and pause; deployment needs separate approval of its current preview and exact scope.
 
@@ -89,7 +89,7 @@ for automated versioning. Enforced by commitlint and lefthook.
 
 ## D
 
-**Dev Container** — A minimal runtime-only Docker development environment defined in `.devcontainer/devcontainer.json` (Node 26, Python 3.15 with FTS5 + `openpyxl`, `az`, `bicep`, `@github/copilot`, and `postCreateCommand` installing `apex@apex-plugins`). Optional alternative to local host installation for locked-down corporate laptops.
+**Dev Container** — A minimal runtime-only Docker development environment defined in `.devcontainer/devcontainer.json` (Node 26, Python 3.15 with FTS5 + `openpyxl`, `az`, `bicep`, `@github/copilot`, and `postCreateCommand` installing both prerequisite plugins and all four APEX packages). Optional alternative to local host installation for locked-down corporate laptops.
 
 **Diagram** — A Mermaid workflow diagram explains delegation, decisions, and return paths. Rendered 4K Azure Architecture Center diagrams use `apex-python-diagrams` (`dlib.py`) with Python source, editable SVG, and PNG outputs.
 
@@ -115,7 +115,7 @@ provides file-type-specific coding standards to Copilot.
 
 ## M
 
-**MCP** — Model Context Protocol. `apex@apex-plugins` bundles two stdio MCP servers (`apex-mcp` with 8 local tools and read-only `apex-azure-mcp` using `@azure/mcp@3.0.0` across 44 namespaces). This docs repo's Astro-only `.vscode/mcp.json` serves website maintenance and is separate.
+**MCP** — Model Context Protocol. Core `apex@apex-plugins` runs local stdio `apex-mcp` with 8 tools. Mandatory `microsoft-docs@awesome-copilot` and `azure@awesome-copilot` provide official Microsoft Learn and Azure capabilities. This docs repo's Astro-only `.vscode/mcp.json` serves website maintenance and is separate.
 
 **MedFresh** — The Southern Europe (Madrid & Lisbon) client engagement used in Challenge 3 (Deliver) for CoE consumer adaptation, `what-if` preview, and planned-state handover drafts.
 
@@ -127,7 +127,7 @@ provides file-type-specific coding standards to Copilot.
 
 ## P
 
-**Persona** — A historical display name or icon associated with a legacy numbered agent. In APEX vNext, use `APEX` and the unnumbered specialist names (`requirements`, `architect`, `governance`, `iac-planner`, `codegen`, `deploy`, `as-built`).
+**Persona** — A historical display name or icon associated with a legacy numbered agent. In APEX, use `APEX` and the unnumbered specialist names (`requirements`, `architect`, `governance`, `iac-planner`, `codegen`, `deploy`, `as-built`).
 
 **Platform Engineering** — The discipline of designing and building
 standardized, self-service toolchains and workflows that enable infrastructure
@@ -147,7 +147,7 @@ and RFI/RFP audits — accelerated by GitHub Copilot.
 
 ## S
 
-**Skill** — Reusable instructions packaged inside `apex@apex-plugins` (`skills/*/SKILL.md`), including slash commands such as `/apex-health`, `/apex-onboard`, `/apex-waf-assess`, `/apex-start`, `/apex-resume`, and `/apex-rfi-rfp`.
+**Skill** — Reusable instructions packaged across the four APEX packages (`skills/*/SKILL.md`). APEX `v1.8.0` contains 18 original skills total: 14 in core `apex`, plus diagram, pursuit, and operations skills in the companion packages.
 
 **Subagent** — A bounded hidden specialist or focused worker dispatched by `APEX` (`cost-estimate-subagent`, `iac-validate-subagent`, `iac-preview-subagent`, `policy-precheck-subagent`) or the built-in `rubber-duck` reviewer.
 

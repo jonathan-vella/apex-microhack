@@ -116,6 +116,10 @@ test("C4 Win covers source/ containment layout, PLUGIN_ROOT init, 5 README H2s, 
     "utf8",
   );
   assert.match(text, /PLUGIN_ROOT/);
+  assert.match(
+    text,
+    /installed-plugins[\\/]+apex-plugins[\\/]+apex-rfi-rfp/,
+  );
   assert.match(text, /agent-output\/skandiamart-rfp\/source/);
   assert.match(text, /--root agent-output\/skandiamart-rfp/);
   assert.match(text, /skandiamart-draft-skus\.json/);
@@ -127,6 +131,22 @@ test("C4 Win covers source/ containment layout, PLUGIN_ROOT init, 5 README H2s, 
   assert.match(text, /## 📄 Generated Artifacts/);
   assert.match(text, /## 🔗 Related Resources/);
   assert.match(text, /verify_pursuit_package\.py/);
+});
+
+test("docs CI pins v1.8.0 and integration tests use the pursuit plugin root", async () => {
+  const workflow = await readFile(
+    new URL("../.github/workflows/validate-docs.yml", import.meta.url),
+    "utf8",
+  );
+  const starterTest = await readFile(
+    new URL("./starter-kit.test.mjs", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(workflow, /1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3/);
+  assert.match(workflow, /plugins\/apex-rfi-rfp/);
+  assert.match(starterTest, /installed-plugins[\s\S]*apex-rfi-rfp/);
+  assert.doesNotMatch(starterTest, /if \(!pluginScripts\) \{\s*return;/);
 });
 
 test("C5 Showcase uses individual Practice Readout and internal bid review framing", async () => {
