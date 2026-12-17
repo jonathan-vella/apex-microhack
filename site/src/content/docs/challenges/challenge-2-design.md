@@ -39,7 +39,7 @@ Start from this single-region baseline (~500 peak concurrent users, 3× seasonal
 - **Compute:** Linux App Service Plan `P0v3` (2 instances in `swedencentral`; evaluate warm standby vs. scale-on-failover in `germanywestcentral`)
 - **Database:** Azure SQL Database Standard `S2` (50 GB) or Serverless GP with geo-replication / auto-failover group
 - **Storage & Secrets:** Storage Account (`200 GB`, evaluate `RAGZRS` vs. `GRS`) + Key Vault Standard (RBAC)
-- **Routing & Telemetry:** Global HTTP failover routing (Front Door Standard or Traffic Manager) + Log Analytics / Workspace-based Application Insights (`~15 GB/month`)
+- **Routing & Telemetry:** Global HTTP failover routing (Azure Front Door Standard with App Service public endpoint restricted to `AzureFrontDoor.Backend` + `X-Azure-FDID` under an Online landing-zone posture / explicit policy exception, or Traffic Manager) + Log Analytics / Workspace-based Application Insights (`~15 GB/month`)
 - **Budget rule:** `~€700/month` is the **total** monthly infrastructure ceiling across both regions. If deterministic retail pricing exceeds `€700/month`, right-size standby SKUs or document the exact budget gap and trade-off honestly rather than fudging quantities.
 
 :::
@@ -51,6 +51,8 @@ Start from this single-region baseline (~500 peak concurrent users, 3× seasonal
    ```text
    /apex-start
    Project: acme-emea-v2 (Acme EMEA Platform CoE v2 DR offering).
+   Target environment: prod. Storage replication: GRS. Purchasing commitment: On-demand only.
+   Posture: Online landing zone (explicit exception allowing App Service public endpoint restricted to AzureFrontDoor.Backend + X-Azure-FDID for Front Door Standard; no Application Gateway).
    Baseline: Linux App Service P0v3 x2, Azure SQL S2 (50 GB), Storage (200 GB), Key Vault Standard, App Insights + Log Analytics (15 GB/mo).
    Primary region: swedencentral; secondary region: germanywestcentral.
    Targets: RTO <= 1 hour, RPO <= 15 minutes, GDPR EU residency, total two-region budget ceiling ~€700/month.
