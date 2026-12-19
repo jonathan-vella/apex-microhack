@@ -33,18 +33,15 @@ Participants create a clean workshop repository, install the mandatory prerequis
    copilot plugin install apex-ops@apex-plugins
    ```
 
-   To upgrade an existing v1.8.0 installation, close VS Code and Copilot App, then run:
+   To upgrade an existing installation, close VS Code and Copilot App, then run:
 
    ```bash
    copilot plugin marketplace update
-   copilot plugin update microsoft-docs@awesome-copilot
-   copilot plugin update azure@awesome-copilot
-   copilot plugin update apex@apex-plugins
-   copilot plugin update apex-diagrams@apex-plugins
-   copilot plugin update apex-rfi-rfp@apex-plugins
-   copilot plugin update apex-ops@apex-plugins
+   copilot plugin update --all
    copilot plugin list
    ```
+
+   `copilot plugin update --all` updates every installed plugin, including the APEX packages and both mandatory `awesome-copilot` prerequisites together. It is not an APEX-only command. Use `copilot plugin list` to verify the installed packages and versions.
 
 3. Run `/apex-health` to verify Node 26, Python 3.15 with FTS5 + `openpyxl`, local `apex-mcp`, and the mandatory prerequisite plugins, then run `/apex-onboard` during Kickoff Onboarding.
 4. Read [Getting Started](https://microhack.apexops.pro/getting-started/) and complete the [Setup Guide](https://microhack.apexops.pro/getting-started/setup/) before the event.

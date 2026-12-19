@@ -65,18 +65,15 @@ copilot plugin install apex-rfi-rfp@apex-plugins
 copilot plugin install apex-ops@apex-plugins
 ```
 
-Existing v1.8.0 installation:
+Existing installation (updates every installed plugin):
 
 ```bash
 copilot plugin marketplace update
-copilot plugin update microsoft-docs@awesome-copilot
-copilot plugin update azure@awesome-copilot
-copilot plugin update apex@apex-plugins
-copilot plugin update apex-diagrams@apex-plugins
-copilot plugin update apex-rfi-rfp@apex-plugins
-copilot plugin update apex-ops@apex-plugins
+copilot plugin update --all
 copilot plugin list
 ```
+
+This updates all four APEX packages and the mandatory `awesome-copilot` prerequisites together with any other installed Copilot CLI plugins. It is not an APEX-only command. Use `copilot plugin list` to verify the installed packages and versions.
 
 **macOS / Linux / Dev Container (Bash):**
 
