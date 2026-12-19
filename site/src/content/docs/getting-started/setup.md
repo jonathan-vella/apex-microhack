@@ -218,20 +218,15 @@ copilot plugin install apex-ops@apex-plugins
 
 Reload VS Code or Copilot App after installing so `~/.copilot/installed-plugins/` is loaded.
 
-For an existing v1.8.0 installation, close VS Code and Copilot App first, then update the prerequisites and each APEX package:
+For an existing installation, close VS Code and Copilot App first, then update every installed Copilot CLI plugin:
 
 ```bash
 copilot plugin marketplace update
-copilot plugin update microsoft-docs@awesome-copilot
-copilot plugin update azure@awesome-copilot
-copilot plugin update apex@apex-plugins
-copilot plugin update apex-diagrams@apex-plugins
-copilot plugin update apex-rfi-rfp@apex-plugins
-copilot plugin update apex-ops@apex-plugins
+copilot plugin update --all
 copilot plugin list
 ```
 
-The list must show `1.9.0` for all four APEX packages. For immutable enterprise resolution, resolve the peeled v1.9.0 tag after publication with `git ls-remote https://github.com/jonathan-vella/apex-plugins 'refs/tags/v1.9.0^{}'` and pin the returned commit in `.github/copilot/settings.json`.
+`copilot plugin update --all` updates every installed plugin, including all four APEX packages and the mandatory `microsoft-docs@awesome-copilot` and `azure@awesome-copilot` prerequisites together. It is not an APEX-only command. Use `copilot plugin list` to verify that the expected packages are installed; the list must show `1.9.0` for all four APEX packages. For immutable enterprise resolution, resolve the peeled v1.9.0 tag after publication with `git ls-remote https://github.com/jonathan-vella/apex-plugins 'refs/tags/v1.9.0^{}'` and pin the returned commit in `.github/copilot/settings.json`.
 
 </details>
 

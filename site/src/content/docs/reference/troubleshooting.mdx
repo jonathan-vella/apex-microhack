@@ -218,19 +218,15 @@ param location string = resourceGroup().location
    copilot plugin install apex-ops@apex-plugins
    ```
 
-3. To upgrade an existing v1.8.0 installation, close VS Code and Copilot App, then run:
+3. To upgrade an existing installation, close VS Code and Copilot App, then update every installed Copilot CLI plugin:
 
    ```bash
    copilot plugin marketplace update
-   copilot plugin update microsoft-docs@awesome-copilot
-   copilot plugin update azure@awesome-copilot
-   copilot plugin update apex@apex-plugins
-   copilot plugin update apex-diagrams@apex-plugins
-   copilot plugin update apex-rfi-rfp@apex-plugins
-   copilot plugin update apex-ops@apex-plugins
+   copilot plugin update --all
+   copilot plugin list
    ```
 
-4. Confirm all four APEX packages report `1.9.0`.
+4. `copilot plugin update --all` updates every installed plugin, including all four APEX packages and the mandatory `microsoft-docs@awesome-copilot` and `azure@awesome-copilot` prerequisites together. It is not an APEX-only command. Use `copilot plugin list` to verify the installed packages and confirm all four APEX packages report `1.9.0`.
 5. Do not install a second copy inside VS Code; duplicate installs cause conflicting agent registrations.
 6. On Windows + WSL2, verify that Copilot and the plugin are installed on the same host OS (Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories).
 7. Reload VS Code with `Developer: Reload Window` and run `/apex-health`.

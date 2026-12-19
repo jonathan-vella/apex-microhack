@@ -106,20 +106,15 @@ copilot plugin install apex-rfi-rfp@apex-plugins
 copilot plugin install apex-ops@apex-plugins
 ```
 
-If v1.8.0 is already installed, close VS Code and Copilot App, then run the current-package updates instead:
+If plugins are already installed, close VS Code and Copilot App, then update every installed Copilot CLI plugin:
 
 ```bash
 copilot plugin marketplace update
-copilot plugin update microsoft-docs@awesome-copilot
-copilot plugin update azure@awesome-copilot
-copilot plugin update apex@apex-plugins
-copilot plugin update apex-diagrams@apex-plugins
-copilot plugin update apex-rfi-rfp@apex-plugins
-copilot plugin update apex-ops@apex-plugins
+copilot plugin update --all
 copilot plugin list
 ```
 
-Confirm all four APEX packages report `1.9.0`.
+`copilot plugin update --all` updates every installed plugin, including all four APEX packages and the mandatory `microsoft-docs@awesome-copilot` and `azure@awesome-copilot` prerequisites together. It is not an APEX-only command. Use `copilot plugin list` to verify the packages and confirm all four APEX packages report `1.9.0`.
 
 On the **Minimal Dev Container** track, copy `.devcontainer/` from `jonathan-vella/apex-microhack` into your cloned repository folder, open the repository in VS Code, and run **Dev Containers: Reopen in Container** (`F1`). Its `postCreateCommand` installs `@github/copilot`, both mandatory prerequisites, and all four APEX packages automatically.
 

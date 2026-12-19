@@ -166,7 +166,13 @@ test("participant docs use the APEX v1.9.0 install and hook contract", async () 
   assert.match(combined, /Copilot CLI `>=1\.0\.128`/);
   assert.match(combined, /microsoft-docs@awesome-copilot/);
   assert.match(combined, /azure@awesome-copilot/);
-  assert.match(combined, /copilot plugin update apex@apex-plugins/);
+  assert.match(combined, /copilot plugin update --all/);
+  assert.match(combined, /copilot plugin list/);
+  assert.match(combined, /not an APEX-only command/i);
+  assert.doesNotMatch(
+    combined,
+    /copilot plugin update (?:microsoft-docs|azure|apex)[^\s`]*@/,
+  );
   assert.match(combined, /root `hooks\.json`/);
   assert.match(combined, /Copilot CLI and Copilot App|Copilot CLI.*Copilot App/);
   assert.doesNotMatch(combined, /Agent Plugins 1\.0(?:\.0)?/i);
