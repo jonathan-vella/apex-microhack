@@ -7,7 +7,7 @@ sidebar:
 
 ## What APEX adds to Copilot
 
-GitHub Copilot (VS Code, Copilot CLI, or Copilot App) is the interface. The four APEX `v1.8.0` packages provide 18 original skills total. Core `apex` adds one visible `APEX` orchestrator, 12 hidden specialists (13 agents total), 14 skills, the `pretool-guard.mjs` hook, and local `apex-mcp` with 8 tools. The `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` companions add diagram, pursuit, and operational capabilities.
+GitHub Copilot (VS Code, Copilot CLI, or Copilot App) is the interface. The four APEX `v1.9.0` Agent Plugins 1.1.0 packages provide 18 original skills total. Core `apex` adds one visible `APEX` orchestrator, 12 hidden specialists (13 agents total), 14 skills, the portable root `hooks.json` guard, and local `apex-mcp` with 8 tools. The `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` companions add diagram, pursuit, and operational capabilities.
 
 Select `APEX` in the agent picker and run `/apex-start` (or prompt `APEX` directly). `APEX` dispatches the hidden specialists for bounded tasks, runs adversarial `rubber-duck` reviews, records state through `apex_session` and `apex_review`, and pauses at every human approval gate.
 
@@ -20,7 +20,7 @@ You remain in control:
 
 :::caution
 
-Passing validation or preview does not authorize deployment. `pretool-guard.mjs` blocks mutating `az`, `azd`, and `terraform` commands in active APEX workspaces until Step 6 is `in_progress` and explicit human approval is recorded. It is an advisory fence, not an Azure RBAC boundary.
+Passing validation or preview does not authorize deployment. The portable Agent Plugins 1.1.0 root hook runs `pretool-guard.mjs` and denies mutating `az`, `azd`, and `terraform` commands in active APEX workspaces until Step 6 is `in_progress` and explicit human approval is recorded. Copilot CLI uses the root hook result directly; Copilot App uses its compatibility bridge to run the same script. If both host paths invoke the guard, both preserve the same denial, so execution remains safe. It is an advisory fence, not an Azure RBAC boundary.
 
 APEX also fences `azd` and upstream generic Azure workflows: use only co-located `infra/{bicep|terraform}/{project}/azure.yaml` with `infra.path: .`; never create repo-root `azure.yaml`, `.azure/plan.md`, or invoke generic `azure-prepare`, `azure-validate`, or `azure-deploy`. Read-only `azd provision --preview` remains allowed before Step 6 for the co-located project.
 
@@ -129,7 +129,7 @@ We approve Step 6 deployment for this exact scope.
 
 ## Plugin and MCP model
 
-Core `apex@apex-plugins` starts one offline stdio MCP server (`plugins/apex/mcp.json`). The two mandatory `awesome-copilot` plugins provide official Microsoft and Azure capabilities:
+Core `apex@apex-plugins` starts one offline stdio MCP server (`plugins/apex/mcp.json`) and exposes the portable `PreToolUse` guard from root `hooks.json`. The two mandatory `awesome-copilot` plugins provide official Microsoft and Azure capabilities:
 
 | Capability | Workshop use |
 |---|---|

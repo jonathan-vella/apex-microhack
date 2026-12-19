@@ -20,7 +20,7 @@ Never run these scripts on a production subscription or a shared subscription. E
 - **Who runs them and when?**
   - **BYO individual sandbox subscription:** **You** run `Setup-GovernancePolicies.ps1` at least **30 minutes before Challenge 3** (ARM policy propagation takes 5–15 minutes) and run `Remove-GovernancePolicies.ps1` at Wrap-up.
   - **Organizer-vended individual subscriptions:** Your **facilitator** (or you, if granted `Owner` / `Resource Policy Contributor`) runs `Setup-GovernancePolicies.ps1` on each student's dedicated subscription 30+ minutes before Challenge 3 and removes them at Wrap-up.
-- **How to run them safely:** Always execute the scripts **manually in a terminal `cd`'d into your sibling `apex-microhack/scripts` clone** (outside `acme-workshop`). Do not ask `APEX` inside `acme-workshop` to run `az policy` mutations and never open APEX Step 6 just to seed policies (`pretool-guard.mjs` blocks direct mutating `az`/`azd`/`terraform` command strings in active APEX sessions when Step 6 is inactive).
+- **How to run them safely:** Always execute the scripts **manually in a terminal `cd`'d into your sibling `apex-microhack/scripts` clone** (outside `acme-workshop`). Do not ask `APEX` inside `acme-workshop` to run `az policy` mutations and never open APEX Step 6 just to seed policies. The Agent Plugins 1.1.0 root hook applies `pretool-guard.mjs` in Copilot CLI and Copilot App, denying direct mutating `az`/`azd`/`terraform` command strings in active APEX sessions when Step 6 is inactive.
 
 ---
 

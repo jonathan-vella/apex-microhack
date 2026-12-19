@@ -147,7 +147,7 @@ and RFI/RFP audits — accelerated by GitHub Copilot.
 
 ## S
 
-**Skill** — Reusable instructions packaged across the four APEX packages (`skills/*/SKILL.md`). APEX `v1.8.0` contains 18 original skills total: 14 in core `apex`, plus diagram, pursuit, and operations skills in the companion packages.
+**Skill** — Reusable instructions packaged across the four APEX packages (`skills/*/SKILL.md`). APEX `v1.9.0` uses Agent Plugins 1.1.0 and contains 18 original skills total: 14 in core `apex`, plus diagram, pursuit, and operations skills in the companion packages.
 
 **Subagent** — A bounded hidden specialist or focused worker dispatched by `APEX` (`cost-estimate-subagent`, `iac-validate-subagent`, `iac-preview-subagent`, `policy-precheck-subagent`) or the built-in `rubber-duck` reviewer.
 

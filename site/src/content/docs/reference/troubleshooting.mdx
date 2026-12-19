@@ -198,15 +198,17 @@ param location string = resourceGroup().location
 
 **Fixes**:
 
-1. Confirm the required plugin set is installed via Copilot CLI:
+1. Confirm Copilot CLI is `>=1.0.128`, then inspect the required plugin set:
 
    ```bash
+   copilot --version
    copilot plugin list
    ```
 
-2. If missing, install it:
+2. For a fresh installation, refresh catalogs and install the current packages:
 
    ```bash
+   copilot plugin marketplace update
    copilot plugin install microsoft-docs@awesome-copilot
    copilot plugin install azure@awesome-copilot
    copilot plugin marketplace add jonathan-vella/apex-plugins
@@ -216,10 +218,35 @@ param location string = resourceGroup().location
    copilot plugin install apex-ops@apex-plugins
    ```
 
-3. Do not install a second copy inside VS Code; duplicate installs cause conflicting agent registrations.
-4. On Windows + WSL2, verify that Copilot and the plugin are installed on the same host OS (Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories).
-5. Reload VS Code with `Developer: Reload Window` and run `/apex-health`.
-6. If your repository still has copied legacy `.github/agents/` or `.vscode/mcp.json` entries from `apex-accelerator`, remove them so legacy numbered agents do not conflict with the plugin.
+3. To upgrade an existing v1.8.0 installation, close VS Code and Copilot App, then run:
+
+   ```bash
+   copilot plugin marketplace update
+   copilot plugin update microsoft-docs@awesome-copilot
+   copilot plugin update azure@awesome-copilot
+   copilot plugin update apex@apex-plugins
+   copilot plugin update apex-diagrams@apex-plugins
+   copilot plugin update apex-rfi-rfp@apex-plugins
+   copilot plugin update apex-ops@apex-plugins
+   ```
+
+4. Confirm all four APEX packages report `1.9.0`.
+5. Do not install a second copy inside VS Code; duplicate installs cause conflicting agent registrations.
+6. On Windows + WSL2, verify that Copilot and the plugin are installed on the same host OS (Windows and WSL2 maintain separate `~/.copilot/installed-plugins/` directories).
+7. Reload VS Code with `Developer: Reload Window` and run `/apex-health`.
+8. If your repository still has copied legacy `.github/agents/` or `.vscode/mcp.json` entries from `apex-accelerator`, remove them so legacy numbered agents do not conflict with the plugin.
+
+### Agent Plugins 1.1.0 hook or schema errors
+
+**Symptoms**: APEX reports that `plugin.json` or `hooks.json` is unsupported, the package loads but its advisory guard does not run, or the host reports a `PreToolUse` result mismatch.
+
+**Fixes**:
+
+1. Upgrade Copilot CLI to `>=1.0.128` and reload VS Code or Copilot App.
+2. Keep the plugin's root `hooks.json`; it owns the Agent Plugins 1.1.0 `PreToolUse` protocol and invokes the bundled `server/scripts/pretool-guard.mjs`.
+3. Expect a denied tool call to receive one exact deny decision. Allowed and non-APEX commands return no hook opinion; do not treat silent output as deployment approval.
+4. Copilot App may use its compatibility bridge while the host adds portable root-hook support. If both paths run, the same guard script and policy apply twice without changing the deny outcome.
+5. Retain the workflow's Step 6, preview, and L3 policy approvals regardless of hook availability. The portable hook is advisory and is not an Azure RBAC boundary.
 
 ### Agent produces incomplete output
 

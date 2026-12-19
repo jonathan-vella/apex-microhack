@@ -45,13 +45,15 @@ sidebar:
 | `/apex-start` / `/apex-resume` | Start or resume gated delivery Steps 1–3 (`requirements`, `architect` + `apex_cost`, `design`) | C2 |
 | `/apex-rfi-rfp` | Forensic bid audit slice + cited compliance matrix (`questionnaire_matrix`) | C4 |
 
-**Advisory guard**: `pretool-guard.mjs` inspects agent shell-tool calls for direct mutating `az`/`azd`/`terraform` command strings in active APEX workspaces when Step 6 is inactive — it is an advisory agent guard, not an Azure RBAC firewall. Zero live deployments occur in this workshop.
+**Advisory guard**: the Agent Plugins 1.1.0 root hook runs `pretool-guard.mjs` for direct mutating `az`/`azd`/`terraform` command strings when Step 6 is inactive. Copilot CLI and Copilot App execute the same policy safely, including when compatibility paths invoke it twice. It is not an Azure RBAC firewall. Zero live deployments occur in this workshop.
 
 ---
 
 ## Essential CLI Commands
 
-Install the two mandatory prerequisites and all four APEX `v1.8.0` packages:
+Install the two mandatory prerequisites and all four APEX `v1.9.0` packages with Copilot CLI `>=1.0.128`.
+
+Fresh installation:
 
 ```bash
 copilot plugin install microsoft-docs@awesome-copilot
@@ -61,6 +63,19 @@ copilot plugin install apex@apex-plugins
 copilot plugin install apex-diagrams@apex-plugins
 copilot plugin install apex-rfi-rfp@apex-plugins
 copilot plugin install apex-ops@apex-plugins
+```
+
+Existing v1.8.0 installation:
+
+```bash
+copilot plugin marketplace update
+copilot plugin update microsoft-docs@awesome-copilot
+copilot plugin update azure@awesome-copilot
+copilot plugin update apex@apex-plugins
+copilot plugin update apex-diagrams@apex-plugins
+copilot plugin update apex-rfi-rfp@apex-plugins
+copilot plugin update apex-ops@apex-plugins
+copilot plugin list
 ```
 
 **macOS / Linux / Dev Container (Bash):**

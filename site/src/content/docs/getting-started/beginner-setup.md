@@ -43,7 +43,7 @@ Or install the tools manually for your chosen track:
 | **Node.js 26 LTS** | [Download Node.js](https://nodejs.org/) | Requires `>=26.13.1` locally for `apex-mcp` and `pretool-guard.mjs` (preinstalled in Dev Container) |
 | **Python 3.15+ & `openpyxl`** | [Download Python](https://www.python.org/) (`python -m pip install openpyxl`) | Requires `>=3.15.0` with SQLite FTS5 + `openpyxl` (preinstalled in Dev Container) |
 | **PowerShell 7+ (`pwsh`)** | `winget install Microsoft.PowerShell` | Required to run `scripts/*Governance*.ps1` (preinstalled in Dev Container) |
-| **GitHub Copilot CLI** | `winget install GitHub.Copilot` (or `npm install -g @github/copilot`) | Requires `>=1.0.115` (preinstalled in Dev Container) |
+| **GitHub Copilot CLI** | `winget install GitHub.Copilot` (or `npm install -g @github/copilot@latest`) | Requires `>=1.0.128` for Agent Plugins 1.1.0 (preinstalled in Dev Container) |
 | **Azure CLI + Bicep** | [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli-windows) | Run `az bicep install` after installing Azure CLI (preinstalled in Dev Container) |
 | **Docker Desktop** | [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/) | Required only if you use the minimal Dev Container track |
 
@@ -94,7 +94,7 @@ Always work inside your own clean `acme-workshop` repository. Keep `C:\repos\ape
 
 ## Step 4: Install the required plugins
 
-On the **Local host** track, run:
+On the **Local host** track, run for a fresh installation:
 
 ```bash
 copilot plugin install microsoft-docs@awesome-copilot
@@ -105,6 +105,21 @@ copilot plugin install apex-diagrams@apex-plugins
 copilot plugin install apex-rfi-rfp@apex-plugins
 copilot plugin install apex-ops@apex-plugins
 ```
+
+If v1.8.0 is already installed, close VS Code and Copilot App, then run the current-package updates instead:
+
+```bash
+copilot plugin marketplace update
+copilot plugin update microsoft-docs@awesome-copilot
+copilot plugin update azure@awesome-copilot
+copilot plugin update apex@apex-plugins
+copilot plugin update apex-diagrams@apex-plugins
+copilot plugin update apex-rfi-rfp@apex-plugins
+copilot plugin update apex-ops@apex-plugins
+copilot plugin list
+```
+
+Confirm all four APEX packages report `1.9.0`.
 
 On the **Minimal Dev Container** track, copy `.devcontainer/` from `jonathan-vella/apex-microhack` into your cloned repository folder, open the repository in VS Code, and run **Dev Containers: Reopen in Container** (`F1`). Its `postCreateCommand` installs `@github/copilot`, both mandatory prerequisites, and all four APEX packages automatically.
 

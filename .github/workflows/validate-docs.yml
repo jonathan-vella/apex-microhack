@@ -33,11 +33,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Checkout pinned APEX plugin scripts for integration tests
+      - name: Checkout merged Agent Plugins 1.1.0 APEX scripts for integration tests
         uses: actions/checkout@v7
         with:
-          repository: jonathan-vella/apex-plugins
-          ref: 1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3
+          repository: jonathan-vella/apex
+          ref: 49294cbde51cff1191704cbc368573ba4d1ba092
           path: .ci-apex-plugins
 
       - name: Setup Node

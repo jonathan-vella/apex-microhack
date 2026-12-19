@@ -17,7 +17,7 @@ Start here if you are preparing for the event or running the workshop on your ow
 
 ## What You Need
 
-- GitHub Copilot CLI (`>=1.0.115`) and a Copilot host (VS Code, Copilot CLI, or Copilot App) with an organization-permitted model.
+- GitHub Copilot CLI (`>=1.0.128`) and a Copilot host (VS Code, Copilot CLI, or Copilot App) with an organization-permitted model.
 - `microsoft-docs@awesome-copilot` and `azure@awesome-copilot`, plus `apex`, `apex-diagrams`, `apex-rfi-rfp`, and `apex-ops` from `jonathan-vella/apex-plugins`. Core `apex` bundles local `apex-mcp`; the official prerequisite plugins provide Microsoft Learn and live Azure capabilities.
 - Local runtime prerequisites (Node 26, Python 3.15 with SQLite FTS5 and `openpyxl`, PowerShell 7+ `pwsh`, Azure CLI, and Bicep) **or** the minimal runtime-only `.devcontainer/` track.
 - One **dedicated non-production / sandbox Azure subscription per student** (shared subscriptions are out of scope) for Challenge 3 live governance discovery and `az deployment sub what-if` — **or** use Challenge 3's fully supported offline static + compile-only fallback.

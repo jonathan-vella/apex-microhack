@@ -1,6 +1,6 @@
 ---
 title: Setup Guide
-description: Pre-event readiness guide for individual students — APEX v1.8.0 package setup, local and dev container tracks, dedicated sandbox Azure Policy setup, and cleanup
+description: Pre-event readiness guide for individual students — APEX v1.9.0 Agent Plugins 1.1.0 package setup, local and dev container tracks, dedicated sandbox Azure Policy setup, and cleanup
 sidebar:
   order: 2
 ---
@@ -54,7 +54,7 @@ If you want to run **live** Azure Policy discovery and `az deployment sub what-i
 ### GitHub Copilot access and model policy
 
 1. Sign in to GitHub in your chosen host (VS Code, GitHub Copilot CLI, or GitHub Copilot App).
-2. Install `microsoft-docs@awesome-copilot`, `azure@awesome-copilot`, and all four APEX `v1.8.0` packages once through GitHub Copilot CLI (`>=1.0.115`). VS Code and Copilot App read `~/.copilot/installed-plugins/` automatically — do not install a duplicate copy inside VS Code.
+2. Install `microsoft-docs@awesome-copilot`, `azure@awesome-copilot`, and all four APEX `v1.9.0` Agent Plugins 1.1.0 packages once through GitHub Copilot CLI (`>=1.0.128`). VS Code and Copilot App read `~/.copilot/installed-plugins/` automatically — do not install a duplicate copy inside VS Code.
 3. Open your clean `acme-workshop` repository and confirm `APEX` appears in the agent picker. See [GitHub Copilot plan entitlements](https://docs.github.com/en/copilot/get-started/plans) if you need to check model policy.
 
 ### MCP capability providers
@@ -81,7 +81,7 @@ Do not add a workspace `.vscode/mcp.json` or `.mcp.json` for these capabilities.
 
 | Tool | Required version | Purpose |
 |---|---|---|
-| GitHub Copilot CLI | `>=1.0.115` | Plugin marketplace install and CLI sessions |
+| GitHub Copilot CLI | `>=1.0.128` | Agent Plugins 1.1.0 install, update, portable hooks, and CLI sessions |
 | Node.js | `26 LTS` (`>=26.13.1`) | Runs `apex-mcp`, imported scripts, and `pretool-guard.mjs` |
 | Python | `>=3.15.0` with SQLite FTS5 + `openpyxl` | Recall index, 4K diagrams, and `/apex-rfi-rfp` workbook auditors (`pip install openpyxl`) |
 | PowerShell (`pwsh`) | `>=7.2` | Runs `scripts/*Governance*.ps1` policy lifecycle scripts (Windows PowerShell 5.1 is not supported) |
@@ -123,7 +123,7 @@ Shared subscriptions are **out of scope**. Every student running live Challenge 
 - **Who runs it and when?**
   - **BYO sandbox subscription:** **You** run `Setup-GovernancePolicies.ps1` during Setup or Kickoff (**at least 30 minutes before Challenge 3**, as ARM policy propagation takes 5–15 minutes; requires `Owner` or `Resource Policy Contributor`), and run `Remove-GovernancePolicies.ps1` at Wrap-up.
   - **Organizer-vended individual subscriptions:** Either your facilitator pre-runs `Setup-GovernancePolicies.ps1` on each student's dedicated subscription 30+ minutes before Challenge 3 (and removes them at Wrap-up), or you run it yourself if granted `Owner` / `Resource Policy Contributor`.
-- **How to run it safely (outside your APEX workspace):** Run the PowerShell 7 (`pwsh`) scripts **manually in a terminal `cd`'d into your sibling `apex-microhack/scripts` clone** (never inside `acme-workshop`, and never open APEX Step 6 just to seed policies). The APEX pre-tool fence is advisory, not an Azure RBAC firewall: it blocks direct mutating `az`/`azd`/`terraform` calls and repo-root `azure.yaml` or `.azure/plan.md` writes in active APEX sessions, while APEX contracts keep `azd` manifests co-located at `infra/{bicep|terraform}/{project}/azure.yaml` (`infra.path: .`) and allow read-only `azd provision --preview` before Step 6:
+- **How to run it safely (outside your APEX workspace):** Run the PowerShell 7 (`pwsh`) scripts **manually in a terminal `cd`'d into your sibling `apex-microhack/scripts` clone** (never inside `acme-workshop`, and never open APEX Step 6 just to seed policies). The APEX portable root `hooks.json` guard is advisory, not an Azure RBAC firewall: it denies unapproved mutating `az`/`azd`/`terraform` calls and repo-root `azure.yaml` or `.azure/plan.md` writes in active APEX sessions. Copilot CLI consumes the Agent Plugins 1.1.0 result; Copilot App uses its compatibility bridge to run the same guard script safely. A host that invokes both paths receives the same deny decision, while permitted commands return no hook opinion. APEX contracts keep `azd` manifests co-located at `infra/{bicep|terraform}/{project}/azure.yaml` (`infra.path: .`) and allow read-only `azd provision --preview` before Step 6:
 
 **macOS / Linux / Dev Container (Bash + `pwsh`):**
 
@@ -184,12 +184,15 @@ Test-Path C:\repos\apex-microhack\scripts\import-coe-archetype.mjs
 <details>
 <summary>2. Install APEX (Local Host track)</summary>
 
-Skip if using the [Dev Container track](#dev-container-track). Run in a terminal with Copilot CLI `>=1.0.115` and Python 3.15+:
+Skip if using the [Dev Container track](#dev-container-track). Run in a terminal with Copilot CLI `>=1.0.128` and Python 3.15+.
+
+For a fresh installation:
 
 **macOS / Linux:**
 
 ```bash
 python3 -m pip install openpyxl
+copilot plugin marketplace update
 copilot plugin install microsoft-docs@awesome-copilot
 copilot plugin install azure@awesome-copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
@@ -203,6 +206,7 @@ copilot plugin install apex-ops@apex-plugins
 
 ```powershell
 python -m pip install openpyxl
+copilot plugin marketplace update
 copilot plugin install microsoft-docs@awesome-copilot
 copilot plugin install azure@awesome-copilot
 copilot plugin marketplace add jonathan-vella/apex-plugins
@@ -214,32 +218,20 @@ copilot plugin install apex-ops@apex-plugins
 
 Reload VS Code or Copilot App after installing so `~/.copilot/installed-plugins/` is loaded.
 
-</details>
+For an existing v1.8.0 installation, close VS Code and Copilot App first, then update the prerequisites and each APEX package:
 
-<details>
-<summary>Optional: pin the APEX v1.8.0 marketplace in `.github/copilot/settings.json`</summary>
-
-For repositories that require immutable plugin resolution, use the peeled `v1.8.0` commit and boolean plugin entries:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "apex-plugins": {
-      "source": "github",
-      "repo": "jonathan-vella/apex-plugins",
-      "ref": "1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3"
-    }
-  },
-  "enabledPlugins": {
-    "microsoft-docs@awesome-copilot": true,
-    "azure@awesome-copilot": true,
-    "apex@apex-plugins": true,
-    "apex-diagrams@apex-plugins": true,
-    "apex-rfi-rfp@apex-plugins": true,
-    "apex-ops@apex-plugins": true
-  }
-}
+```bash
+copilot plugin marketplace update
+copilot plugin update microsoft-docs@awesome-copilot
+copilot plugin update azure@awesome-copilot
+copilot plugin update apex@apex-plugins
+copilot plugin update apex-diagrams@apex-plugins
+copilot plugin update apex-rfi-rfp@apex-plugins
+copilot plugin update apex-ops@apex-plugins
+copilot plugin list
 ```
+
+The list must show `1.9.0` for all four APEX packages. For immutable enterprise resolution, resolve the peeled v1.9.0 tag after publication with `git ls-remote https://github.com/jonathan-vella/apex-plugins 'refs/tags/v1.9.0^{}'` and pin the returned commit in `.github/copilot/settings.json`.
 
 </details>
 
