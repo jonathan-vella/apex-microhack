@@ -133,7 +133,7 @@ test("C4 Win covers source/ containment layout, PLUGIN_ROOT init, 5 README H2s, 
   assert.match(text, /verify_pursuit_package\.py/);
 });
 
-test("docs CI pins v1.8.0 and integration tests use the pursuit plugin root", async () => {
+test("docs CI pins the merged Agent Plugins 1.1.0 source and tests use the pursuit plugin root", async () => {
   const workflow = await readFile(
     new URL("../.github/workflows/validate-docs.yml", import.meta.url),
     "utf8",
@@ -143,10 +143,35 @@ test("docs CI pins v1.8.0 and integration tests use the pursuit plugin root", as
     "utf8",
   );
 
-  assert.match(workflow, /1ce3f41b4b6e12cf36d6ceff0e7331d195541ea3/);
+  assert.match(workflow, /49294cbde51cff1191704cbc368573ba4d1ba092/);
   assert.match(workflow, /plugins\/apex-rfi-rfp/);
   assert.match(starterTest, /installed-plugins[\s\S]*apex-rfi-rfp/);
   assert.doesNotMatch(starterTest, /if \(!pluginScripts\) \{\s*return;/);
+});
+
+test("participant docs use the APEX v1.9.0 install and hook contract", async () => {
+  const paths = [
+    "../site/src/content/docs/getting-started/setup.md",
+    "../site/src/content/docs/getting-started/beginner-setup.md",
+    "../site/src/content/docs/guides/copilot-guide.md",
+    "../site/src/content/docs/guides/quick-reference-card.md",
+    "../site/src/content/docs/reference/troubleshooting.mdx",
+  ];
+  const texts = await Promise.all(
+    paths.map((path) => readFile(new URL(path, import.meta.url), "utf8")),
+  );
+  const combined = texts.join("\n");
+
+  assert.match(combined, /Agent Plugins 1\.1\.0/);
+  assert.match(combined, /Copilot CLI `>=1\.0\.128`/);
+  assert.match(combined, /microsoft-docs@awesome-copilot/);
+  assert.match(combined, /azure@awesome-copilot/);
+  assert.match(combined, /copilot plugin update apex@apex-plugins/);
+  assert.match(combined, /root `hooks\.json`/);
+  assert.match(combined, /Copilot CLI and Copilot App|Copilot CLI.*Copilot App/);
+  assert.doesNotMatch(combined, /Agent Plugins 1\.0(?:\.0)?/i);
+  assert.doesNotMatch(combined, /1\.0\.115/);
+  assert.doesNotMatch(combined, /extension[- ]hook/i);
 });
 
 test("C5 Showcase uses individual Practice Readout and internal bid review framing", async () => {

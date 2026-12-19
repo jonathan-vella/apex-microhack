@@ -25,7 +25,7 @@ By the end of this one-day MicroHack, you will have direct, hands-on proof in yo
 
 You work **individually** (no teams, no scoring) in your own clean private repository (`acme-workshop`), role-playing a Principal Cloud Consultant at **Acme Cloud Practice** — an Azure Systems Integrator serving clients across Europe and the Middle East.
 
-In one day you execute the four core motions of an Azure Partner across **three EMEA clients** using **APEX** (two mandatory official prerequisites plus four APEX `v1.8.0` packages, Bicep-only, **preview-only — zero live Azure deployments**):
+In one day you execute the four core motions of an Azure Partner across **three EMEA clients** using **APEX** (two mandatory official prerequisites plus four APEX `v1.9.0` Agent Plugins 1.1.0 packages, Bicep-only, **preview-only — zero live Azure deployments**):
 
 | Motion | Block | Client & Geography | Your Acme Mission |
 | --- | --- | --- | --- |

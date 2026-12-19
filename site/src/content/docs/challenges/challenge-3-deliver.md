@@ -28,7 +28,7 @@ next:
 
 :::caution[Preview-only & dedicated sandbox subscription rules]
 
-- **Zero live deployments:** Never run `azd provision`, `az deployment sub create`, or `apex:deploy`. `pretool-guard.mjs` is an **advisory agent-tool guard** on direct mutating CLI commands in active APEX sessions — not an Azure RBAC permission boundary or terminal firewall.
+- **Zero live deployments:** Never run `azd provision`, `az deployment sub create`, or `apex:deploy`. The Agent Plugins 1.1.0 root hook runs `pretool-guard.mjs` as an **advisory agent-tool guard** on direct mutating CLI commands in active APEX sessions. Copilot CLI and Copilot App use the same deny policy safely; this is not an Azure RBAC permission boundary or terminal firewall.
 - **Azure Policy setup (Why / Where / Who / How):** Live discovery and `what-if` use **your own dedicated non-production / sandbox subscription** (shared subscriptions are out of scope) with the 8 `microhack-*` policies assigned at least 30 minutes beforehand via [Azure Policy Setup](../../getting-started/setup/#azure-policy-setup). Policy Reader allows live discovery; `Microsoft.Resources/deployments/*` + resource permissions (typically `Contributor`) allow `what-if`. If you have no dedicated sandbox subscription, use the **offline static fallback** and **offline compile-only fallback** below.
 - **Pre-deployment handover drafts:** Request two **planned-state draft/gap** documents; do not claim Step 6 deployment succeeded or mark Step 7 complete.
 
@@ -123,7 +123,7 @@ next:
    az deployment sub what-if --name "medfresh-whatif-01" --location swedencentral --template-file infra/bicep/medfresh-consumer/main.bicep --parameters infra/bicep/medfresh-consumer/main.bicepparam
    ```
 
-   Record exit status, planned changes, any unanalyzed nested-deployment diagnostics, pinned CoE SHA, policy delta, omitted CoE services, and the `pretool-guard.mjs` advisory boundary in `agent-output/medfresh-consumer/06-preview-summary.md` (labeled **new, unreviewed consumer evidence**).
+   Record exit status, planned changes, any unanalyzed nested-deployment diagnostics, pinned CoE SHA, policy delta, omitted CoE services, and the portable root-hook advisory boundary in `agent-output/medfresh-consumer/06-preview-summary.md` (labeled **new, unreviewed consumer evidence**).
    - **Offline compile-only fallback:** If you lack a dedicated sandbox subscription or `what-if` RBAC, record passing `bicep lint` + `bicep build` output alongside the exact gap, and label `06-preview-summary.md` as **offline compile-only (live preview not executed)**.
    - *(Optional stretch)* Add a local VNet + Private Endpoint subnet for Key Vault or Storage and re-verify `bicep build` + `what-if`.
 

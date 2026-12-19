@@ -1,6 +1,6 @@
 # Dev Container — APEX Runtime
 
-This minimal runtime-only dev container gives workshop participants a clean APEX `v1.8.0` environment when local host installation is restricted on corporate laptops. It installs the mandatory `microsoft-docs@awesome-copilot` and `azure@awesome-copilot` prerequisites plus all four APEX packages.
+This minimal runtime-only dev container gives workshop participants a clean APEX `v1.9.0` Agent Plugins 1.1.0 environment when local host installation is restricted on corporate laptops. It installs the mandatory `microsoft-docs@awesome-copilot` and `azure@awesome-copilot` prerequisites plus all four APEX packages.
 
 It includes zero synced agents, zero copied skills, and zero workspace MCP files. The plugin installs into `~/.copilot/installed-plugins/` during `postCreateCommand`.
 
@@ -13,9 +13,9 @@ It includes zero synced agents, zero copied skills, and zero workspace MCP files
 | PowerShell (`pwsh`) | 7+ | Runs `scripts/*Governance*.ps1` policy lifecycle scripts |
 | Azure CLI (`az`) | Latest | Live Azure Policy discovery and `az deployment sub what-if` previews |
 | Bicep CLI (`bicep`) | Latest (via Azure CLI) | Bicep build, lint, and ARM preflight |
-| GitHub Copilot CLI (`@github/copilot`) | Latest | Plugin install and CLI sessions |
+| GitHub Copilot CLI (`@github/copilot`) | `>=1.0.128` | Agent Plugins 1.1.0 install and CLI sessions |
 | Mandatory `awesome-copilot` plugins | Latest | Official Microsoft Learn and Azure MCP capabilities and service skills |
-| APEX packages | `v1.8.0` baseline | 13 agents, 18 original skills, local `apex-mcp`, diagrams, pursuits, and operations |
+| APEX packages | `v1.9.0` | 13 agents, 18 original skills, local `apex-mcp`, portable root hook, diagrams, pursuits, and operations |
 
 ## Using This Container in Your Workshop Repository
 
